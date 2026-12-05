@@ -20,6 +20,10 @@
 <a href="../hechizos.html">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
+<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
+    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
+    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
+}());</script>
 <main>
 <h2>Los Hechiceros</h2>
 <p>Humanos que hicieron pactos a cambio de poder y magia, y quedaron marcados por la maldición. <span class="page">(pág. 87)</span></p>

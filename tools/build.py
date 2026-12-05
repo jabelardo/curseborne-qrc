@@ -144,6 +144,10 @@ def layout(title, body, current='', base='', head=''):
 <a href="{base}index.html"{home_mark}>Inicio</a>
 {nl.join(links)}
 </nav>
+<script>(function () {{ /* a narrow screen scrolls the menu sideways: show the current page's link */
+    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
+    if (a && nav.scrollWidth > nav.clientWidth) {{ nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }}
+}}());</script>
 <main>
 {body}
 </main>

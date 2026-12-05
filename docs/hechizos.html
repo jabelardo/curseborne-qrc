@@ -20,6 +20,10 @@
 <a href="hechizos.html" aria-current="page">Hechizos</a>
 <a href="poderes-temibles.html">Poderes Temibles</a>
 </nav>
+<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
+    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
+    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
+}());</script>
 <main>
 <h2>Hechizos</h2>
 <p>Cada Linaje tiene sus Prácticas, y cada Práctica agrupa hechizos de un mismo tema. Un Maldito aprende los de las Prácticas de su Linaje; la sintonía Compartida dice qué otros Linajes o Familias pueden aprender ese hechizo. <span class="page">(pág. 171)</span></p>

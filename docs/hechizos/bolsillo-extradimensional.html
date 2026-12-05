@@ -20,6 +20,10 @@
 <a href="../hechizos.html" aria-current="page">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
+<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
+    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
+    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
+}());</script>
 <main>
 <h2>Bolsillo Extradimensional</h2>
 <ul class="facts">

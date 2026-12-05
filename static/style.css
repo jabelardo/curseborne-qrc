@@ -35,14 +35,27 @@ header h1 { margin: 0; font-size: 1.8rem; letter-spacing: 0.03em; }
 header h1 a { color: var(--accent); text-decoration: none; }
 header p { margin: 0.2rem 0 0; color: var(--muted); }
 
+/* The menu row stays at the top while the page scrolls (the title above it scrolls away). One row of fixed height
+   that scrolls sideways when it doesn't fit, so the rows that stick under it (creacion.html) know where to start. */
+:root { --nav-h: 2.8rem; }
 nav {
     background: var(--bg-2);
     border-bottom: 1px solid var(--border);
-    padding: 0.6rem 1.5rem;
+    padding: 0 1.5rem;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.3rem 1.4rem;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1.4rem;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    height: var(--nav-h);
+    box-sizing: border-box;
 }
+[id] { scroll-margin-top: calc(var(--nav-h) + 0.6rem); }
 nav a { text-decoration: none; }
 nav a:hover, nav a:focus { text-decoration: underline; }
 nav a[aria-current="page"] { color: var(--text); border-bottom: 2px solid var(--accent); }
@@ -219,7 +232,7 @@ ul.rules li, ul.lore li { margin: 0.35rem 0; }
 }
 
 /* Character creation: the Lineage picker and the blocks of each Lineage (static/creacion.js). */
-.creation [id] { scroll-margin-top: 7.6rem; }
+.creation [id] { scroll-margin-top: calc(var(--nav-h) + 7.6rem); }
 /* Two button rows, each sticky on its own: the Lineage row at the top, the Family row under it; the descriptions
    between them scroll away. creacion.js adds .stuck to a row while it sticks. */
 .creation { --lin-row: 2.8rem; }
@@ -233,14 +246,14 @@ ul.rules li, ul.lore li { margin: 0.35rem 0; }
     background: var(--bg);
 }
 .lin-js .lin-picker {
-    top: 0;
+    top: var(--nav-h);
     height: var(--lin-row);
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: thin;
     margin-top: 0.6rem;
 }
-.lin-js .fam-picker { top: var(--lin-row); display: block; padding: 0.35rem 0; margin-top: 0.5rem; z-index: 4; }
+.lin-js .fam-picker { top: calc(var(--nav-h) + var(--lin-row)); display: block; padding: 0.35rem 0; margin-top: 0.5rem; z-index: 4; }
 .lin-js:not([data-lin]) .fam-picker { display: none; }
 .picker.stuck { box-shadow: 0 1px 0 var(--border); }
 .fam-row { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 0.4rem; font-size: 0.92rem; }
@@ -304,6 +317,7 @@ footer {
 }
 
 @media print {
+    nav { position: static; }
     body { background: #fff; color: #000; }
     header, nav, tbody tr:nth-child(even), thead th { background: none; }
     a, h2, h3, h4, h5, header h1 a { color: #000; }

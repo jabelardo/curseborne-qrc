@@ -20,6 +20,10 @@
 <a href="hechizos.html">Hechizos</a>
 <a href="poderes-temibles.html">Poderes Temibles</a>
 </nav>
+<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
+    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
+    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
+}());</script>
 <main>
 <h2>Bienvenida</h2>
 <p>Este sitio resume las reglas de <em>Curseborne</em> para tenerlas a mano durante la partida, con un mínimo de ambientación y sin ejemplos. Cada entrada indica la página de la <em>Edición Compacta</em> en español donde está la regla completa; si la regla solo está en el <em>Libro de Reglas</em>, la página va precedida de «LR».</p>

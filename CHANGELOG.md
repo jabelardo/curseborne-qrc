@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Menu:** the menu row stays at the top of the screen while the page scrolls (the site title above it scrolls
+  away). It is one row; on a narrow screen it scrolls sideways and shows the current page's link. The rows that stick
+  on «Creación de personaje» now stick under it, and jumps to a table or a row land below it.
+
 - **Efectos de estado:** quick links under the intro to the three tables (Combate · Social · Generales), like the
   ones on Trucos.
 - **Hechizos:** the Practices are grouped by Lineage, in the order of the Linajes page (Muertos, Hambrientos,

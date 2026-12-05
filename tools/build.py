@@ -945,11 +945,13 @@ def creation():
         + ''.join(f'<a href="?linaje={file}&amp;familia={slug(f["name"])}" data-fam-choice="{slug(f["name"])}">'
                   f'{html.escape(f["name"])}</a>' for f in fs)
         + '</div></div>' for file, fs in families.items())
+    # each Lineage's Family descriptions: all with «Todas», the chosen Family's otherwise (they are .fam)
     fam_cards = nl.join(
-        f'<div class="fam-card" data-fam="{slug(f["name"])}"><p><a href="linajes/{file}.html#{slug(f["name"])}">'
-        f'{html.escape(f["name"])}</a>: {render(f["who"], where=f["name"])} '
-        f'<span class="page">(pág. {page_ref(f, f["name"])})</span></p></div>'
-        for file, fs in families.items() for f in fs)
+        f'<div class="lin" data-lin="{file}">\n'
+        + nl.join(f'<p{fam_attrs(f)}><a href="linajes/{file}.html#{slug(f["name"])}">{html.escape(f["name"])}</a>: '
+                  f'{render(f["who"], where=f["name"])} <span class="page">(pág. {page_ref(f, f["name"])})</span></p>'
+                  for f in fs)
+        + '\n</div>' for file, fs in families.items())
     intros = nl.join(f'<div class="lin" data-lin="{lin["file"]}"><p><a href="linajes/{lin["file"]}.html">'
                      f'{html.escape(lin["title"])}</a>: {render(lin["shorthand"], where=lin["name"])}</p></div>'
                      for lin in lineages)
@@ -958,9 +960,9 @@ def creation():
              f'<p>{render(CREATION["intro"], where="character_creation.yml")} '
              f'<span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>',
              '<p>Elige tu Linaje para ver sus opciones en cada paso.</p>',
-             f'<div class="pickers" id="elige">\n<div class="lin-picker" role="group" aria-label="Linaje"><span>Linaje:</span>'
-             f'{picker}</div>\n<div class="fam-picker" role="group" aria-label="Familia">\n{fam_picker}\n</div>\n</div>',
+             f'<div class="lin-picker picker" id="elige" role="group" aria-label="Linaje"><span>Linaje:</span>{picker}</div>',
              f'<div class="lin-intro">\n{intros}\n</div>',
+             f'<div class="fam-picker picker" role="group" aria-label="Familia">\n{fam_picker}\n</div>',
              f'<div class="fam-intro">\n{fam_cards}\n</div>',
              '<h3 id="pasos">Los pasos</h3>',
              flowchart_html()]
@@ -992,10 +994,9 @@ def creation():
         errors.append(f'character_creation.yml: the flowchart links to «#{target}», not an id on creacion.html')
     show = ',\n'.join(f'html[data-lin="{lin["file"]}"] .lin[data-lin="{lin["file"]}"]' for lin in lineages)
     hide_fam = ',\n'.join(f'html[data-fam="{x}"] .fam:not([data-fam~="{x}"])' for x in all_slugs)
-    show_card = ',\n'.join(f'html[data-fam="{x}"] .fam-card[data-fam="{x}"]' for x in all_slugs)
     data = html.escape(json.dumps({file: [slug(f['name']) for f in fs] for file, fs in families.items()},
                                   ensure_ascii=False), quote=True)
-    head = (f'<style>\n{show},\n{show_card} {{ display: block; }}\n{hide_fam} {{ display: none; }}\n</style>\n'
+    head = (f'<style>\n{show} {{ display: block; }}\n{hide_fam} {{ display: none; }}\n</style>\n'
             f'<script src="creacion.js" data-families="{data}"></script>')
     files = {'creacion.html': layout('Creación de personaje', body, 'chargen', head=head)}
     # the former per-Lineage pages (online on 2026-12-05) send to the single page

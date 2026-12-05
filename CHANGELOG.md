@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Creación de personaje:** the picker area is two separate parts: the Lineage buttons with the Lineage's
+  description under them, then the Family buttons with the Family descriptions under them. With «Todas» every
+  Family of the chosen Lineage is described, one line each; choosing a Family leaves only its line. Each row of
+  buttons sticks to the top on its own (the Family row right under the Lineage row) and gets a thin line under it
+  only while it sticks. The Family row and descriptions appear once a Lineage is chosen; without JavaScript they are
+  left out, since the step 3 tables list the same Families.
+
 - **Creación de personaje:** steps 2 and 3 are split by Senda. «2. Linaje» keeps what applies either way (decide which
   Path is the Senda Mayor, Attributes at 1), then «Linaje: Senda Mayor» (6 Skill points, at least 1 in each, 10
   Attribute points, the Lineage's Mayor Attributes), «Linaje: Senda Menor» (3 and 4, its Menor Attributes) and

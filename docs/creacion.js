@@ -33,7 +33,7 @@
     function reveal(a) {
         var row = a.parentNode;
         if (a.offsetParent === null || row.scrollWidth <= row.clientWidth) { return; }
-        var left = a.offsetLeft - row.offsetLeft;
+        var left = a.getBoundingClientRect().left - row.getBoundingClientRect().left + row.scrollLeft;
         var right = left + a.offsetWidth;
         if (left < row.scrollLeft) {
             row.scrollLeft = left - 8;
@@ -87,6 +87,26 @@
         apply(lin, lin ? get(famKey(lin)) : '', true);
     }
     document.addEventListener('DOMContentLoaded', mark);
+
+    // a thin line under each button row while it sticks to the top, none while it sits on its descriptions
+    var pending = false;
+    function markStuck() {
+        pending = false;
+        var rows = document.querySelectorAll('.picker');
+        for (var i = 0; i < rows.length; i++) {
+            var el = rows[i];
+            var style = window.getComputedStyle(el);
+            var stuck = style.display !== 'none' && style.position === 'sticky'
+                && el.getBoundingClientRect().top <= (parseFloat(style.top) || 0) + 1 && window.scrollY > 0;
+            el.classList.toggle('stuck', stuck);
+        }
+    }
+    function queueStuck() {
+        if (!pending) { pending = true; window.requestAnimationFrame(markStuck); }
+    }
+    window.addEventListener('scroll', queueStuck, { passive: true });
+    window.addEventListener('resize', queueStuck);
+    document.addEventListener('DOMContentLoaded', markStuck);
 
     document.addEventListener('click', function (event) {
         var link = event.target.closest ? event.target.closest('[data-lin-choice], [data-fam-choice]') : null;

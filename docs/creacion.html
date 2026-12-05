@@ -10,38 +10,7 @@ html[data-lin="muertos"] .lin[data-lin="muertos"],
 html[data-lin="hambrientos"] .lin[data-lin="hambrientos"],
 html[data-lin="proscritos"] .lin[data-lin="proscritos"],
 html[data-lin="primordiales"] .lin[data-lin="primordiales"],
-html[data-lin="hechiceros"] .lin[data-lin="hechiceros"],
-html[data-fam="furias"] .fam-card[data-fam="furias"],
-html[data-fam="guardianes"] .fam-card[data-fam="guardianes"],
-html[data-fam="mavens"] .fam-card[data-fam="mavens"],
-html[data-fam="poltergeists"] .fam-card[data-fam="poltergeists"],
-html[data-fam="sombras"] .fam-card[data-fam="sombras"],
-html[data-fam="zeds"] .fam-card[data-fam="zeds"],
-html[data-fam="ascetas"] .fam-card[data-fam="ascetas"],
-html[data-fam="casa-bathory"] .fam-card[data-fam="casa-bathory"],
-html[data-fam="corazones-negros"] .fam-card[data-fam="corazones-negros"],
-html[data-fam="gaki"] .fam-card[data-fam="gaki"],
-html[data-fam="herederos"] .fam-card[data-fam="herederos"],
-html[data-fam="iscariotes"] .fam-card[data-fam="iscariotes"],
-html[data-fam="vorare"] .fam-card[data-fam="vorare"],
-html[data-fam="angeles-del-campo-de-batalla"] .fam-card[data-fam="angeles-del-campo-de-batalla"],
-html[data-fam="guardianes-de-la-vid-rota"] .fam-card[data-fam="guardianes-de-la-vid-rota"],
-html[data-fam="liga-de-la-encrucijada-oculta"] .fam-card[data-fam="liga-de-la-encrucijada-oculta"],
-html[data-fam="munificentes"] .fam-card[data-fam="munificentes"],
-html[data-fam="nefilim"] .fam-card[data-fam="nefilim"],
-html[data-fam="quimeras"] .fam-card[data-fam="quimeras"],
-html[data-fam="camada-de-lyka"] .fam-card[data-fam="camada-de-lyka"],
-html[data-fam="esfinges"] .fam-card[data-fam="esfinges"],
-html[data-fam="hydes"] .fam-card[data-fam="hydes"],
-html[data-fam="las-ocho-manos"] .fam-card[data-fam="las-ocho-manos"],
-html[data-fam="progenie-de-vodnik"] .fam-card[data-fam="progenie-de-vodnik"],
-html[data-fam="rapaces"] .fam-card[data-fam="rapaces"],
-html[data-fam="archivistas"] .fam-card[data-fam="archivistas"],
-html[data-fam="custodios"] .fam-card[data-fam="custodios"],
-html[data-fam="liberados"] .fam-card[data-fam="liberados"],
-html[data-fam="premiere"] .fam-card[data-fam="premiere"],
-html[data-fam="red"] .fam-card[data-fam="red"],
-html[data-fam="sin-rostro"] .fam-card[data-fam="sin-rostro"] { display: block; }
+html[data-lin="hechiceros"] .lin[data-lin="hechiceros"] { display: block; }
 html[data-fam="furias"] .fam:not([data-fam~="furias"]),
 html[data-fam="guardianes"] .fam:not([data-fam~="guardianes"]),
 html[data-fam="mavens"] .fam:not([data-fam~="mavens"]),
@@ -95,16 +64,7 @@ html[data-fam="sin-rostro"] .fam:not([data-fam~="sin-rostro"]) { display: none; 
 <h2>Creación de personaje</h2>
 <p>Tu personaje tiene tres Sendas: su Linaje, una de las Familias de ese Linaje y un Rol (su profesión). El Linaje o la Familia es tu Senda Mayor y la otra es una Senda Menor; el Rol siempre es Menor. Cada Senda da puntos de Habilidad y de Atributo, y la Senda Mayor da más, además de su Herencia y tu Condena. <span class="page">(pág. 101)</span></p>
 <p>Elige tu Linaje para ver sus opciones en cada paso.</p>
-<div class="pickers" id="elige">
-<div class="lin-picker" role="group" aria-label="Linaje"><span>Linaje:</span><a href="?linaje=muertos" data-lin-choice="muertos">Muertos</a><a href="?linaje=hambrientos" data-lin-choice="hambrientos">Hambrientos</a><a href="?linaje=proscritos" data-lin-choice="proscritos">Proscritos</a><a href="?linaje=primordiales" data-lin-choice="primordiales">Primordiales</a><a href="?linaje=hechiceros" data-lin-choice="hechiceros">Hechiceros</a></div>
-<div class="fam-picker" role="group" aria-label="Familia">
-<div class="lin" data-lin="muertos"><div class="fam-row"><span>Familia:</span><a href="?linaje=muertos" data-fam-choice="">Todas</a><a href="?linaje=muertos&amp;familia=furias" data-fam-choice="furias">Furias</a><a href="?linaje=muertos&amp;familia=guardianes" data-fam-choice="guardianes">Guardianes</a><a href="?linaje=muertos&amp;familia=mavens" data-fam-choice="mavens">Mavens</a><a href="?linaje=muertos&amp;familia=poltergeists" data-fam-choice="poltergeists">Poltergeists</a><a href="?linaje=muertos&amp;familia=sombras" data-fam-choice="sombras">Sombras</a><a href="?linaje=muertos&amp;familia=zeds" data-fam-choice="zeds">Zeds</a></div></div>
-<div class="lin" data-lin="hambrientos"><div class="fam-row"><span>Familia:</span><a href="?linaje=hambrientos" data-fam-choice="">Todas</a><a href="?linaje=hambrientos&amp;familia=ascetas" data-fam-choice="ascetas">Ascetas</a><a href="?linaje=hambrientos&amp;familia=casa-bathory" data-fam-choice="casa-bathory">Casa Báthory</a><a href="?linaje=hambrientos&amp;familia=corazones-negros" data-fam-choice="corazones-negros">Corazones Negros</a><a href="?linaje=hambrientos&amp;familia=gaki" data-fam-choice="gaki">Gaki</a><a href="?linaje=hambrientos&amp;familia=herederos" data-fam-choice="herederos">Herederos</a><a href="?linaje=hambrientos&amp;familia=iscariotes" data-fam-choice="iscariotes">Iscariotes</a><a href="?linaje=hambrientos&amp;familia=vorare" data-fam-choice="vorare">Vorare</a></div></div>
-<div class="lin" data-lin="proscritos"><div class="fam-row"><span>Familia:</span><a href="?linaje=proscritos" data-fam-choice="">Todas</a><a href="?linaje=proscritos&amp;familia=angeles-del-campo-de-batalla" data-fam-choice="angeles-del-campo-de-batalla">Ángeles del Campo de Batalla</a><a href="?linaje=proscritos&amp;familia=guardianes-de-la-vid-rota" data-fam-choice="guardianes-de-la-vid-rota">Guardianes de la Vid Rota</a><a href="?linaje=proscritos&amp;familia=liga-de-la-encrucijada-oculta" data-fam-choice="liga-de-la-encrucijada-oculta">Liga de la Encrucijada Oculta</a><a href="?linaje=proscritos&amp;familia=munificentes" data-fam-choice="munificentes">Munificentes</a><a href="?linaje=proscritos&amp;familia=nefilim" data-fam-choice="nefilim">Nefilim</a><a href="?linaje=proscritos&amp;familia=quimeras" data-fam-choice="quimeras">Quimeras</a></div></div>
-<div class="lin" data-lin="primordiales"><div class="fam-row"><span>Familia:</span><a href="?linaje=primordiales" data-fam-choice="">Todas</a><a href="?linaje=primordiales&amp;familia=camada-de-lyka" data-fam-choice="camada-de-lyka">Camada de Lyka</a><a href="?linaje=primordiales&amp;familia=esfinges" data-fam-choice="esfinges">Esfinges</a><a href="?linaje=primordiales&amp;familia=hydes" data-fam-choice="hydes">Hydes</a><a href="?linaje=primordiales&amp;familia=las-ocho-manos" data-fam-choice="las-ocho-manos">Las Ocho Manos</a><a href="?linaje=primordiales&amp;familia=progenie-de-vodnik" data-fam-choice="progenie-de-vodnik">Progenie de Vodník</a><a href="?linaje=primordiales&amp;familia=rapaces" data-fam-choice="rapaces">Rapaces</a></div></div>
-<div class="lin" data-lin="hechiceros"><div class="fam-row"><span>Familia:</span><a href="?linaje=hechiceros" data-fam-choice="">Todas</a><a href="?linaje=hechiceros&amp;familia=archivistas" data-fam-choice="archivistas">Archivistas</a><a href="?linaje=hechiceros&amp;familia=custodios" data-fam-choice="custodios">Custodios</a><a href="?linaje=hechiceros&amp;familia=liberados" data-fam-choice="liberados">Liberados</a><a href="?linaje=hechiceros&amp;familia=premiere" data-fam-choice="premiere">Premiere</a><a href="?linaje=hechiceros&amp;familia=red" data-fam-choice="red">Red</a><a href="?linaje=hechiceros&amp;familia=sin-rostro" data-fam-choice="sin-rostro">Sin Rostro</a></div></div>
-</div>
-</div>
+<div class="lin-picker picker" id="elige" role="group" aria-label="Linaje"><span>Linaje:</span><a href="?linaje=muertos" data-lin-choice="muertos">Muertos</a><a href="?linaje=hambrientos" data-lin-choice="hambrientos">Hambrientos</a><a href="?linaje=proscritos" data-lin-choice="proscritos">Proscritos</a><a href="?linaje=primordiales" data-lin-choice="primordiales">Primordiales</a><a href="?linaje=hechiceros" data-lin-choice="hechiceros">Hechiceros</a></div>
 <div class="lin-intro">
 <div class="lin" data-lin="muertos"><p><a href="linajes/muertos.html">Los Muertos</a>: Fantasmas que regresan poseyendo un cadáver, y con más poder a los vivos y a objetos.</p></div>
 <div class="lin" data-lin="hambrientos"><p><a href="linajes/hambrientos.html">Los Hambrientos</a>: Vampiros que se alimentan de sangre y de sustentos más ilícitos; los aristócratas de los Malditos.</p></div>
@@ -112,38 +72,55 @@ html[data-fam="sin-rostro"] .fam:not([data-fam~="sin-rostro"]) { display: none; 
 <div class="lin" data-lin="primordiales"><p><a href="linajes/primordiales.html">Los Primordiales</a>: Cambiaformas de maldiciones bestiales y elementales, azuzados por una Criatura interior.</p></div>
 <div class="lin" data-lin="hechiceros"><p><a href="linajes/hechiceros.html">Los Hechiceros</a>: Humanos que hicieron pactos a cambio de poder y magia, y quedaron marcados por la maldición.</p></div>
 </div>
+<div class="fam-picker picker" role="group" aria-label="Familia">
+<div class="lin" data-lin="muertos"><div class="fam-row"><span>Familia:</span><a href="?linaje=muertos" data-fam-choice="">Todas</a><a href="?linaje=muertos&amp;familia=furias" data-fam-choice="furias">Furias</a><a href="?linaje=muertos&amp;familia=guardianes" data-fam-choice="guardianes">Guardianes</a><a href="?linaje=muertos&amp;familia=mavens" data-fam-choice="mavens">Mavens</a><a href="?linaje=muertos&amp;familia=poltergeists" data-fam-choice="poltergeists">Poltergeists</a><a href="?linaje=muertos&amp;familia=sombras" data-fam-choice="sombras">Sombras</a><a href="?linaje=muertos&amp;familia=zeds" data-fam-choice="zeds">Zeds</a></div></div>
+<div class="lin" data-lin="hambrientos"><div class="fam-row"><span>Familia:</span><a href="?linaje=hambrientos" data-fam-choice="">Todas</a><a href="?linaje=hambrientos&amp;familia=ascetas" data-fam-choice="ascetas">Ascetas</a><a href="?linaje=hambrientos&amp;familia=casa-bathory" data-fam-choice="casa-bathory">Casa Báthory</a><a href="?linaje=hambrientos&amp;familia=corazones-negros" data-fam-choice="corazones-negros">Corazones Negros</a><a href="?linaje=hambrientos&amp;familia=gaki" data-fam-choice="gaki">Gaki</a><a href="?linaje=hambrientos&amp;familia=herederos" data-fam-choice="herederos">Herederos</a><a href="?linaje=hambrientos&amp;familia=iscariotes" data-fam-choice="iscariotes">Iscariotes</a><a href="?linaje=hambrientos&amp;familia=vorare" data-fam-choice="vorare">Vorare</a></div></div>
+<div class="lin" data-lin="proscritos"><div class="fam-row"><span>Familia:</span><a href="?linaje=proscritos" data-fam-choice="">Todas</a><a href="?linaje=proscritos&amp;familia=angeles-del-campo-de-batalla" data-fam-choice="angeles-del-campo-de-batalla">Ángeles del Campo de Batalla</a><a href="?linaje=proscritos&amp;familia=guardianes-de-la-vid-rota" data-fam-choice="guardianes-de-la-vid-rota">Guardianes de la Vid Rota</a><a href="?linaje=proscritos&amp;familia=liga-de-la-encrucijada-oculta" data-fam-choice="liga-de-la-encrucijada-oculta">Liga de la Encrucijada Oculta</a><a href="?linaje=proscritos&amp;familia=munificentes" data-fam-choice="munificentes">Munificentes</a><a href="?linaje=proscritos&amp;familia=nefilim" data-fam-choice="nefilim">Nefilim</a><a href="?linaje=proscritos&amp;familia=quimeras" data-fam-choice="quimeras">Quimeras</a></div></div>
+<div class="lin" data-lin="primordiales"><div class="fam-row"><span>Familia:</span><a href="?linaje=primordiales" data-fam-choice="">Todas</a><a href="?linaje=primordiales&amp;familia=camada-de-lyka" data-fam-choice="camada-de-lyka">Camada de Lyka</a><a href="?linaje=primordiales&amp;familia=esfinges" data-fam-choice="esfinges">Esfinges</a><a href="?linaje=primordiales&amp;familia=hydes" data-fam-choice="hydes">Hydes</a><a href="?linaje=primordiales&amp;familia=las-ocho-manos" data-fam-choice="las-ocho-manos">Las Ocho Manos</a><a href="?linaje=primordiales&amp;familia=progenie-de-vodnik" data-fam-choice="progenie-de-vodnik">Progenie de Vodník</a><a href="?linaje=primordiales&amp;familia=rapaces" data-fam-choice="rapaces">Rapaces</a></div></div>
+<div class="lin" data-lin="hechiceros"><div class="fam-row"><span>Familia:</span><a href="?linaje=hechiceros" data-fam-choice="">Todas</a><a href="?linaje=hechiceros&amp;familia=archivistas" data-fam-choice="archivistas">Archivistas</a><a href="?linaje=hechiceros&amp;familia=custodios" data-fam-choice="custodios">Custodios</a><a href="?linaje=hechiceros&amp;familia=liberados" data-fam-choice="liberados">Liberados</a><a href="?linaje=hechiceros&amp;familia=premiere" data-fam-choice="premiere">Premiere</a><a href="?linaje=hechiceros&amp;familia=red" data-fam-choice="red">Red</a><a href="?linaje=hechiceros&amp;familia=sin-rostro" data-fam-choice="sin-rostro">Sin Rostro</a></div></div>
+</div>
 <div class="fam-intro">
-<div class="fam-card" data-fam="furias"><p><a href="linajes/muertos.html#furias">Furias</a>: Muertos injustamente que regresan con sed de venganza e ira justa. <span class="page">(pág. 45)</span></p></div>
-<div class="fam-card" data-fam="guardianes"><p><a href="linajes/muertos.html#guardianes">Guardianes</a>: Protegen a los necesitados; unidos como una iglesia en torno a «Madre». <span class="page">(pág. 48)</span></p></div>
-<div class="fam-card" data-fam="mavens"><p><a href="linajes/muertos.html#mavens">Mavens</a>: Buscadores de emociones fuertes, de fiesta en fiesta. <span class="page">(pág. 46)</span></p></div>
-<div class="fam-card" data-fam="poltergeists"><p><a href="linajes/muertos.html#poltergeists">Poltergeists</a>: Aterrorizan a los vivos para darles lecciones; una Familia unida y llena de reglas. <span class="page">(pág. 47)</span></p></div>
-<div class="fam-card" data-fam="sombras"><p><a href="linajes/muertos.html#sombras">Sombras</a>: Castigan a quienes han quedado sin castigo; pena y justicia poética. <span class="page">(pág. 48)</span></p></div>
-<div class="fam-card" data-fam="zeds"><p><a href="linajes/muertos.html#zeds">Zeds</a>: Terminan con las vidas que se alargan sin merecerlo; organizados como una empresa. <span class="page">(pág. 49)</span></p></div>
-<div class="fam-card" data-fam="ascetas"><p><a href="linajes/hambrientos.html#ascetas">Ascetas</a>: Magos y científicos que beben recuerdos para acumular secretos y saber oculto. <span class="page">(pág. 56)</span></p></div>
-<div class="fam-card" data-fam="casa-bathory"><p><a href="linajes/hambrientos.html#casa-bathory">Casa Báthory</a>: Nobles del lujo, las artes y la pompa que se bañan en la sangre de sus víctimas. <span class="page">(pág. 59)</span></p></div>
-<div class="fam-card" data-fam="corazones-negros"><p><a href="linajes/hambrientos.html#corazones-negros">Corazones Negros</a>: Se alimentan de emociones extremas; una banda de moteros que rechaza la aristocracia. <span class="page">(pág. 57)</span></p></div>
-<div class="fam-card" data-fam="gaki"><p><a href="linajes/hambrientos.html#gaki">Gaki</a>: Nigromantes que devoran fantasmas; un templo regido por el «código mortis». <span class="page">(pág. 58)</span></p></div>
-<div class="fam-card" data-fam="herederos"><p><a href="linajes/hambrientos.html#herederos">Herederos</a>: La realeza de los Hambrientos; dominan a todos y comen el corazón de quien se les resiste. <span class="page">(pág. 58)</span></p></div>
-<div class="fam-card" data-fam="iscariotes"><p><a href="linajes/hambrientos.html#iscariotes">Iscariotes</a>: Caníbales que devoran carne al servicio del bien ético; una fe llena de herejías. <span class="page">(pág. 60)</span></p></div>
-<div class="fam-card" data-fam="vorare"><p><a href="linajes/hambrientos.html#vorare">Vorare</a>: Infernalistas que beben almas y empuñan las llamas del infierno. <span class="page">(pág. 61)</span></p></div>
-<div class="fam-card" data-fam="angeles-del-campo-de-batalla"><p><a href="linajes/proscritos.html#angeles-del-campo-de-batalla">Ángeles del Campo de Batalla</a>: Seres divinos hechos para la guerra; una milicia rígida contra las intrusiones del Afuera. <span class="page">(pág. 68)</span></p></div>
-<div class="fam-card" data-fam="guardianes-de-la-vid-rota"><p><a href="linajes/proscritos.html#guardianes-de-la-vid-rota">Guardianes de la Vid Rota</a>: Ven en la naturaleza desatada lo más sagrado; crean parques y preservan especies raras. <span class="page">(pág. 69)</span></p></div>
-<div class="fam-card" data-fam="liga-de-la-encrucijada-oculta"><p><a href="linajes/proscritos.html#liga-de-la-encrucijada-oculta">Liga de la Encrucijada Oculta</a>: Fáusticos que pactan con quienes son más débiles y cumplen lo acordado a toda costa. <span class="page">(pág. 70)</span></p></div>
-<div class="fam-card" data-fam="munificentes"><p><a href="linajes/proscritos.html#munificentes">Munificentes</a>: Acaparan riqueza, influencia y estatus para abrirse paso de vuelta a los Afueras. <span class="page">(pág. 71)</span></p></div>
-<div class="fam-card" data-fam="nefilim"><p><a href="linajes/proscritos.html#nefilim">Nefilim</a>: Ángeles caídos, maestros de las rutas ocultas a cielos e infiernos; una gran familia. <span class="page">(pág. 72)</span></p></div>
-<div class="fam-card" data-fam="quimeras"><p><a href="linajes/proscritos.html#quimeras">Quimeras</a>: Antiguos humanos que se transformaron en algo «mejor»; estudian tiempo, carne y almas. <span class="page">(pág. 68)</span></p></div>
-<div class="fam-card" data-fam="camada-de-lyka"><p><a href="linajes/primordiales.html#camada-de-lyka">Camada de Lyka</a>: Hombres lobo y elementales del trueno que defienden a su gente y su territorio. <span class="page">(pág. 81)</span></p></div>
-<div class="fam-card" data-fam="esfinges"><p><a href="linajes/primordiales.html#esfinges">Esfinges</a>: Felinos del ácido que buscan la satisfacción en el lujo y en la caída de sus enemigos. <span class="page">(pág. 84)</span></p></div>
-<div class="fam-card" data-fam="hydes"><p><a href="linajes/primordiales.html#hydes">Hydes</a>: Monstruos que experimentaron consigo mismos; académicos de la evolución forzada. <span class="page">(pág. 82)</span></p></div>
-<div class="fam-card" data-fam="las-ocho-manos"><p><a href="linajes/primordiales.html#las-ocho-manos">Las Ocho Manos</a>: Hombres araña de la oscuridad que acumulan secretos; organizados como un cártel. <span class="page">(pág. 81)</span></p></div>
-<div class="fam-card" data-fam="progenie-de-vodnik"><p><a href="linajes/primordiales.html#progenie-de-vodnik">Progenie de Vodník</a>: Sectarios anfibios del Leviatán; acechadores, espías e intermediarios silenciosos. <span class="page">(pág. 84)</span></p></div>
-<div class="fam-card" data-fam="rapaces"><p><a href="linajes/primordiales.html#rapaces">Rapaces</a>: La Familia más antigua, de reptiles y aves; protegen el mundo de las brechas al Afuera. <span class="page">(pág. 83)</span></p></div>
-<div class="fam-card" data-fam="archivistas"><p><a href="linajes/hechiceros.html#archivistas">Archivistas</a>: Aspiran a un conocimiento casi omnisciente de su campo; la información es su moneda. <span class="page">(pág. 92)</span></p></div>
-<div class="fam-card" data-fam="custodios"><p><a href="linajes/hechiceros.html#custodios">Custodios</a>: Druidas de sacrificios de sangre que manipulan la vida, la muerte y la naturaleza. <span class="page">(pág. 95)</span></p></div>
-<div class="fam-card" data-fam="liberados"><p><a href="linajes/hechiceros.html#liberados">Liberados</a>: Rehúyen la jerarquía y la Familia formal; usan la magia para resolver problemas reales. <span class="page">(pág. 95)</span></p></div>
-<div class="fam-card" data-fam="premiere"><p><a href="linajes/hechiceros.html#premiere">Premiere</a>: Crean maldiciones a cambio de estatus; una gran Familia de celebridades con dinero y fama. <span class="page">(pág. 94)</span></p></div>
-<div class="fam-card" data-fam="red"><p><a href="linajes/hechiceros.html#red">Red</a>: Comercian con información sobre personas; rastrean, localizan o traen a quien sea. <span class="page">(pág. 93)</span></p></div>
-<div class="fam-card" data-fam="sin-rostro"><p><a href="linajes/hechiceros.html#sin-rostro">Sin Rostro</a>: Cambiaron su identidad por poder; criminales, mercenarios, gánsteres y asesinos. <span class="page">(pág. 92)</span></p></div>
+<div class="lin" data-lin="muertos">
+<p class="fam" data-fam="furias"><a href="linajes/muertos.html#furias">Furias</a>: Muertos injustamente que regresan con sed de venganza e ira justa. <span class="page">(pág. 45)</span></p>
+<p class="fam" data-fam="guardianes"><a href="linajes/muertos.html#guardianes">Guardianes</a>: Protegen a los necesitados; unidos como una iglesia en torno a «Madre». <span class="page">(pág. 48)</span></p>
+<p class="fam" data-fam="mavens"><a href="linajes/muertos.html#mavens">Mavens</a>: Buscadores de emociones fuertes, de fiesta en fiesta. <span class="page">(pág. 46)</span></p>
+<p class="fam" data-fam="poltergeists"><a href="linajes/muertos.html#poltergeists">Poltergeists</a>: Aterrorizan a los vivos para darles lecciones; una Familia unida y llena de reglas. <span class="page">(pág. 47)</span></p>
+<p class="fam" data-fam="sombras"><a href="linajes/muertos.html#sombras">Sombras</a>: Castigan a quienes han quedado sin castigo; pena y justicia poética. <span class="page">(pág. 48)</span></p>
+<p class="fam" data-fam="zeds"><a href="linajes/muertos.html#zeds">Zeds</a>: Terminan con las vidas que se alargan sin merecerlo; organizados como una empresa. <span class="page">(pág. 49)</span></p>
+</div>
+<div class="lin" data-lin="hambrientos">
+<p class="fam" data-fam="ascetas"><a href="linajes/hambrientos.html#ascetas">Ascetas</a>: Magos y científicos que beben recuerdos para acumular secretos y saber oculto. <span class="page">(pág. 56)</span></p>
+<p class="fam" data-fam="casa-bathory"><a href="linajes/hambrientos.html#casa-bathory">Casa Báthory</a>: Nobles del lujo, las artes y la pompa que se bañan en la sangre de sus víctimas. <span class="page">(pág. 59)</span></p>
+<p class="fam" data-fam="corazones-negros"><a href="linajes/hambrientos.html#corazones-negros">Corazones Negros</a>: Se alimentan de emociones extremas; una banda de moteros que rechaza la aristocracia. <span class="page">(pág. 57)</span></p>
+<p class="fam" data-fam="gaki"><a href="linajes/hambrientos.html#gaki">Gaki</a>: Nigromantes que devoran fantasmas; un templo regido por el «código mortis». <span class="page">(pág. 58)</span></p>
+<p class="fam" data-fam="herederos"><a href="linajes/hambrientos.html#herederos">Herederos</a>: La realeza de los Hambrientos; dominan a todos y comen el corazón de quien se les resiste. <span class="page">(pág. 58)</span></p>
+<p class="fam" data-fam="iscariotes"><a href="linajes/hambrientos.html#iscariotes">Iscariotes</a>: Caníbales que devoran carne al servicio del bien ético; una fe llena de herejías. <span class="page">(pág. 60)</span></p>
+<p class="fam" data-fam="vorare"><a href="linajes/hambrientos.html#vorare">Vorare</a>: Infernalistas que beben almas y empuñan las llamas del infierno. <span class="page">(pág. 61)</span></p>
+</div>
+<div class="lin" data-lin="proscritos">
+<p class="fam" data-fam="angeles-del-campo-de-batalla"><a href="linajes/proscritos.html#angeles-del-campo-de-batalla">Ángeles del Campo de Batalla</a>: Seres divinos hechos para la guerra; una milicia rígida contra las intrusiones del Afuera. <span class="page">(pág. 68)</span></p>
+<p class="fam" data-fam="guardianes-de-la-vid-rota"><a href="linajes/proscritos.html#guardianes-de-la-vid-rota">Guardianes de la Vid Rota</a>: Ven en la naturaleza desatada lo más sagrado; crean parques y preservan especies raras. <span class="page">(pág. 69)</span></p>
+<p class="fam" data-fam="liga-de-la-encrucijada-oculta"><a href="linajes/proscritos.html#liga-de-la-encrucijada-oculta">Liga de la Encrucijada Oculta</a>: Fáusticos que pactan con quienes son más débiles y cumplen lo acordado a toda costa. <span class="page">(pág. 70)</span></p>
+<p class="fam" data-fam="munificentes"><a href="linajes/proscritos.html#munificentes">Munificentes</a>: Acaparan riqueza, influencia y estatus para abrirse paso de vuelta a los Afueras. <span class="page">(pág. 71)</span></p>
+<p class="fam" data-fam="nefilim"><a href="linajes/proscritos.html#nefilim">Nefilim</a>: Ángeles caídos, maestros de las rutas ocultas a cielos e infiernos; una gran familia. <span class="page">(pág. 72)</span></p>
+<p class="fam" data-fam="quimeras"><a href="linajes/proscritos.html#quimeras">Quimeras</a>: Antiguos humanos que se transformaron en algo «mejor»; estudian tiempo, carne y almas. <span class="page">(pág. 68)</span></p>
+</div>
+<div class="lin" data-lin="primordiales">
+<p class="fam" data-fam="camada-de-lyka"><a href="linajes/primordiales.html#camada-de-lyka">Camada de Lyka</a>: Hombres lobo y elementales del trueno que defienden a su gente y su territorio. <span class="page">(pág. 81)</span></p>
+<p class="fam" data-fam="esfinges"><a href="linajes/primordiales.html#esfinges">Esfinges</a>: Felinos del ácido que buscan la satisfacción en el lujo y en la caída de sus enemigos. <span class="page">(pág. 84)</span></p>
+<p class="fam" data-fam="hydes"><a href="linajes/primordiales.html#hydes">Hydes</a>: Monstruos que experimentaron consigo mismos; académicos de la evolución forzada. <span class="page">(pág. 82)</span></p>
+<p class="fam" data-fam="las-ocho-manos"><a href="linajes/primordiales.html#las-ocho-manos">Las Ocho Manos</a>: Hombres araña de la oscuridad que acumulan secretos; organizados como un cártel. <span class="page">(pág. 81)</span></p>
+<p class="fam" data-fam="progenie-de-vodnik"><a href="linajes/primordiales.html#progenie-de-vodnik">Progenie de Vodník</a>: Sectarios anfibios del Leviatán; acechadores, espías e intermediarios silenciosos. <span class="page">(pág. 84)</span></p>
+<p class="fam" data-fam="rapaces"><a href="linajes/primordiales.html#rapaces">Rapaces</a>: La Familia más antigua, de reptiles y aves; protegen el mundo de las brechas al Afuera. <span class="page">(pág. 83)</span></p>
+</div>
+<div class="lin" data-lin="hechiceros">
+<p class="fam" data-fam="archivistas"><a href="linajes/hechiceros.html#archivistas">Archivistas</a>: Aspiran a un conocimiento casi omnisciente de su campo; la información es su moneda. <span class="page">(pág. 92)</span></p>
+<p class="fam" data-fam="custodios"><a href="linajes/hechiceros.html#custodios">Custodios</a>: Druidas de sacrificios de sangre que manipulan la vida, la muerte y la naturaleza. <span class="page">(pág. 95)</span></p>
+<p class="fam" data-fam="liberados"><a href="linajes/hechiceros.html#liberados">Liberados</a>: Rehúyen la jerarquía y la Familia formal; usan la magia para resolver problemas reales. <span class="page">(pág. 95)</span></p>
+<p class="fam" data-fam="premiere"><a href="linajes/hechiceros.html#premiere">Premiere</a>: Crean maldiciones a cambio de estatus; una gran Familia de celebridades con dinero y fama. <span class="page">(pág. 94)</span></p>
+<p class="fam" data-fam="red"><a href="linajes/hechiceros.html#red">Red</a>: Comercian con información sobre personas; rastrean, localizan o traen a quien sea. <span class="page">(pág. 93)</span></p>
+<p class="fam" data-fam="sin-rostro"><a href="linajes/hechiceros.html#sin-rostro">Sin Rostro</a>: Cambiaron su identidad por poder; criminales, mercenarios, gánsteres y asesinos. <span class="page">(pág. 92)</span></p>
+</div>
 </div>
 <h3 id="pasos">Los pasos</h3>
 <figure class="flow">

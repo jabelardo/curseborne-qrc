@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Creación de personaje:** the index has a chart of the steps («Los pasos»), like the English site's flowchart
+  but drawn for our seven steps and in Spanish: Concepto, the fork «¿Cuál es tu Senda Mayor?» (Linaje or Familia,
+  each with its Skill and Attribute points), Rol, Intereses personales, Habilidades especiales and Vínculos del
+  Círculo. It is HTML boxes with CSS arrows, so it follows the site's colours and stays readable on phones; its
+  labels are in `data/character_creation.yml` («flowchart»), and the builder checks its step ids.
+- **Written by Claude** (to review): the chart's question, branch labels and box notes.
+
 - Section **Creación de personaje** (`creacion.html`), first the Muertos as the pilot (approved by Jose), then the
   other four Lineages: the index lists the five Lineages, and each Lineage gets a page (`creacion/<file>.html`) that
   walks through the steps with its options, as on the English site. The steps are the seven groups of the Compacta's summary page (Concepto, Linaje, Familia, Rol,

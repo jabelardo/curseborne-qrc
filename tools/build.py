@@ -617,6 +617,7 @@ def check_creation():
         for field in ('label', 'text', 'compacta'):
             if not t.get(field):
                 errors.append(f'character_creation.yml: trait «{t.get("label", "?")}» has no «{field}»')
+    check_flowchart()
     spells_by_name = spell_index()
     for lin in LINEAGES['lineages']:
         if not has_creation(lin):
@@ -634,6 +635,57 @@ def check_creation():
             for sp in f['secret_spells']:
                 if sp not in spells_by_name:
                     errors.append(f'{w}: secret spell «{sp}» is not in spells.yml')
+
+
+def check_flowchart():
+    fc = CREATION.get('flowchart')
+    if not fc:
+        errors.append('character_creation.yml: no «flowchart»')
+        return
+    ids = {st.get('id') for st in CREATION.get('steps') or []}
+    boxes = [fc.get('start') or {}] + list(fc.get('rest') or [])
+    if not fc.get('question') or len(fc.get('branches') or []) != 2:
+        errors.append('character_creation.yml: the flowchart needs a question and two branches')
+    for br in fc.get('branches') or []:
+        if not br.get('answer') or not br.get('boxes'):
+            errors.append('character_creation.yml: a flowchart branch needs answer and boxes')
+        boxes += [dict(b, needs_label=True) for b in br.get('boxes') or []]
+    for b in boxes:
+        if b.get('step') not in ids:
+            errors.append(f'character_creation.yml: flowchart box with step «{b.get("step")}», not a step id')
+        if not b.get('note') or (b.get('needs_label') and not b.get('label')):
+            errors.append(f'character_creation.yml: flowchart box «{b.get("step")}» needs note (and label in a branch)')
+
+
+def flowchart_html():
+    """The steps as a chart (boxes and arrows drawn in CSS), with the fork for the Senda Mayor."""
+    nl = '\n'
+    fc = CREATION['flowchart']
+    number = {st['id']: (n, st['title']) for n, st in enumerate(CREATION['steps'], 1)}
+
+    def box(b):
+        n, title = number[b['step']]
+        return (f'<div class="flow-box"><strong>{n}. {html.escape(b.get("label") or title)}</strong>'
+                f'<small>{render(b["note"], where="flowchart")}</small></div>')
+
+    arrow = '<div class="flow-arrow" aria-hidden="true"></div>'
+    branches = []
+    for br in fc['branches']:
+        inner = f'\n{arrow}\n'.join(box(b) for b in br['boxes'])
+        branches.append(f'<div class="flow-branch">\n<div class="flow-arrow flow-answer"><span>{html.escape(br["answer"])}</span></div>\n'
+                        f'{inner}\n<div class="flow-stem" aria-hidden="true"></div>\n</div>')
+    rest = f'\n{arrow}\n'.join(box(b) for b in fc['rest'])
+    return f'''<figure class="flow">
+{box(fc["start"])}
+<div class="flow-stem flow-stem-short" aria-hidden="true"></div>
+<div class="flow-question"><span>{html.escape(fc["question"])}</span></div>
+<div class="flow-stem flow-stem-short" aria-hidden="true"></div>
+<div class="flow-fork">
+{nl.join(branches)}
+</div>
+{arrow}
+{rest}
+</figure>'''
 
 
 def point_item(pt, base, where):
@@ -853,7 +905,9 @@ def creation():
 <p>Elige tu Linaje para ver sus opciones en cada paso.</p>
 <ul class="link-list">
 {nl.join(items)}
-</ul>'''
+</ul>
+<h3 id="pasos">Los pasos</h3>
+{flowchart_html()}'''
     files['creacion.html'] = layout('Creación de personaje', body, 'chargen')
     return files
 

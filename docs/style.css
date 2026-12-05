@@ -127,6 +127,94 @@ ul.rules li, ul.lore li { margin: 0.35rem 0; }
 .status .tip > span { display: block; margin-top: 0.3rem; }
 .status .tip .resolution strong { color: var(--text); }
 
+/* Character creation: the chart of the steps (boxes and arrows drawn with CSS). */
+.flow {
+    --line: var(--accent-2);
+    --gap: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 44rem;
+    margin: 1rem auto 2rem;
+    text-align: center;
+}
+.flow-box {
+    width: min(24rem, 100%);
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
+    padding: 0.5rem 0.9rem 0.6rem;
+}
+.flow-box strong { display: block; color: var(--accent); }
+.flow-box small { display: block; color: var(--muted); line-height: 1.35; margin-top: 0.15rem; }
+.flow-arrow, .flow-stem {
+    position: relative;
+    width: 14px;
+    flex: none;
+    height: 1.8rem;
+    background: linear-gradient(var(--line), var(--line)) center top / 2px 100% no-repeat;
+}
+.flow-arrow { background-size: 2px calc(100% - 8px); }
+.flow-arrow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+    border-top: 9px solid var(--line);
+}
+.flow-stem-short { height: 0.9rem; }
+.flow-question {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 16rem;
+    max-width: 100%;
+    min-height: 5.5rem;
+    padding: 0 3.2rem;
+    font-weight: bold;
+    line-height: 1.25;
+}
+.flow-question::before, .flow-question::after {
+    content: "";
+    position: absolute;
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.flow-question::before { inset: 0; background: var(--line); }
+.flow-question::after { inset: 2px 5px; background: var(--bg-3); }
+.flow-question span { position: relative; z-index: 1; }
+.flow-fork {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gap);
+    width: 100%;
+}
+.flow-fork::before, .flow-fork::after {
+    content: "";
+    position: absolute;
+    left: calc((100% - var(--gap)) / 4);
+    right: calc((100% - var(--gap)) / 4);
+    height: 2px;
+    background: var(--line);
+}
+.flow-fork::before { top: 0; }
+.flow-fork::after { bottom: 0; }
+.flow-branch { display: flex; flex-direction: column; align-items: center; }
+.flow-branch .flow-box { width: min(18rem, 100%); }
+.flow-branch .flow-stem { flex: 1 0 1rem; }
+.flow-answer { height: 2.4rem; }
+.flow-answer span {
+    position: absolute;
+    left: calc(100% + 0.4rem);
+    top: 0.35rem;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--muted);
+}
+
 footer {
     border-top: 1px solid var(--border);
     color: var(--muted);
@@ -155,6 +243,8 @@ footer {
     .attrs .attr-sep { display: inline; }
     table.cards tr.sub th { padding-left: 0; }
     .table-wrap { overflow-x: visible; }
+    .flow { --gap: 0.6rem; }
+    .flow-box { padding: 0.45rem 0.6rem 0.5rem; }
 }
 
 @media print {

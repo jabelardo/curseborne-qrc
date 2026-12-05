@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Creación de personaje** is now one page (`creacion.html`) instead of five that repeated the same steps, Roles,
+  contact tags, Bazas and starting traits: a Lineage picker (sticky at the top) shows that Lineage's options in each
+  step (Senda de Linaje, Tormentos, Familias, Herencia y Condena, Hechizos, Motivos). The choice is in the address
+  (`creacion.html?linaje=muertos`, which the Lineage pages link to) and is remembered between visits; before any
+  choice, the five Lineages are listed under the picker. Without JavaScript the page shows every Lineage's options,
+  each under its name. The former pages `creacion/<file>.html` redirect to the new address. Every box of the chart
+  links to its step, and its notes to the tables they talk about (Senda de Linaje, Tormentos, Familias, Roles,
+  contact tags, Bazas, Herencia y Condena, Hechizos, Motivos, starting traits). The builder now refuses duplicate ids
+  on any page and chart links to ids the page lacks.
+- **Written by Claude** (to review): «Elige un Linaje para ver aquí sus opciones.» and the redirect pages' sentence
+  «Esta página está ahora en Creación de personaje.»
+
 - **Creación de personaje:** the index has a chart of the steps («Los pasos»), like the English site's flowchart
   but drawn for our seven steps and in Spanish: Concepto, the fork «¿Cuál es tu Senda Mayor?» (Linaje or Familia,
   each with its Skill and Attribute points), Rol, Intereses personales, Habilidades especiales and Vínculos del

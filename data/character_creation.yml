@@ -1,7 +1,7 @@
-# Character creation (Edición Compacta, ch. 3 «Creación de personajes»): an index page (creacion.html) and one page
-# per Lineage (creacion/<file>.html) that walks through the steps with that Lineage's options, as on the English site.
+# Character creation (Edición Compacta, ch. 3 «Creación de personajes»): one page (creacion.html) that walks through
+# the steps with the options of the Lineage the reader picks (static/creacion.js), as the English site's pages do.
 # The steps are the seven groups of the Compacta's summary page; the Lineage's own options (Senda de Linaje and de
-# Familia, Tormentos, Hechizos Secretos, Motivos) are in lineages.yml, and a Lineage gets its page once they are there.
+# Familia, Tormentos, Hechizos Secretos, Motivos) are in lineages.yml, and a Lineage appears on the page once they are there.
 #
 # Summaries written by Claude from the Spanish text of the Compacta, checked against the Core (ch. 5). A point that
 # only the Core has carries only a `core` reference (its page shows as «LR»).
@@ -22,7 +22,8 @@
 #                   compacta, core, effect
 #   traits          the starting traits: label, text, compacta, core
 #   flowchart       the chart of the steps on the index page (drawn in CSS, as the English site's flowchart):
-#     start, rest   boxes for a whole step: step (a step id: the box shows its number and title), note
+#     start, rest   boxes for a whole step: step (a step id: the box shows its number and title and links to the
+#                   step), note: its items, a string or {text, to} (to: an id on the page, e.g. tormentos)
 #     question      the fork: which Path is the Senda Mayor
 #     branches      the two columns: answer (the label on its arrow), boxes (step, label in place of the step's
 #                   title, note)
@@ -569,31 +570,54 @@ traits:
     compacta: B-CMP-0036
     core: c4-ES-03666
 flowchart:
-  start: {step: concepto, note: Una línea y un nombre}
+  start:
+    step: concepto
+    note: [Una línea y un nombre]
   question: ¿Cuál es tu Senda Mayor?
   branches:
     - answer: El Linaje
       boxes:
         - step: linaje
           label: 'Linaje: Senda Mayor'
-          note: 6 puntos en 3 Habilidades · 10 puntos de Atributo · tormento de Linaje
+          note:
+            - {text: 6 puntos en 3 Habilidades, to: senda-de-linaje}
+            - {text: 10 puntos de Atributo, to: senda-de-linaje}
+            - {text: tormento de Linaje, to: tormentos}
         - step: familia
           label: 'Familia: Senda Menor'
-          note: 3 puntos en 3 Habilidades · 4 puntos de Atributo
+          note:
+            - {text: 3 puntos en 3 Habilidades, to: familias}
+            - {text: 4 puntos de Atributo, to: familias}
     - answer: La Familia
       boxes:
         - step: linaje
           label: 'Linaje: Senda Menor'
-          note: 3 puntos en 3 Habilidades · 4 puntos de Atributo · tormento de Linaje
+          note:
+            - {text: 3 puntos en 3 Habilidades, to: senda-de-linaje}
+            - {text: 4 puntos de Atributo, to: senda-de-linaje}
+            - {text: tormento de Linaje, to: tormentos}
         - step: familia
           label: 'Familia: Senda Mayor'
-          note: 6 puntos en 3 Habilidades · 10 puntos de Atributo
+          note:
+            - {text: 6 puntos en 3 Habilidades, to: familias}
+            - {text: 10 puntos de Atributo, to: familias}
   rest:
     - step: rol
-      note: 'Senda Menor: 3 puntos de Habilidad · 4 puntos de Atributo'
+      note:
+        - {text: 'Senda Menor: 3 puntos de Habilidad', to: roles}
+        - {text: 4 puntos de Atributo, to: roles}
     - step: intereses
-      note: 4 puntos de Habilidad · contactos · aspiraciones · tormento personal · 5 puntos de Bazas
+      note:
+        - 4 puntos de Habilidad
+        - {text: contactos, to: etiquetas-de-contacto}
+        - aspiraciones
+        - tormento personal
+        - {text: 5 puntos de Bazas, to: bazas}
     - step: especiales
-      note: Herencia y Condena de la Senda Mayor · 3 hechizos · un Motivo · rasgos iniciales
+      note:
+        - {text: Herencia y Condena de la Senda Mayor, to: herencia-y-condena}
+        - {text: 3 hechizos, to: hechizos}
+        - {text: un Motivo, to: motivos}
+        - {text: rasgos iniciales, to: rasgos-iniciales}
     - step: vinculos
-      note: Vínculos con los demás personajes · Aspiración de Círculo
+      note: [Vínculos con los demás personajes, Aspiración de Círculo]

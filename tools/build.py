@@ -115,7 +115,7 @@ def built_sections():
     return {s['id'] for s in SITE['sections'] if s['id'] in BUILDERS and BUILDERS[s['id']][0]() is not None}
 
 
-def layout(title, body, current='', base=''):
+def layout(title, body, current='', base='', head=''):
     built = built_sections()
     links = []
     for s in SITE['sections']:
@@ -133,7 +133,7 @@ def layout(title, body, current='', base=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
-<link rel="stylesheet" href="{base}style.css">
+<link rel="stylesheet" href="{base}style.css">{nl + head if head else ""}
 </head>
 <body>
 <header>
@@ -434,7 +434,7 @@ def lineage_page(lin):
              f'<p>{render(lin["shorthand"], base, where)} <span class="page">(pág. {page_ref(lin, where)})</span></p>']
     facts = [f'<li><strong>Prácticas:</strong> {practices}</li>'] if practices else []
     if has_creation(lin):
-        facts.append(f'<li><strong>Creación de personaje:</strong> <a href="{base}creacion/{lin["file"]}.html">las '
+        facts.append(f'<li><strong>Creación de personaje:</strong> <a href="{base}creacion.html?linaje={lin["file"]}">las '
                      f'opciones de los {html.escape(lin["name"])}, paso a paso</a></li>')
     if facts:
         parts.append(f'<ul class="facts">{"".join(facts)}</ul>')
@@ -651,22 +651,40 @@ def check_flowchart():
             errors.append('character_creation.yml: a flowchart branch needs answer and boxes')
         boxes += [dict(b, needs_label=True) for b in br.get('boxes') or []]
     for b in boxes:
+        w = f'character_creation.yml: flowchart box «{b.get("step")}»'
         if b.get('step') not in ids:
-            errors.append(f'character_creation.yml: flowchart box with step «{b.get("step")}», not a step id')
-        if not b.get('note') or (b.get('needs_label') and not b.get('label')):
-            errors.append(f'character_creation.yml: flowchart box «{b.get("step")}» needs note (and label in a branch)')
+            errors.append(f'{w}: not a step id')
+        if b.get('needs_label') and not b.get('label'):
+            errors.append(f'{w}: a box in a branch needs a label')
+        note = b.get('note')
+        if not isinstance(note, list) or not note or not all(
+                isinstance(it, str) or (isinstance(it, dict) and it.get('text') and it.get('to')) for it in note):
+            errors.append(f'{w}: note must be a list of strings or {{text, to}}')
+
+
+def flowchart_targets():
+    """The page ids the flowchart links to: the steps and the «to» of the note items."""
+    fc = CREATION['flowchart']
+    boxes = [fc['start'], *fc['rest'], *(b for br in fc['branches'] for b in br['boxes'])]
+    return {b['step'] for b in boxes} | {it['to'] for b in boxes for it in b['note'] if isinstance(it, dict)}
 
 
 def flowchart_html():
-    """The steps as a chart (boxes and arrows drawn in CSS), with the fork for the Senda Mayor."""
+    """The steps as a chart (boxes and arrows drawn in CSS), with the fork for the Senda Mayor. Each box links to its
+    step, and a note item with «to» to that part of the page."""
     nl = '\n'
     fc = CREATION['flowchart']
     number = {st['id']: (n, st['title']) for n, st in enumerate(CREATION['steps'], 1)}
 
+    def item(it):
+        if isinstance(it, str):
+            return render(it, where='flowchart')
+        return f'<a href="#{it["to"]}">{render(it["text"], where="flowchart")}</a>'
+
     def box(b):
         n, title = number[b['step']]
-        return (f'<div class="flow-box"><strong>{n}. {html.escape(b.get("label") or title)}</strong>'
-                f'<small>{render(b["note"], where="flowchart")}</small></div>')
+        return (f'<div class="flow-box"><strong><a href="#{b["step"]}">{n}. {html.escape(b.get("label") or title)}</a></strong>'
+                f'<small>{" · ".join(item(it) for it in b["note"])}</small></div>')
 
     arrow = '<div class="flow-arrow" aria-hidden="true"></div>'
     branches = []
@@ -863,52 +881,89 @@ def creation_inserts(lin, base):
             'traits': traits}
 
 
-def creation_page(lin):
-    """creacion/<file>.html: the steps of character creation with one Lineage's options."""
-    nl = '\n'
-    base = '../'
-    where = lin['name']
-    title = f'Creación de personaje: {lin["title"][0].lower()}{lin["title"][1:]}'
-    inserts = creation_inserts(lin, base)
-    steps = CREATION['steps']
-    toc = ' · '.join(f'<a href="#{st["id"]}">{n}. {html.escape(st["title"])}</a>' for n, st in enumerate(steps, 1))
-    parts = [f'<h2>{html.escape(title)}</h2>',
-             f'<p>{render(CREATION["intro"], base, "creation intro")} '
-             f'<span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>',
-             f'<ul class="facts"><li><strong>Linaje:</strong> <a href="{base}linajes/{lin["file"]}.html">'
-             f'{html.escape(lin["title"])}</a>: reglas, Familias y trasfondo</li></ul>',
-             f'<p class="toc">{toc}</p>']
-    for n, st in enumerate(steps, 1):
-        w = f'{where}: step {st["title"]}'
-        points = nl.join(point_item(pt, base, w) for pt in st['points'])
-        parts.append(f'<h3 id="{st["id"]}">{n}. {html.escape(st["title"])} <span class="page">(pág. {page_ref(st, w)})</span></h3>\n'
-                     f'<ul class="rules">\n{points}\n</ul>')
-        parts.extend(inserts[ins]() for ins in st.get('insert') or [])
-    parts.append(f'<p><a href="{base}creacion.html">← Creación de personaje</a> · '
-                 f'<a href="{base}linajes/{lin["file"]}.html">{html.escape(lin["title"])}</a></p>')
-    return layout(title, nl.join(parts), 'chargen', base)
+# Inserts that change with the Lineage: the id of the section that holds one block per Lineage. The common inserts
+# that have no id of their own get a wrapper section (roles, bazas), so the flowchart can link to them.
+LINEAGE_INSERTS = {'lineage_path': 'senda-de-linaje', 'torments': 'tormentos', 'families': 'familias',
+                   'inheritance': 'herencia-y-condena', 'spells': 'hechizos', 'motifs': 'motivos'}
+COMMON_WRAPPERS = {'roles': 'roles', 'edges': 'bazas'}
+ID_ATTR = re.compile(r'(?<![\w-])id="([^"]+)"')
 
 
 def creation():
+    """creacion.html: the steps of character creation with every Lineage's options; static/creacion.js shows the
+    chosen Lineage's (?linaje=<file>). Without JavaScript all are shown, each under its Lineage's name."""
     check_creation()
     nl = '\n'
-    files, items = {}, []
-    for lin in LINEAGES['lineages']:
-        if has_creation(lin):
-            items.append(f'<li><a href="creacion/{lin["file"]}.html">{html.escape(lin["title"])}</a>: '
-                         f'{render(lin["shorthand"], where=lin["name"])}</li>')
-            files[f'creacion/{lin["file"]}.html'] = creation_page(lin)
-        else:
-            items.append(f'<li><span class="pending">{html.escape(lin["title"])}</span> <small>(en preparación)</small></li>')
-    body = f'''<h2>Creación de personaje</h2>
-<p>{render(CREATION["intro"], where="character_creation.yml")} <span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>
-<p>Elige tu Linaje para ver sus opciones en cada paso.</p>
-<ul class="link-list">
-{nl.join(items)}
-</ul>
-<h3 id="pasos">Los pasos</h3>
-{flowchart_html()}'''
-    files['creacion.html'] = layout('Creación de personaje', body, 'chargen')
+    lineages = [lin for lin in LINEAGES['lineages'] if has_creation(lin)]
+    if not lineages:
+        errors.append('character_creation.yml: no Lineage has its creation options in lineages.yml')
+        return {}
+    inserts = {lin['file']: creation_inserts(lin, '') for lin in lineages}
+    common = inserts[lineages[0]['file']]
+    none = '<p class="lin-none">Elige un <a href="#elige">Linaje</a> para ver aquí sus opciones.</p>'
+
+    def per_lineage(ins):
+        blocks = []
+        for lin in lineages:
+            f = lin['file']
+            inner = ID_ATTR.sub(lambda m: f'id="{f}-{m.group(1)}"', inserts[f][ins]())
+            blocks.append(f'<div class="lin" data-lin="{f}">\n<p class="lin-label">{html.escape(lin["title"])}</p>\n'
+                          f'{inner}\n</div>')
+        return f'<section id="{LINEAGE_INSERTS[ins]}" class="per-lineage">\n{none}\n{nl.join(blocks)}\n</section>'
+
+    picker = ''.join(f'<a href="?linaje={lin["file"]}" data-lin-choice="{lin["file"]}">{html.escape(lin["name"])}</a>'
+                     for lin in lineages)
+    intros = nl.join(f'<div class="lin" data-lin="{lin["file"]}"><p><a href="linajes/{lin["file"]}.html">'
+                     f'{html.escape(lin["title"])}</a>: {render(lin["shorthand"], where=lin["name"])}</p></div>'
+                     for lin in lineages)
+    parts = ['<div class="creation">',
+             '<h2>Creación de personaje</h2>',
+             f'<p>{render(CREATION["intro"], where="character_creation.yml")} '
+             f'<span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>',
+             '<p>Elige tu Linaje para ver sus opciones en cada paso.</p>',
+             f'<div class="lin-picker" id="elige" role="group" aria-label="Linaje"><span>Linaje:</span>{picker}</div>',
+             f'<div class="lin-intro">\n{intros}\n</div>',
+             '<h3 id="pasos">Los pasos</h3>',
+             flowchart_html()]
+    for n, st in enumerate(CREATION['steps'], 1):
+        w = f'step {st["title"]}'
+        points = nl.join(point_item(pt, '', w) for pt in st['points'])
+        parts.append(f'<h3 id="{st["id"]}">{n}. {html.escape(st["title"])} <span class="page">(pág. {page_ref(st, w)})</span></h3>\n'
+                     f'<ul class="rules">\n{points}\n</ul>')
+        for ins in st.get('insert') or []:
+            if ins in LINEAGE_INSERTS:
+                parts.append(per_lineage(ins))
+            elif ins in COMMON_WRAPPERS:
+                parts.append(f'<section id="{COMMON_WRAPPERS[ins]}">\n{common[ins]()}\n</section>')
+            else:
+                parts.append(common[ins]())
+    parts.append('</div>')
+    body = nl.join(parts)
+    ids = set(ID_ATTR.findall(body))
+    for target in sorted(flowchart_targets() - ids):
+        errors.append(f'character_creation.yml: the flowchart links to «#{target}», not an id on creacion.html')
+    files_attr = ' '.join(lin['file'] for lin in lineages)
+    show = ',\n'.join(f'html[data-lin="{lin["file"]}"] .lin[data-lin="{lin["file"]}"]' for lin in lineages)
+    head = (f'<style>\n{show} {{ display: block; }}\n</style>\n'
+            f'<script src="creacion.js" data-lineages="{files_attr}"></script>')
+    files = {'creacion.html': layout('Creación de personaje', body, 'chargen', head=head)}
+    # the former per-Lineage pages (online on 2026-12-05) send to the single page
+    for lin in lineages:
+        target = f'../creacion.html?linaje={lin["file"]}'
+        files[f'creacion/{lin["file"]}.html'] = f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={target}">
+<link rel="canonical" href="{target}">
+<title>Creación de personaje · {html.escape(SITE["title"])}</title>
+</head>
+<body>
+<p>Esta página está ahora en <a href="{target}">Creación de personaje</a>.</p>
+</body>
+</html>
+'''
     return files
 
 
@@ -928,6 +983,10 @@ def main():
     for ident, (data, build) in BUILDERS.items():
         if data() is not None:
             files.update(build())
+    for name, content in files.items():
+        dup = sorted({i for i in ID_ATTR.findall(content) if ID_ATTR.findall(content).count(i) > 1})
+        if dup:
+            errors.append(f'{name}: duplicate ids {", ".join(dup)}')
     if errors:
         for e in dict.fromkeys(errors):
             print('ERROR', e, file=sys.stderr)

@@ -20,13 +20,14 @@ which is in `original/` (git-ignored: **never commit or publish it**).
    English site only shows which entries exist, which fields they have and how short the summaries are. Never
    translate its wording.
 2. **References go to the Edición Compacta in preference to the Core** (Jose, 2026-12-05), never to the English
-   books. Give each entry a `compacta` label (`A-CMP-xxxx`) when the Compacta has the rule and a `core` label
-   (`cN-ES-xxxxx`) when the Core has it; the page shown is the Compacta's, or the Core's marked «LR» if the Compacta
-   lacks it. Compacta-only entries (e.g. the status effects Hueso Roto and Empalado) are included. Run
-   `tools/pages.py` after adding references.
+   books. Give each entry a `compacta` reference (a label such as `A-CMP-xxxx`, or `text:phrase@label`) when the
+   Compacta has the rule, and a `core` one (`cN-ES-xxxxx`) when the Compacta lacks it (the status effects carry both);
+   the page shown is the Compacta's, or the Core's marked «LR». Compacta-only entries (e.g. the status effects Hueso
+   Roto and Empalado) are included. Run `tools/pages.py` after adding references.
 3. **Random Liminality is left out** for now (its tables only exist on the English site's server).
 4. Every summary is text written by Claude: list new or changed ones in `CHANGELOG.md` so Jose can review them.
-5. Lists keep Spanish alphabetical order.
+5. Lists keep Spanish alphabetical order. Exception: a Trick with `under` (the grapple Tricks) follows the Trick
+   it depends on.
 6. `docs/` is generated: edit `data/`, `static/` or `tools/`, then run `python3 tools/build.py`.
 7. Don't create the GitHub repository (Jose does it) and commit or push only when he asks.
 

@@ -67,7 +67,7 @@ th, td { border: 1px solid var(--border); padding: 0.45rem 0.6rem; text-align: l
 thead th { background: var(--bg-3); color: var(--accent); }
 tbody tr:nth-child(even) { background: var(--bg-2); }
 tbody th { font-weight: bold; min-width: 8rem; }
-tbody th small { font-weight: normal; color: var(--muted); }
+tbody th small { font-weight: normal; color: var(--muted); display: inline-block; line-height: 1.3; margin-top: 0.15rem; }
 td.num { text-align: center; white-space: nowrap; }
 tr:target { outline: 2px solid var(--accent); outline-offset: -2px; }
 
@@ -75,6 +75,10 @@ tr:target { outline: 2px solid var(--accent); outline-offset: -2px; }
 table.cards { table-layout: fixed; }
 table.cards col.c-name { width: 10.5rem; }
 table.cards col.c-page { width: 3.6rem; }
+table.cards col.c-cost { width: 4.6rem; }
+tr.sub th { padding-left: 1.4rem; }
+.sub-mark { color: var(--muted); font-weight: normal; }
+.toc { line-height: 1.9; }
 
 /* A status effect named in a text: pop-up card on hover or tap. */
 .status { position: relative; }
@@ -123,8 +127,11 @@ footer {
     table.cards th, table.cards td { border: none; padding: 0.15rem 0; }
     table.cards tbody th { padding-right: 4.5rem; color: var(--accent); }
     table.cards td[data-label]::before { content: attr(data-label) ": "; font-weight: bold; color: var(--muted); }
-    table.cards td.num { position: absolute; top: 0.5rem; right: 0.7rem; padding: 0.15rem 0; }
-    table.cards td.num::before { content: "pág. "; font-weight: normal; }
+    table.cards td.num[data-label="Pág."] { position: absolute; top: 0.5rem; right: 0.7rem; padding: 0.15rem 0; }
+    table.cards td.num[data-label="Pág."]::before { content: "pág. "; font-weight: normal; }
+    table.cards td.num[data-label="Coste"] { position: static; text-align: left; }
+    table.cards tr.sub { margin-left: 1.2rem; }
+    table.cards tr.sub th { padding-left: 0; }
     .table-wrap { overflow-x: visible; }
 }
 

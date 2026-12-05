@@ -1,0 +1,487 @@
+# Tricks (Edición Compacta, appendix «Trucos», which collects the Tricks of the whole book).
+#
+# Summaries written by Claude from the Spanish text of the appendix, using its terms. Three Tricks the appendix leaves
+# out come from ch. 4: Espécimen Perfecto (box «Trucos de investigación») and Confundir and Tambalear (weapon tag
+# Conmocionante). The Tricks tied to a Lineage or a Family (ch. 2) belong to the Lineages section.
+# Top level:
+#   compacta    the rule for spending extra successes on Tricks (ch. 4, «Paso 5»); shown after the intro
+#   intro       what Tricks are
+#   appendix    {compacta, text}: the note that points to the appendix; {page} in the text becomes its page
+#   groups      in the appendix's order
+# Fields of each group:
+#   id          page address of the group (trucos.html#id), Spanish
+#   title       as in the appendix
+#   intro       one line: when these Tricks can be bought
+#   tricks      listed in Spanish alphabetical order on the page; data order doesn't matter, except for `under`
+# Fields of each Trick:
+#   name        as in the book
+#   cost        in successes (aciertos): "2", "1–3", "0"
+#   compacta    «text:phrase@label»: the page where the phrase first appears from the group heading's page on
+#               (tools/pages.py turns it into a page number)
+#   effect      what it does, in one or two sentences
+#   requires    optional: what gives access to it (Baza, hechizo, etiqueta, reliquia, cualidad)
+#   under       optional: the Trick it depends on; it is listed right after it, indented, in data order
+compacta: A-CMP-0050
+intro: >-
+  Tras cubrir la dificultad de una acción, los aciertos extra pueden pagar Complicaciones o comprar Trucos, que
+  permiten hacer más con la acción. Puedes comprar tantos Trucos como aciertos te queden, pero cada uno solo una vez
+  por acción, salvo que se indique lo contrario. El coste de cada Truco está en aciertos.
+appendix:
+  compacta: ap-CMP-0021
+  text: >-
+    Las páginas remiten al apéndice «Trucos» de la *Edición Compacta* (pág. {page}), que los recopila; las de
+    Confundir, Tambalear y Espécimen Perfecto, que no están en él, remiten al capítulo 4.
+
+groups:
+  - id: generales
+    title: Trucos Generales
+    intro: Se pueden comprar en cualquier acción.
+    tricks:
+      - name: Asistir
+        cost: "2"
+        compacta: "text:Asistir (2@ap-CMP-0023"
+        effect: >-
+          Tu acción exitosa se extiende a un aliado, que supera la dificultad de esa misma acción sin aciertos
+          adicionales.
+      - name: Reforzar
+        cost: "1–3"
+        compacta: "text:Reforzar (1-3@ap-CMP-0023"
+        effect: Añade a la reserva tanto Ímpetu como aciertos gastes.
+      - name: Complicar
+        cost: "1–3"
+        compacta: "text:Complicar (1-3@ap-CMP-0023"
+        effect: >-
+          Crea una Complicación al objetivo: Menor (1 acierto), Moderada (2) o Mayor (3). Si no la paga, obtienes un
+          beneficio, como infligirle daño adicional, derribarlo, conseguir información personal sobre él o descubrir
+          un secreto.
+      - name: Onda expansiva
+        cost: "2"
+        compacta: "text:Onda expansiva (2@ap-CMP-0023"
+        effect: >-
+          Aplica el efecto de tu acción a otro objetivo; si su dificultad es mayor, cubre la diferencia con aciertos.
+          Se puede comprar varias veces en la misma acción.
+
+  - id: defensa
+    title: Trucos de Defensa
+    intro: Se compran en las acciones para defenderse de un ataque.
+    tricks:
+      - name: Baluarte
+        cost: "1–3"
+        compacta: "text:Baluarte (1-3@ap-CMP-0029"
+        requires: reliquia Placa Bendita
+        effect: >-
+          +1 a la puntuación de armadura de esa armadura por acierto, hasta el final de tu próximo turno. Una vez por
+          ronda.
+      - name: Lanzarse a Cubierto
+        cost: "1"
+        compacta: "text:Lanzarse a Cubierto (1@ap-CMP-0029"
+        effect: >-
+          Ante un ataque a distancia, te mueves hasta un rango de distancia para ponerte tras una cobertura del Área,
+          que absorbe las heridas.
+      - name: Esquivar
+        cost: "1–3"
+        compacta: "text:Esquivar (1-3@ap-CMP-0029"
+        effect: +1 a la Defensa física por acierto.
+      - name: Rodar
+        cost: "1"
+        compacta: "text:Rodar (1@ap-CMP-0029"
+        effect: Te alejas un rango de distancia del atacante cuando termina el ataque.
+      - name: Evadir
+        cost: "1–3"
+        compacta: "text:Evadir (1-3@ap-CMP-0029"
+        effect: Cada acierto aumenta la dificultad para que un oponente use contra ti la acción de movimiento *Arremeter*.
+
+  - id: universales
+    title: Trucos Universales de Combate
+    intro: Se compran en cualquier acción de ataque.
+    tricks:
+      - name: Avanzar
+        cost: "1"
+        compacta: "text:Avanzar (1@ap-CMP-0036"
+        requires: Baza Movimiento Táctico
+        effect: >-
+          En una acción de Iniciativa, pasas de rango medio a corto, o de corto a cercano, respecto a tu enemigo.
+      - name: Atención
+        cost: "2"
+        compacta: "text:Atención (2@ap-CMP-0036"
+        effect: >-
+          La víctima te atacará en la siguiente ronda de combate, salvo que el combate acabe antes o que alguien le
+          aplique este Truco después que tú.
+      - name: Crítico
+        cost: "3"
+        compacta: "text:Crítico (3@ap-CMP-0036"
+        effect: Inflige una herida adicional.
+      - name: Distracción
+        cost: "1"
+        compacta: "text:Distracción (1@ap-CMP-0036"
+        effect: >-
+          El objetivo sufre +1 a la dificultad en sus ataques de Combate a Distancia y Atletismo hasta el final de tu
+          siguiente turno.
+      - name: Finta
+        cost: "1–3"
+        compacta: "text:Finta (1-3@ap-CMP-0036"
+        effect: >-
+          Mejora +1 por acierto al próximo ataque contra ese oponente, tuyo o del aliado que designes al comprar el
+          Truco.
+      - name: Esperar
+        cost: "2"
+        compacta: "text:Esperar (2@ap-CMP-0036"
+        requires: Baza Emboscador
+        effect: >-
+          En la primera ronda de acción de protagonismo, interrumpes la acción de cualquier personaje para actuar antes
+          que él, sabiendo ya lo que planea. Solo si aún no has actuado en la ronda.
+      - name: Defensa Ágil
+        cost: "1–3"
+        compacta: "text:Defensa Ágil (1-3@ap-CMP-0036"
+        requires: Baza Defensa Ágil
+        effect: >-
+          En una acción de Iniciativa, Mejora igual a los aciertos gastados en tu primera acción Defensiva de esta
+          ronda.
+      - name: Aflojar el Golpe
+        cost: "0"
+        compacta: "text:Aflojar el Golpe (0@ap-CMP-0036"
+        effect: No infliges daño y a cambio obtienes 1 acierto para otro Truco de Combate.
+
+  - id: cuerpo-a-cuerpo
+    title: Trucos de Combate Cuerpo a Cuerpo (Melé)
+    intro: Se compran al atacar con la Habilidad Combate Cuerpo a Cuerpo.
+    tricks:
+      - name: Romper Agarre
+        cost: "1"
+        compacta: "text:Romper Agarre (1@ap-CMP-0046"
+        effect: >-
+          Contra un personaje atrapado en un agarre del que no formas parte: pone fin a su [[Agarrado]].
+      - name: Desarmar
+        cost: "2"
+        compacta: "text:Desarmar (2@ap-CMP-0046"
+        effect: >-
+          El oponente suelta el arma u objeto que empuña. Con 1 acierto más, el objeto queda a un rango de distancia de
+          su portador.
+      - name: Establecer Agarre
+        cost: "1"
+        compacta: "text:Establecer Agarre (1@ap-CMP-0046"
+        effect: >-
+          Aplicas [[Agarrado]] al oponente. En tus ataques contra él puedes comprar cualquier Truco normal de Combate
+          Cuerpo a Cuerpo, y estos:
+      - name: Soltarse
+        cost: "1"
+        under: Establecer Agarre
+        compacta: "text:Soltarse (1@ap-CMP-0046"
+        effect: Te liberas del agarre y resuelves [[Agarrado]].
+      - name: Inmovilizar
+        cost: "1"
+        under: Establecer Agarre
+        compacta: "text:Inmovilizar (1@ap-CMP-0046"
+        effect: >-
+          Solo contra quien tú has agarrado: sueltas el agarre y le aplicas [[Inmovilizado]].
+      - name: Someter
+        cost: "2"
+        under: Establecer Agarre
+        compacta: "text:Someter (2@ap-CMP-0046"
+        effect: >-
+          Ganas el control del agarre: resuelves [[Agarrado]] y se lo aplicas a tu oponente.
+      - name: Lanzar persona
+        cost: "2"
+        under: Establecer Agarre
+        compacta: "text:Lanzar persona (2@ap-CMP-0046"
+        effect: >-
+          Solo contra quien tú has agarrado: lo lanzas a un rango de distancia en cualquier dirección.
+      - name: Derribar/Zancadilla
+        cost: "1"
+        compacta: "text:Derribar/Zancadilla (1@ap-CMP-0046"
+        effect: Derribas al oponente donde se encuentre.
+      - name: Agarrar Objeto
+        cost: "2"
+        compacta: "text:Agarrar Objeto (2@ap-CMP-0046"
+        effect: >-
+          Te apoderas de un objeto que lleva el oponente (si no está atado ni sujeto a él). Necesitas una mano libre.
+      - name: Empujar
+        cost: "1"
+        compacta: "text:Empujar (1@ap-CMP-0046"
+        effect: >-
+          Empujas al oponente un rango de distancia hacia atrás: hasta rango corto, o hasta rango medio si tu arma tiene
+          la etiqueta *Alcance*.
+      - name: Romper
+        cost: "3"
+        compacta: "text:Romper (3@ap-CMP-0046"
+        effect: >-
+          Dañas una pieza del equipo del oponente (arma, armadura u otra), que queda inutilizable el resto de la
+          escena.
+
+  - id: distancia
+    title: Trucos de Combate a Distancia
+    intro: Se compran al atacar a distancia.
+    tricks:
+      - name: Destruir Objeto
+        cost: "2"
+        compacta: "text:Destruir Objeto (2@ap-CMP-0059"
+        effect: Destruyes un objeto del Área, como una cobertura ligera o una barrera.
+      - name: Precisar
+        cost: "1–3"
+        compacta: "text:Precisar (1-3@ap-CMP-0059"
+        effect: >-
+          Complicación Menor al siguiente ataque del objetivo; si no la paga, recibe 1 herida automática. Cada acierto
+          adicional sube un nivel la Complicación.
+      - name: Derribar a Distancia
+        cost: "2"
+        compacta: "text:Derribar a Distancia (2@ap-CMP-0059"
+        effect: Derribas al oponente donde se encuentre.
+
+  - id: etiquetas
+    title: Trucos de Etiquetas de Armas
+    intro: Se compran al atacar con un arma que tenga la etiqueta indicada.
+    tricks:
+      - name: Romper Hueso
+        cost: "2"
+        compacta: "text:Romper Hueso (2@ap-CMP-0064"
+        requires: etiqueta Aplastante
+        effect: Inflige [[Hueso Roto]].
+      - name: Quemar
+        cost: "1"
+        compacta: "text:Quemar (1@ap-CMP-0064"
+        requires: etiqueta Ígnea
+        effect: Inflige [[Ardiendo]].
+      - name: Electrocutar
+        cost: "2"
+        compacta: "text:Electrocutar (2@ap-CMP-0064"
+        requires: etiqueta Electrificada
+        effect: Inflige [[Aturdido]]; si el objetivo está en el agua, obtienes Ventaja de Poder 2 en los ataques.
+      - name: Fragmentar
+        cost: "1"
+        compacta: "text:Fragmentar (1@ap-CMP-0064"
+        requires: etiqueta Astillante
+        effect: >-
+          Inflige [[Infectado]]. Un adversario con la cualidad *Regeneración* debe gastar una acción simple en extraer
+          los fragmentos antes de poder regenerarse.
+      - name: Veneno
+        cost: "1–3"
+        compacta: "text:Veneno (1-3@ap-CMP-0064"
+        requires: etiqueta Venenosa
+        effect: Inflige [[Toxina de Acción Rápida]].
+      - name: Ensartar
+        cost: "2"
+        compacta: "text:Ensartar (2@ap-CMP-0064"
+        requires: etiqueta Ensartadora
+        effect: Inflige [[Empalado]].
+      - name: Aturdir
+        cost: "2"
+        compacta: "text:Aturdir (2@ap-CMP-0064"
+        requires: etiqueta Aturdidora
+        effect: Inflige [[Aturdido]].
+      - name: Sufrimiento
+        cost: "2"
+        compacta: "text:Sufrimiento (2@ap-CMP-0064"
+        requires: etiqueta Dolorosa
+        effect: Inflige [[Agonía]].
+      - name: Herida
+        cost: "1"
+        compacta: "text:Herida (1@ap-CMP-0064"
+        requires: etiqueta Hiriente
+        effect: Inflige [[Sangrando]].
+      # Not in the appendix: ch. 4, weapon tag Conmocionante.
+      - name: Confundir
+        cost: "2"
+        compacta: "text:Confundir (2@B-CMP-0322"
+        requires: etiqueta Conmocionante
+        effect: Inflige [[Confundido]].
+      - name: Tambalear
+        cost: "2"
+        compacta: "text:Tambalear (2@B-CMP-0322"
+        requires: etiqueta Conmocionante
+        effect: Inflige [[Mareado]].
+
+  - id: investigacion
+    title: Trucos de Investigación
+    intro: Se compran en una acción de investigación.
+    tricks:
+      - name: Evidencia Adicional
+        cost: "1"
+        compacta: "text:Evidencia Adicional (1@ap-CMP-0075"
+        effect: Obtienes una pieza de evidencia adicional.
+      - name: Preguntas y Respuestas
+        cost: "1–3"
+        compacta: "text:Preguntas y Respuestas (1-3@ap-CMP-0075"
+        effect: >-
+          Una pregunta por acierto al Guía Narrativo sobre la pista que investigas; puede sugerirte preguntas, o puedes
+          preguntar sobre cómo recopilas la información.
+      - name: Pista Inesperada
+        cost: "3"
+        compacta: "text:Pista Inesperada (3@ap-CMP-0075"
+        effect: Obtienes una nueva pista de inmediato.
+      # Not in the appendix: ch. 4, box «Trucos de investigación».
+      - name: Espécimen Perfecto
+        cost: "1"
+        compacta: "text:Espécimen Perfecto (1@B-CMP-0220"
+        effect: La evidencia que obtienes tiene una etiqueta adicional de tu elección.
+
+  - id: influencia
+    title: Trucos de Influencia
+    intro: Se compran en una acción para influir en los demás.
+    tricks:
+      - name: Profundizar Vínculo
+        cost: "3"
+        compacta: "text:Profundizar Vínculo (3@ap-CMP-0080"
+        effect: Forjas un vínculo nuevo con el personaje o profundizas uno existente. Una vez por objetivo y escena.
+      - name: Fomentar o Impedir Pensamiento
+        cost: "2"
+        compacta: "text:Fomentar o Impedir Pensamiento (2@ap-CMP-0080"
+        effect: >-
+          Cambias la opinión del objetivo sobre algo que le importa en ese momento, con una mentira convincente o con
+          pruebas de una verdad que no conocía.
+      - name: Influir
+        cost: "2"
+        compacta: "text:Influir (2@ap-CMP-0080"
+        effect: >-
+          Aplicas un efecto de estado social acorde con la influencia: [[Cargado de Culpa]] al avergonzarlo,
+          [[Aterrorizado]] al intimidarlo, [[Reputación Destruida]] al desenmascararlo…
+      - name: Persuadir
+        cost: "2"
+        compacta: "text:Persuadir (2@ap-CMP-0080"
+        effect: Además de la influencia original, el objetivo realiza una acción adicional que antes no habría hecho.
+      - name: Cambiar Actitud
+        cost: "2"
+        compacta: "text:Cambiar Actitud (2@ap-CMP-0080"
+        effect: La actitud del objetivo hacia ti sube o baja un nivel; lo decide el jugador que actúa.
+
+  - id: integridad
+    title: Trucos de Integridad
+    intro: Se compran en una acción de Integridad para resistir la influencia social.
+    tricks:
+      - name: Intenciones Crueles
+        cost: "3"
+        compacta: "text:Intenciones Crueles (3@ap-CMP-0087"
+        effect: Logras una acción de influencia sobre quien te influye, sin aciertos adicionales.
+      - name: Resistir
+        cost: "1–3"
+        compacta: "text:Resistir (1-3@ap-CMP-0087"
+        effect: Cada acierto aumenta la dificultad para influir en tu personaje.
+      - name: Cambiar Actitud
+        cost: "2"
+        compacta: "text:Cambiar Actitud (2@ap-CMP-0087"
+        effect: La actitud de quien te influye hacia ti sube o baja un nivel; lo decide el jugador defensor.
+
+  - id: dados-de-maldicion
+    title: Trucos de Dados de Maldición
+    intro: >-
+      Se pagan con los aciertos de los dados de maldición. Si compras uno, comprueba si hay resultados alterados en tu
+      próxima tirada, sea cual sea la acción.
+    tricks:
+      - name: Área
+        cost: "2"
+        compacta: "text:Área (2@ap-CMP-0092"
+        effect: >-
+          En una influencia u otra acción apropiada: afecta a todos los personajes a rango cercano del objetivo
+          original. Cómpralo primero, aplica los aciertos restantes a la defensa más alta del grupo y luego compra
+          otros Trucos.
+      - name: Amigos Rápidos
+        cost: "1"
+        compacta: "text:Amigos Rápidos (1@ap-CMP-0092"
+        effect: >-
+          En una acción de influencia: estableces con el objetivo un vínculo de un punto, con los términos que fijes al
+          comprarlo. Una vez por personaje y escena.
+      - name: Adulación
+        cost: "1"
+        compacta: "text:Adulación (1@ap-CMP-0092"
+        effect: >-
+          En una acción de influencia: ignoras las Complicaciones o aumentos de dificultad por barreras sociales
+          (burocracia, estatus social, estatus de Linaje…).
+      - name: Sentido de Otro Mundo
+        cost: "1"
+        compacta: "text:Sentido de Otro Mundo (1@ap-CMP-0092"
+        effect: >-
+          En una acción de investigación: obtienes evidencia adicional con la etiqueta *Maldita*. Si no hay nada
+          sobrenatural que detectar, el Guía Narrativo te lo dice y te devuelve el acierto.
+      - name: Alcance
+        cost: "1"
+        compacta: "text:Alcance (1@ap-CMP-0092"
+        effect: >-
+          En un ataque o acción de investigación apropiados: extiende la acción al siguiente rango de distancia.
+          Cómpralo primero, aplica los aciertos restantes a la defensa del objetivo y luego compra otros Trucos.
+
+  - id: hechizos
+    title: Trucos de Hechizos
+    intro: Disponibles al usar el hechizo indicado.
+    tricks:
+      - name: Látigo de Sangre
+        cost: "1"
+        compacta: "text:Látigo de Sangre (1@ap-CMP-0099"
+        requires: hechizo Puente Vital
+        effect: >-
+          Infliges al objetivo tantas heridas como sufres ahora, o hasta tu nivel de Entramado en efectos de estado de
+          combate que estés sufriendo.
+      - name: Compeler
+        cost: "1"
+        compacta: "text:Compeler (1@ap-CMP-0099"
+        requires: hechizo Voz Arcóntica
+        effect: >-
+          El objetivo revela un secreto que conoce, siempre útil: influencia contra él o evidencia contra otro.
+      - name: Privación
+        cost: "1"
+        compacta: "text:Privación (1@ap-CMP-0099"
+        requires: hechizo Disonancia
+        effect: Inflige [[Privado]], que solo se resuelve por medios mágicos o alejándose más allá de rango medio de ti.
+      - name: Destrucción
+        cost: "2"
+        compacta: "text:Destrucción (2@ap-CMP-0099"
+        requires: hechizo Bombardeo
+        effect: >-
+          Efecto de área según el elemento, hasta rango corto del objetivo: fuego *En Llamas*, hielo *Temperatura
+          Extrema* (frío), tierra *Temblor*, electricidad *Sobreestimulante*, oscuridad *Oscuridad*, luz *Inquietante*,
+          aire *Vertiginoso*, agua *Inundación*.
+      - name: Desconcertar
+        cost: "1"
+        compacta: "text:Desconcertar (1@ap-CMP-0099"
+        requires: hechizo Descarga Psíquica
+        effect: Inflige [[Confundido]].
+      - name: Desorientar
+        cost: "1"
+        compacta: "text:Desorientar (1@ap-CMP-0099"
+        requires: hechizo Sobrecarga
+        effect: Inflige [[Mareado]].
+      - name: Envolver
+        cost: "1"
+        compacta: "text:Envolver (1@ap-CMP-0099"
+        requires: hechizo Bombardeo
+        effect: >-
+          Efecto de estado según el elemento: fuego [[Ardiendo]], hielo [[Inmovilizado]], tierra [[Sangrando]],
+          electricidad [[Aturdido]], oscuridad [[Confundido]], luz [[Exposición]], aire [[Ralentizado]], agua
+          [[Privado]].
+      - name: Inmolar
+        cost: "3"
+        compacta: "text:Inmolar (3@ap-CMP-0099"
+        requires: hechizo Fuerza de la Naturaleza
+        effect: Sangras 1 dado de maldición e infliges [[Asombrado]], [[Ardiendo]] e [[Inmovilizado]].
+      - name: Patearlos Mientras Están Caídos
+        cost: "1"
+        compacta: "text:Patearlos Mientras Están Caídos (1@ap-CMP-0099"
+        requires: hechizo Saboteador Social
+        effect: Inflige [[Tedio]].
+      - name: Asalto Inicial
+        cost: "3"
+        compacta: "text:Asalto Inicial (3@ap-CMP-0099"
+        requires: hechizo Paso de Ébano
+        effect: Si te moviste con *Paso de Ébano*, inflige una herida adicional.
+      - name: Beber de la Copa
+        cost: "3"
+        compacta: "text:Beber de la Copa (3@ap-CMP-0099"
+        requires: hechizo Grifo de Poder
+        effect: >-
+          Ganas 1 dado de maldición. Un objetivo Maldito pierde 1 dado de maldición (un adversario, un uso de Poder
+          Temible); otro objetivo sufre 1 herida. Cada compra adicional en el mismo turno cuesta 2 aciertos.
+      - name: Sifón
+        cost: "1"
+        compacta: "text:Sifón (1@ap-CMP-0099"
+        requires: hechizo Puente Vital
+        effect: Curas tantas heridas como inflige tu ataque.
+
+  - id: adversarios
+    title: Trucos de Adversarios
+    intro: Los usan los adversarios; los Malditos pueden emularlos con algunas acciones y habilidades.
+    tricks:
+      - name: Infectar
+        cost: "2"
+        compacta: "text:Infectar (2@ap-CMP-0114"
+        requires: cualidad Propagar Infección
+        effect: >-
+          El objetivo debe superar una acción de Supervivencia contra dificultad 1 (más con Poderes Temibles o efectos
+          de área) o queda [[Infectado]].

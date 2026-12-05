@@ -14,6 +14,7 @@ the *Edición Compacta* when it has the rule; otherwise to the Core rulebook (*L
 |---|---|
 | `data/site.yml` | Title, menu, welcome text and footer. |
 | `data/status_effects.yml` | Status effects. |
+| `data/tricks.yml` | Tricks, by group (from the Compacta's appendix «Trucos»). |
 | `data/pages.json` | The page of each book reference (`compacta`, `core`). Written by `tools/pages.py`. |
 | `static/` | Stylesheet, copied as is. |
 | `tools/pages.py` | Finds the page of each book reference in `data/*.yml` in that book's PDF. |
@@ -32,8 +33,10 @@ python3 tools/build.py
   missing, it writes nothing and lists the problems.
 - `pages.py` also needs PyMuPDF and the two PDFs from `../curseborne-es/dist/` (or `--compacta PDF`, `--core PDF`).
   Each entry has a `compacta` reference (a Compacta label such as `A-CMP-0212`) and/or a `core` one (a Core label
-  such as `c4-ES-03551`); either can be `text:phrase`, a phrase found on exactly one page of that book. The page
-  shown is the Compacta's when there is one.
+  such as `c4-ES-03551`); either can be `text:phrase`, a phrase found on exactly one page of that book, or
+  `text:phrase@label`, the first page with the phrase from that label's page on (the Tricks use it: their names also
+  appear in the chapters, so each search starts at its group heading in the appendix). The page shown is the
+  Compacta's when there is one.
 
 ## Markup in `data/` texts
 

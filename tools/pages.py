@@ -2,9 +2,10 @@
 """Find the page of every book reference in data/*.yml and save them to data/pages.json.
 
 References are the values of the `compacta` keys (Edición Compacta) and `core` keys (Core rulebook). Each is a label
-of that book (e.g. A-CMP-0212, c4-ES-03551: a named destination in its PDF) or «text:phrase», a phrase found on
-exactly one page of that PDF. The number saved is the printed page number (the PDF's page label), the one a reader
-of the book sees.
+of that book (e.g. A-CMP-0212, c4-ES-03551: a named destination in its PDF), «text:phrase», a phrase found on
+exactly one page of that PDF, or «text:phrase@label», the first page with the phrase from that label's page on (for
+phrases that also appear earlier in the book, such as the Tricks the Compacta's appendix collects). The number saved
+is the printed page number (the PDF's page label), the one a reader of the book sees.
 
 Needs PyYAML and PyMuPDF (pymupdf). The curseborne-es environment has both:
 
@@ -54,13 +55,23 @@ def resolve(pdf, refs, errors):
     pages = {}
     for ref in sorted(refs):
         if ref.startswith('text:'):
-            phrase = re.sub(r'\s+', ' ', ref[len('text:'):]).strip()
+            phrase, _, after = ref[len('text:'):].partition('@')
+            phrase = re.sub(r'\s+', ' ', phrase).strip()
             if texts is None:
                 texts = [re.sub(r'\s+', ' ', p.get_text()) for p in book]
-            hits = [i for i, t in enumerate(texts) if phrase in t]
-            if len(hits) != 1:
-                errors.append(f'{pdf.name}: {ref}: found on {len(hits)} pages {[printed(i) for i in hits][:10]}, must be one')
-                continue
+            if after:
+                if after not in names:
+                    errors.append(f'{pdf.name}: {ref}: no such destination «{after}»')
+                    continue
+                hits = [i for i in range(names[after]['page'], len(texts)) if phrase in texts[i]][:1]
+                if not hits:
+                    errors.append(f'{pdf.name}: {ref}: not found from page {printed(names[after]["page"])} on')
+                    continue
+            else:
+                hits = [i for i, t in enumerate(texts) if phrase in t]
+                if len(hits) != 1:
+                    errors.append(f'{pdf.name}: {ref}: found on {len(hits)} pages {[printed(i) for i in hits][:10]}, must be one')
+                    continue
             pages[ref] = printed(hits[0])
         elif ref in names:
             pages[ref] = printed(names[ref]['page'])

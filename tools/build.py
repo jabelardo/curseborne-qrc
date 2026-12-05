@@ -45,6 +45,7 @@ SITE = load('site.yml')
 PAGES = json.loads((DATA / 'pages.json').read_text(encoding='utf-8'))
 STATUS = load('status_effects.yml')
 STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
+TRICKS = load('tricks.yml')
 
 
 def page_ref(entry, where):
@@ -206,9 +207,70 @@ def status_effects():
     return {'estados.html': layout('Efectos de estado', nl.join(parts), 'status_effects')}
 
 
+def ordered_tricks(group):
+    """A group's Tricks in Spanish alphabetical order; a Trick with `under` goes right after its parent, in data order."""
+    tricks = group['tricks']
+    names = {t['name'] for t in tricks}
+    for t in tricks:
+        if t.get('under') and t['under'] not in names:
+            errors.append(f'tricks.yml: «{t["name"]}» is under «{t["under"]}», which is not in «{group["title"]}»')
+    result = []
+    for t in sorted((t for t in tricks if not t.get('under')), key=lambda t: sort_key(t['name'])):
+        result.append(t)
+        result.extend(c for c in tricks if c.get('under') == t['name'])
+    return result
+
+
+def tricks():
+    for g in TRICKS['groups']:
+        for field in ('id', 'title', 'intro', 'tricks'):
+            if not g.get(field):
+                errors.append(f'tricks.yml: group «{g.get("title", "?")}» has no «{field}»')
+        for t in g.get('tricks') or []:
+            for field in ('name', 'cost', 'compacta', 'effect'):
+                if not t.get(field):
+                    errors.append(f'tricks.yml: «{t.get("name", "?")}» has no «{field}»')
+    nl = '\n'
+    appendix = render(TRICKS['appendix']['text'], where='tricks.yml').replace(
+        '{page}', page_ref(TRICKS['appendix'], 'tricks.yml appendix'))
+    toc = ' · '.join(f'<a href="#{g["id"]}">{html.escape(re.sub(r"^Trucos (de )?", "", g["title"]))}</a>'
+                     for g in TRICKS['groups'])
+    parts = ['<h2>Trucos</h2>',
+             f'<p>{render(TRICKS["intro"], where="tricks.yml")} <span class="page">(pág. {page_ref(TRICKS, "tricks.yml")})</span></p>',
+             f'<p>{appendix}</p>',
+             f'<p class="toc">{toc}</p>']
+    used = set()
+    for g in TRICKS['groups']:
+        rows = []
+        for t in ordered_tricks(g):
+            ident = slug(t['name'])
+            if ident in used:   # same name in two groups (Cambiar Actitud): the second id carries the group's
+                ident = f'{ident}-{g["id"]}'
+            used.add(ident)
+            where = f'{t["name"]} ({g["title"]})'
+            requires = f'<br><small>Requiere: {render(t["requires"], where=where)}</small>' if t.get('requires') else ''
+            sub = ' class="sub"' if t.get('under') else ''
+            mark = '<span class="sub-mark" aria-hidden="true">↳ </span>' if t.get('under') else ''
+            rows.append(f'<tr id="{ident}"{sub}><th scope="row">{mark}{html.escape(t["name"])}{requires}</th>'
+                        f'<td class="num" data-label="Coste">{html.escape(str(t["cost"]))}</td>'
+                        f'<td data-label="Efecto">{render(t["effect"], where=where)}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(t, where)}</td></tr>')
+        parts.append(f'''<h3 id="{g["id"]}">{html.escape(g["title"])}</h3>
+<p>{render(g["intro"], where=g["title"])}</p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col class="c-cost"><col><col class="c-page"></colgroup>
+<thead><tr><th>Truco</th><th>Coste</th><th>Efecto</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    return {'trucos.html': layout('Trucos', nl.join(parts), 'tricks')}
+
+
 # Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
 BUILDERS = {
     'status_effects': (lambda: STATUS, status_effects),
+    'tricks': (lambda: TRICKS, tricks),
 }
 
 

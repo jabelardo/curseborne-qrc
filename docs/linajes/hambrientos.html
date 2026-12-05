@@ -20,11 +20,9 @@
 <a href="../hechizos.html">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
+<div class="with-lin-nav">
+<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span><a href="../linajes.html">Todos</a><a href="../linajes/muertos.html">Muertos</a><a href="../linajes/hambrientos.html" aria-current="page">Hambrientos</a><a href="../linajes/proscritos.html">Proscritos</a><a href="../linajes/primordiales.html">Primordiales</a><a href="../linajes/hechiceros.html">Hechiceros</a></div>
 <h2>Los Hambrientos</h2>
 <p>Vampiros que se alimentan de sangre y de sustentos más ilícitos; los aristócratas de los Malditos. <span class="page">(pág. 51)</span></p>
 <ul class="facts"><li><strong>Prácticas:</strong> <a href="../hechizos.html#fuerza-vital">Fuerza Vital</a> (sangre y esencia vital) · <a href="../hechizos.html#el-edicto-de-hierro">El Edicto de Hierro</a> (dominio sobre personas y animales) · <a href="../hechizos.html#humo-y-sombra">Humo y Sombra</a> (oscuridad y sombras)</li><li><strong>Creación de personaje:</strong> <a href="../creacion.html?linaje=hambrientos">las opciones de los Hambrientos, paso a paso</a></li></ul>
@@ -100,9 +98,17 @@
 <li>Se parecen más a los Muertos, también no muertos (los Gaki tienen una relación tensa con ellos). Los Proscritos y los Hechiceros tienen magia impredecible y enemigos peores que los mortales; los Primordiales son excelentes en una pelea y grandes espías. <span class="page">(pág. LR 71)</span></li>
 </ul>
 <p><a href="../linajes.html">← Todos los Linajes</a></p>
+</div>
 </main>
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

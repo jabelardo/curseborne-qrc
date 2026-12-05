@@ -144,16 +144,19 @@ def layout(title, body, current='', base='', head=''):
 <a href="{base}index.html"{home_mark}>Inicio</a>
 {nl.join(links)}
 </nav>
-<script>(function () {{ /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) {{ nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }}
-}}());</script>
 <main>
 {body}
 </main>
 <footer>
 <p>{render(SITE["footer"])}</p>
 </footer>
+<script>(function () {{ /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {{
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) {{ row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }}
+    }}
+}}());</script>
 </body>
 </html>
 '''
@@ -441,6 +444,15 @@ def practice_link(name, base, where):
     return f'<a href="{base}hechizos.html#{slug(name)}">{html.escape(name)}</a>'
 
 
+def lineage_nav(current, base):
+    """The Lineage buttons at the top of linajes.html («Todos», current='') and of each Lineage's page (current=file)."""
+    def button(href, label, here):
+        return f'<a href="{base}{href}"{" aria-current=\"page\"" if here else ""}>{html.escape(label)}</a>'
+    buttons = [button('linajes.html', 'Todos', not current)]
+    buttons += [button(f'linajes/{lin["file"]}.html', lin['name'], lin['file'] == current) for lin in LINEAGES['lineages']]
+    return f'<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span>{"".join(buttons)}</div>'
+
+
 def lineage_page(lin):
     """linajes/<file>.html: a Lineage's rules, Families and background."""
     nl = '\n'
@@ -448,7 +460,7 @@ def lineage_page(lin):
     where = lin['name']
     practices = ' · '.join(f'{practice_link(p["name"], base, where)} ({html.escape(p["theme"])})'
                            for p in lin.get('practices') or [])
-    parts = [f'<h2>{html.escape(lin["title"])}</h2>',
+    parts = ['<div class="with-lin-nav">', lineage_nav(lin['file'], base), f'<h2>{html.escape(lin["title"])}</h2>',
              f'<p>{render(lin["shorthand"], base, where)} <span class="page">(pág. {page_ref(lin, where)})</span></p>']
     facts = [f'<li><strong>Prácticas:</strong> {practices}</li>'] if practices else []
     if has_creation(lin):
@@ -471,6 +483,7 @@ def lineage_page(lin):
                    for b in lin['lore'])
     parts.append(f'<h3 id="trasfondo">Trasfondo</h3>\n<ul class="lore">\n{lore}\n</ul>')
     parts.append(f'<p><a href="{base}linajes.html">← Todos los Linajes</a></p>')
+    parts.append('</div>')
     return layout(lin['title'], nl.join(parts), 'lineages', base)
 
 
@@ -545,7 +558,9 @@ def lineages():
                     f'<td data-label="Prácticas">{practices}</td>'
                     f'<td class="num" data-label="Pág.">{page_ref(lin, where)}</td></tr>')
         files[f'linajes/{lin["file"]}.html'] = lineage_page(lin)
-    body = f'''<h2>Linajes</h2>
+    body = f'''<div class="with-lin-nav">
+{lineage_nav('', '')}
+<h2>Linajes</h2>
 <p>{render(LINEAGES["intro"], where="lineages.yml")} <span class="page">(pág. {page_ref(LINEAGES, "lineages.yml")})</span></p>
 <div class="table-wrap"><table class="cards">
 <colgroup><col class="c-name"><col><col><col class="c-practices"><col class="c-page"></colgroup>
@@ -553,7 +568,8 @@ def lineages():
 <tbody>
 {nl.join(rows)}
 </tbody>
-</table></div>'''
+</table></div>
+</div>'''
     files['linajes.html'] = layout('Linajes', body, 'lineages')
     return files
 

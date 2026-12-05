@@ -20,11 +20,9 @@
 <a href="../hechizos.html">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
+<div class="with-lin-nav">
+<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span><a href="../linajes.html">Todos</a><a href="../linajes/muertos.html">Muertos</a><a href="../linajes/hambrientos.html">Hambrientos</a><a href="../linajes/proscritos.html">Proscritos</a><a href="../linajes/primordiales.html" aria-current="page">Primordiales</a><a href="../linajes/hechiceros.html">Hechiceros</a></div>
 <h2>Los Primordiales</h2>
 <p>Cambiaformas de maldiciones bestiales y elementales, azuzados por una Criatura interior. <span class="page">(pág. 75)</span></p>
 <ul class="facts"><li><strong>Prácticas:</strong> <a href="../hechizos.html#furia-insondable">Furia Insondable</a> (ira primigenia, bestias y manada) · <a href="../hechizos.html#forma-mutable">Forma Mutable</a> (cambios de forma controlados) · <a href="../hechizos.html#el-extrano">El Extraño</a> (engaños, misterios y pesadillas)</li><li><strong>Creación de personaje:</strong> <a href="../creacion.html?linaje=primordiales">las opciones de los Primordiales, paso a paso</a></li></ul>
@@ -98,9 +96,17 @@
 <li>Las emociones fuertes provocan cambios parciales (garras, colmillos, cola…); si algo grande despierta a la Criatura, cambia todo el cuerpo. La Criatura exige presas capaces de defenderse y le gustan los trofeos, aunque no hace falta matar. <span class="page">(pág. LR 122)</span></li>
 </ul>
 <p><a href="../linajes.html">← Todos los Linajes</a></p>
+</div>
 </main>
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

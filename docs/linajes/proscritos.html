@@ -20,11 +20,9 @@
 <a href="../hechizos.html">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
+<div class="with-lin-nav">
+<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span><a href="../linajes.html">Todos</a><a href="../linajes/muertos.html">Muertos</a><a href="../linajes/hambrientos.html">Hambrientos</a><a href="../linajes/proscritos.html" aria-current="page">Proscritos</a><a href="../linajes/primordiales.html">Primordiales</a><a href="../linajes/hechiceros.html">Hechiceros</a></div>
 <h2>Los Proscritos</h2>
 <p>Desterrados del Afuera y sus descendientes, portales a otros reinos bajo una máscara humana. <span class="page">(pág. 63)</span></p>
 <ul class="facts"><li><strong>Prácticas:</strong> <a href="../hechizos.html#caos">Caos</a> (alterar la realidad: pactos y caza) · <a href="../hechizos.html#conjuracion">Conjuración</a> (objetos, armas y criaturas) · <a href="../hechizos.html#perfeccion-fisica">Perfección Física</a> (cuerpo y mente perfeccionados)</li><li><strong>Creación de personaje:</strong> <a href="../creacion.html?linaje=proscritos">las opciones de los Proscritos, paso a paso</a></li></ul>
@@ -95,9 +93,17 @@
 <li>Su magia es «gloria»: pueden parecer humanos de belleza superlativa, gente serpiente, siluetas de luz o vacíos y vórtices. Algunos llevan objetos imbuidos de esencia arcóntica, los «legados». <span class="page">(pág. LR 97)</span></li>
 </ul>
 <p><a href="../linajes.html">← Todos los Linajes</a></p>
+</div>
 </main>
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

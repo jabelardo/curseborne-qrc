@@ -20,11 +20,9 @@
 <a href="../hechizos.html">Hechizos</a>
 <a href="../poderes-temibles.html">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
+<div class="with-lin-nav">
+<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span><a href="../linajes.html">Todos</a><a href="../linajes/muertos.html" aria-current="page">Muertos</a><a href="../linajes/hambrientos.html">Hambrientos</a><a href="../linajes/proscritos.html">Proscritos</a><a href="../linajes/primordiales.html">Primordiales</a><a href="../linajes/hechiceros.html">Hechiceros</a></div>
 <h2>Los Muertos</h2>
 <p>Fantasmas que regresan poseyendo un cadáver, y con más poder a los vivos y a objetos. <span class="page">(pág. 41)</span></p>
 <ul class="facts"><li><strong>Prácticas:</strong> <a href="../hechizos.html#manipulacion-emocional">Manipulación Emocional</a> (emociones y vínculos) · <a href="../hechizos.html#incorporeidad">Incorporeidad</a> (poderes de fantasma) · <a href="../hechizos.html#metafisica">Metafísica</a> (tiempo, memoria y espacio)</li><li><strong>Creación de personaje:</strong> <a href="../creacion.html?linaje=muertos">las opciones de los Muertos, paso a paso</a></li></ul>
@@ -104,9 +102,17 @@
 <li>Solo dejan de existir de dos maneras: pasando tanto tiempo incorpóreos que sus pulsiones los convierten en algo peor que un espectro, o siendo exorcizados, absorbidos por un Afuera, destruidos por energía psíquica o devorados por un Gaki. No es la muerte, sino la nada. <span class="page">(pág. LR 47)</span></li>
 </ul>
 <p><a href="../linajes.html">← Todos los Linajes</a></p>
+</div>
 </main>
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

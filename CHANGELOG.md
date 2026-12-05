@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Linajes:** a row of buttons at the top of `linajes.html` and of each Lineage's page, like the Lineage row of
+  «Creación de personaje»: «Todos» goes to `linajes.html`, each Lineage to its page, and the current page's button is
+  marked. It sticks under the menu while the page scrolls; on a narrow screen it scrolls sideways and shows the
+  current button. They are plain links, so they work without JavaScript.
+- **Written by Claude** (to review): the button «Todos».
+
 - **Menu:** the menu row stays at the top of the screen while the page scrolls (the site title above it scrolls
   away). It is one row; on a narrow screen it scrolls sideways and shows the current page's link. The rows that stick
   on «Creación de personaje» now stick under it, and jumps to a table or a row land below it.

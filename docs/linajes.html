@@ -20,11 +20,9 @@
 <a href="hechizos.html">Hechizos</a>
 <a href="poderes-temibles.html">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
+<div class="with-lin-nav">
+<div class="lin-nav" role="navigation" aria-label="Linajes"><span>Linaje:</span><a href="linajes.html" aria-current="page">Todos</a><a href="linajes/muertos.html">Muertos</a><a href="linajes/hambrientos.html">Hambrientos</a><a href="linajes/proscritos.html">Proscritos</a><a href="linajes/primordiales.html">Primordiales</a><a href="linajes/hechiceros.html">Hechiceros</a></div>
 <h2>Linajes</h2>
 <p>Los Malditos jugables se dividen en cinco Linajes, y cada Linaje en Familias. El Linaje o la Familia es la Senda Mayor del personaje: de ella salen su Herencia (sus poderes innatos) y su Condena, que lo domina cuando se queda con 0 dados de maldición. Cada Linaje tiene sus Prácticas de hechizos. <span class="page">(pág. 39)</span></p>
 <div class="table-wrap"><table class="cards">
@@ -38,9 +36,17 @@
 <tr id="hechiceros"><th scope="row"><a href="linajes/hechiceros.html">Los Hechiceros</a></th><td data-label="Qué son">Humanos que hicieron pactos a cambio de poder y magia, y quedaron marcados por la maldición.</td><td data-label="Condena">Su magia pide cada vez más; sin dados de maldición se desborda hasta que sacrifican algo valioso.</td><td data-label="Prácticas"><a href="hechizos.html#adquisicion">Adquisición</a> <small>(riqueza, bienes y reconocimiento)</small><br><a href="hechizos.html#biomancia">Biomancia</a> <small>(materia viva y plantas)</small><br><a href="hechizos.html#sifon-consumidor">Sifón Consumidor</a> <small>(robar vida, experiencia y poder)</small><br><a href="hechizos.html#ilusion">Ilusión</a> <small>(percepción y sensaciones falsas)</small><br><a href="hechizos.html#espiritualismo">Espiritualismo</a> <small>(el mundo invisible e inhumano)</small><br><a href="hechizos.html#telelocalizacion">Telelocalización</a> <small>(portales, teletransporte y telequinesis)</small><br><a href="hechizos.html#taumaturgia">Taumaturgia</a> <small>(poder mágico puro y elementos)</small></td><td class="num" data-label="Pág.">87</td></tr>
 </tbody>
 </table></div>
+</div>
 </main>
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

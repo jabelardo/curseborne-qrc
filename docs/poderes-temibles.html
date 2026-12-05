@@ -20,10 +20,6 @@
 <a href="hechizos.html">Hechizos</a>
 <a href="poderes-temibles.html" aria-current="page">Poderes Temibles</a>
 </nav>
-<script>(function () { /* a narrow screen scrolls the menu sideways: show the current page's link */
-    var nav = document.querySelector('nav'), a = nav && nav.querySelector('[aria-current]');
-    if (a && nav.scrollWidth > nav.clientWidth) { nav.scrollLeft = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2; }
-}());</script>
 <main>
 <h2>Poderes Temibles</h2>
 <p>Los Poderes Temibles son efectos que el adversario decide activar. Unos son acciones que hace en su turno; otros son reacciones, que se representan como una Complicación en una acción contra el adversario: si el personaje no la paga, el poder se manifiesta. La pague o no, ese uso del poder se consume; si la acción falla, el poder no se manifiesta ni se consume. Cada poder tiene un número de usos por escena, que se reponen al comienzo de la siguiente. Los efectos de estado y de área que imponen se resuelven como indica cada efecto, y terminan también si el adversario abandona la escena o si esta termina. <span class="page">(pág. 236)</span></p>
@@ -97,5 +93,12 @@
 <footer>
 <p>Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.</p>
 </footer>
+<script>(function () { /* a narrow screen scrolls the menu (and the Lineage row) sideways: show the current link */
+    var rows = document.querySelectorAll('nav, .lin-nav');
+    for (var i = 0; i < rows.length; i++) {
+        var row = rows[i], a = row.querySelector('[aria-current]');
+        if (a && row.scrollWidth > row.clientWidth) { row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2; }
+    }
+}());</script>
 </body>
 </html>

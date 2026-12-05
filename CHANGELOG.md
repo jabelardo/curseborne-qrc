@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+- Section **Linajes** (`linajes.html`): the five Lineages of the Compacta's ch. 2, as on the English site. The index
+  has one row per Lineage: what they are, their Condena and their Practices, linked to `hechizos.html`. Each Lineage
+  has its own page (`linajes/<file>.html`) with three parts:
+  - **Reglas:** the book's «Sistemas» subsections, then «Condena». The English site gives the Condena for only three
+    Lineages.
+  - **Familias:** a table of what resolves the Condena with each Major Path (Pulsión, Hambre, Exilio, Impulso or
+    Sacrificio) and its Herencia, with a first row for the Lineage itself as Senda Mayor. The Hechiceros' table also
+    lists each Family's Practices.
+  - **Trasfondo:** short background notes from the Compacta and the Core («LR»).
+  Each Lineage's Senda, Hechizos Secretos, Motivos and Tormentos are left for «Creación de personaje», as on the
+  English site. The welcome text now says the site has «un mínimo de ambientación».
+- Checked against the Core (ch. 2 and the Family pages). The rules agree except for the following, where the site
+  follows the Compacta:
+  - **Hambrientos:** the Complicación by Entramado was «8-20 Mayor» in the Core (as in the English Core) and «8-10» in
+    the Compacta; Entramado goes from 1 to 10, so Jose had the Core fixed (core-v1.5). Hambre Maldita's last sentence (the victim always gains a negative status effect) is only in the
+    Compacta.
+  - **Proscritos:** the Guardianes de la Vid Rota give sanctuary to «una persona, un grupo de personas o un animal»
+    in the Compacta, but to «una persona o animal» in the Core.
+  - **Primordiales:**
+    - Transforming without crying out takes «una acción de Aguante o de Resolución, o 1 dado de maldición
+      adicional» in the Compacta; the Core allows only the die.
+    - The narrative-resolution box lets a Primordial's Criatura have its own impulse in the Compacta; the Core ties
+      the impulse to the Family.
+  - **Hechiceros:** the Core adds a sentence to the Liberados' Herencia (witnesses forget you) and a limiting example
+    to the Archivistas'.
+  - **Family urges:** the Family pages give the «Pulsión/Hambre/Exilio/Impulso/Sacrificio de Familia» line only in the
+    Compacta; the Core lists them in the Condena section.
+- **Written by Claude** (to review): every text in `data/lineages.yml`, which includes the index introduction, each
+  Lineage's description, Condena line and Practice themes, the rules, the Families' descriptions, urges and
+  inheritances, and the background notes.
+
 - Section **Hechizos** (`hechizos.html`): the Compacta's 95 Fundamental spells (ch. 5, «Prácticas de Linaje») in
   their 19 Practices, as on the English site: one table per Practice (cost, attunements, effect, page) and one page
   per spell (`hechizos/<slug>.html`) with its advances, each with the Entramado it requires. The page also explains

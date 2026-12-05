@@ -48,6 +48,7 @@ STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
 TRICKS = load('tricks.yml')
 DREAD = load('dread_powers.yml')
 SPELLS = load('spells.yml')
+LINEAGES = load('lineages.yml')
 
 
 def page_ref(entry, where):
@@ -404,8 +405,116 @@ def spells():
     return files
 
 
+def practice_link(name, base, where):
+    """A Practice's name linked to its table in hechizos.html."""
+    if name not in {p['name'] for p in (SPELLS or {}).get('practices', [])}:
+        errors.append(f'{where}: «{name}» is not a Practice in data/spells.yml')
+        return html.escape(name)
+    return f'<a href="{base}hechizos.html#{slug(name)}">{html.escape(name)}</a>'
+
+
+def lineage_page(lin):
+    """linajes/<file>.html: a Lineage's rules, Families and background."""
+    nl = '\n'
+    base = '../'
+    where = lin['name']
+    practices = ' · '.join(f'{practice_link(p["name"], base, where)} ({html.escape(p["theme"])})'
+                           for p in lin.get('practices') or [])
+    parts = [f'<h2>{html.escape(lin["title"])}</h2>',
+             f'<p>{render(lin["shorthand"], base, where)} <span class="page">(pág. {page_ref(lin, where)})</span></p>']
+    if practices:
+        parts.append(f'<ul class="facts"><li><strong>Prácticas:</strong> {practices}</li></ul>')
+    parts.append('<p class="toc"><a href="#reglas">Reglas</a> · <a href="#familias">Familias</a> · '
+                 '<a href="#trasfondo">Trasfondo</a></p>')
+    parts.append('<h3 id="reglas">Reglas</h3>')
+    for r in lin['rules']:
+        w = f'{where}: {r["title"]}'
+        points = nl.join(f'<li>{render(p, base, w)}</li>' for p in r['points'])
+        parts.append(f'<h4 id="{slug(r["title"])}">{html.escape(r["title"])} '
+                     f'<span class="page">(pág. {page_ref(r, w)})</span></h4>\n<ul class="rules">\n{points}\n</ul>')
+    with_practices = any(f.get('practices') for f in lin['families'])
+    label = html.escape(lin['urge_label'])
+
+    def row(ident, name, note, entry, w):
+        cells = [f'<th scope="row">{name}<br><small>{note}</small></th>',
+                 f'<td data-label="{label}">{render(entry["urge"], base, w)}</td>',
+                 f'<td data-label="Herencia">{render(entry["inheritance"], base, w)}</td>']
+        if with_practices:
+            cells.append(f'<td data-label="Prácticas">'
+                         f'{"<br>".join(practice_link(p, base, w) for p in entry.get("practices") or [])}</td>')
+        cells.append(f'<td class="num" data-label="Pág.">{page_ref(entry, w)}</td>')
+        id_attr = f' id="{ident}"' if ident else ''
+        return f'<tr{id_attr}>{"".join(cells)}</tr>'
+
+    rows = [row('', 'Linaje', 'Si tu Senda Mayor es el Linaje', lin['lineage_path'], f'{where}: lineage_path')]
+    for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
+        rows.append(row(slug(f['name']), html.escape(f['name']), render(f['who'], base, f['name']), f, f['name']))
+    practices_col = '<col class="c-family-practices">' if with_practices else ''
+    practices_head = '<th>Prácticas</th>' if with_practices else ''
+    parts.append(f'''<h3 id="familias">Familias</h3>
+<p>{render(lin["families_intro"], base, where)}</p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col>{practices_col}<col class="c-page"></colgroup>
+<thead><tr><th>Familia</th><th>{label}</th><th>Herencia</th>{practices_head}<th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    lore = nl.join(f'<li>{render(b["text"], base, where)} <span class="page">(pág. {page_ref(b, f"{where}: lore")})</span></li>'
+                   for b in lin['lore'])
+    parts.append(f'<h3 id="trasfondo">Trasfondo</h3>\n<ul class="lore">\n{lore}\n</ul>')
+    parts.append(f'<p><a href="{base}linajes.html">← Todos los Linajes</a></p>')
+    return layout(lin['title'], nl.join(parts), 'lineages', base)
+
+
+def lineages():
+    for lin in LINEAGES['lineages']:
+        n = lin.get('name', '?')
+        for field in ('name', 'title', 'file', 'compacta', 'shorthand', 'curse', 'practices', 'rules', 'urge_label',
+                      'families_intro', 'lineage_path', 'families', 'lore'):
+            if not lin.get(field):
+                errors.append(f'lineages.yml: «{n}» has no «{field}»')
+        for r in lin.get('rules') or []:
+            for field in ('title', 'compacta', 'points'):
+                if not r.get(field):
+                    errors.append(f'lineages.yml: «{n}», rule «{r.get("title", "?")}» has no «{field}»')
+        for f in [lin.get('lineage_path') or {}] + (lin.get('families') or []):
+            for field in ('urge', 'inheritance'):
+                if not f.get(field):
+                    errors.append(f'lineages.yml: «{n}», «{f.get("name", "lineage_path")}» has no «{field}»')
+        for f in lin.get('families') or []:
+            for field in ('name', 'who', 'compacta'):
+                if not f.get(field):
+                    errors.append(f'lineages.yml: «{n}», family «{f.get("name", "?")}» has no «{field}»')
+    nl = '\n'
+    rows, files = [], {}
+    for lin in LINEAGES['lineages']:
+        where = lin['name']
+        practices = '<br>'.join(f'{practice_link(p["name"], "", where)} <small>({html.escape(p["theme"])})</small>'
+                                for p in lin['practices'])
+        rows.append(f'<tr id="{slug(lin["name"])}"><th scope="row"><a href="linajes/{lin["file"]}.html">'
+                    f'{html.escape(lin["title"])}</a></th>'
+                    f'<td data-label="Qué son">{render(lin["shorthand"], where=where)}</td>'
+                    f'<td data-label="Condena">{render(lin["curse"], where=where)}</td>'
+                    f'<td data-label="Prácticas">{practices}</td>'
+                    f'<td class="num" data-label="Pág.">{page_ref(lin, where)}</td></tr>')
+        files[f'linajes/{lin["file"]}.html'] = lineage_page(lin)
+    body = f'''<h2>Linajes</h2>
+<p>{render(LINEAGES["intro"], where="lineages.yml")} <span class="page">(pág. {page_ref(LINEAGES, "lineages.yml")})</span></p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col><col class="c-practices"><col class="c-page"></colgroup>
+<thead><tr><th>Linaje</th><th>Qué son</th><th>Condena</th><th>Prácticas</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>'''
+    files['linajes.html'] = layout('Linajes', body, 'lineages')
+    return files
+
+
 # Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
 BUILDERS = {
+    'lineages': (lambda: LINEAGES, lineages),
     'status_effects': (lambda: STATUS, status_effects),
     'tricks': (lambda: TRICKS, tricks),
     'dread_powers': (lambda: DREAD, dread_powers),

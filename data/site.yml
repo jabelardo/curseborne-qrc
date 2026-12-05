@@ -10,7 +10,7 @@ sections:
   - { id: spells, title: Hechizos, file: hechizos.html }
   - { id: dread_powers, title: Poderes Temibles, file: poderes-temibles.html }
 welcome: >-
-  Este sitio resume las reglas de *Curseborne* para tenerlas a mano durante la partida, sin ambientación ni
-  ejemplos. Cada entrada indica la página de la *Edición Compacta* en español donde está la regla completa; si
-  la regla solo está en el *Libro de Reglas*, la página va precedida de «LR».
+  Este sitio resume las reglas de *Curseborne* para tenerlas a mano durante la partida, con un mínimo de
+  ambientación y sin ejemplos. Cada entrada indica la página de la *Edición Compacta* en español donde está la regla
+  completa; si la regla solo está en el *Libro de Reglas*, la página va precedida de «LR».
 footer: Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.

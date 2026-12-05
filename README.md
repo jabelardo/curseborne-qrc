@@ -17,6 +17,7 @@ the *Edición Compacta* when it has the rule; otherwise to the Core rulebook (*L
 | `data/tricks.yml` | Tricks, by group (from the Compacta's appendix «Trucos»). |
 | `data/dread_powers.yml` | Dread Powers: Acciones and Reacciones (Compacta, ch. 6). |
 | `data/spells.yml` | Spells by Practice, with their advances (Compacta, ch. 5). Each spell also gets its own page, `hechizos/<slug>.html`. |
+| `data/lineages.yml` | The five Lineages (Compacta, ch. 2): the index `linajes.html` and one page per Lineage, `linajes/<file>.html`, with its rules, Families and background. |
 | `data/pages.json` | The page of each book reference (`compacta`, `core`). Written by `tools/pages.py`. |
 | `static/` | Stylesheet, copied as is. |
 | `tools/pages.py` | Finds the page of each book reference in `data/*.yml` in that book's PDF. |

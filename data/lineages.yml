@@ -1,0 +1,1257 @@
+# Lineages (Edición Compacta, ch. 2 «Personajes Malditos»): an index page (linajes.html) and one page per Lineage
+# (linajes/<file>.html) with its rules, Families and background, as on the English site.
+#
+# Summaries written by Claude from the Spanish text of the Compacta, checked against the Core (ch. 2 and the Family
+# spreads in books/core/familias/). Each Lineage's Senda (Skills, Attributes), Secret Spells, Motives and Torments are
+# left for the «Creación de personaje» section, as on the English site.
+# Top level:
+#   compacta, core  the chapter's opening (the five Lineages)
+#   intro           what Lineages, Families and the Senda Mayor are (index page)
+#   lineages        in the book's order (it is also the English site's)
+# Fields of each lineage:
+#   name            plural, as in the book's Practices («Prácticas de los Muertos»); title: with the article
+#   file            its page: linajes/<file>.html
+#   compacta, core  the Lineage's opening page
+#   shorthand       what they are, in a few words (index page)
+#   curse           their Condena, in one line (index page)
+#   practices       name (must be a Practice in spells.yml, linked to hechizos.html#<slug>) and theme (a few words)
+#   rules           the book's «Sistemas» subsections, then «Condena»: title, compacta, core, points (short bullets)
+#   urge_label      the column with what resolves the Condena of each Major Path (Pulsión, Hambre…)
+#   families_intro  above the Families table
+#   lineage_path    the first row of the table, for the Lineage as Senda Mayor: compacta, core (its «Senda de Linaje»
+#                   and «Condena»), urge, inheritance
+#   families        listed in Spanish alphabetical order: name, who (one short line), compacta, core (the Family's
+#                   heading), urge, inheritance; the Hechiceros' Families also have `practices` (their Practices come
+#                   from the Family), shown in an extra column
+#   lore            background bullets, each with the page it comes from (`compacta`, else `core`)
+compacta: text:los Malditos jugables se dividen en cinco Linajes
+core: c2-ES-01068
+intro: >-
+  Los Malditos jugables se dividen en cinco Linajes, y cada Linaje en Familias. El Linaje o la Familia es la Senda
+  Mayor del personaje: de ella salen su Herencia (sus poderes innatos) y su Condena, que lo domina cuando se queda
+  con 0 dados de maldición. Cada Linaje tiene sus Prácticas de hechizos.
+lineages:
+  - name: Muertos
+    title: Los Muertos
+    file: muertos
+    compacta: c2-CMP-0013-0
+    core: c2-ES-01068
+    shorthand: Fantasmas que regresan poseyendo un cadáver, y con más poder a los vivos y a objetos.
+    curse: Sus pulsiones los empujan a despertar emociones extremas en los demás.
+    practices:
+      - { name: Manipulación Emocional, theme: emociones y vínculos }
+      - { name: Incorporeidad, theme: poderes de fantasma }
+      - { name: Metafísica, theme: 'tiempo, memoria y espacio' }
+    rules:
+      - title: Incorporeidad
+        compacta: c2-CMP-0020
+        core: c2-ES-01143
+        points:
+          - >-
+            Dejar el cuerpo es una acción refleja que sangra 1 dado de maldición. El cuerpo queda en trance y, si
+            está muerto, empieza a descomponerse a ritmo normal.
+          - >-
+            Incorpóreo, no se te ve ni se te oye con facilidad y atraviesas paredes, puertas y suelos, pero no puedes
+            tocar objetos ni personas salvo con un hechizo.
+          - >-
+            Puedes interactuar con otras entidades incorpóreas, como los espectros, aunque eso no te permite ver a
+            las invisibles.
+          - No puedes lanzar hechizos con sintonía *Física* mientras estás incorpóreo; los demás, sí.
+          - >-
+            Volver al cuerpo, desde cualquier distancia, es una acción refleja gratuita, salvo si uno de los dos está
+            en una liminalidad y el otro fuera de ella.
+          - >-
+            Por cada escena fuera del cuerpo después de la primera sangras 1 dado de maldición; sin dados, pierdes 1
+            punto de Habilidad o Atributo por escena, como si estuvieras desanclado. Al volver al cuerpo recuperas
+            los puntos, pero no se deshace la descomposición que haya sufrido.
+          - >-
+            El cuerpo que posees no cambia tus rasgos: tu maldición se imprime en el anfitrión, sea un cadáver o un
+            ser vivo.
+      - title: No Muerte
+        compacta: c2-CMP-0027
+        core: c2-ES-01150
+        points:
+          - >-
+            Tu Condena conserva el cuerpo, pero queda destruido si se deteriora demasiado o si todas tus casillas de
+            heridas se llenan de heridas físicas.
+          - >-
+            Si tu cuerpo es destruido, ganas el efecto de estado [[Fuera de Combate]] y quedas desanclado hasta
+            habitar otro cuerpo sin conciencia propia.
+          - >-
+            Ocupar el cuerpo nuevo sangra 1 dado de maldición, y no podrás volverte incorpóreo durante el resto de la
+            sesión. Poseer un objeto inanimado requiere además el hechizo Muñeca Espeluznante: retienes 1 dado de
+            maldición junto al que sangras.
+          - >-
+            Cada escena desanclado pierdes 1 punto de Habilidad o Atributo, a tu elección (de Atributo cuando no te
+            queden de Habilidad). Sin puntos de Atributo, tu forma fantasma se disipa y quedas destruido. Los puntos
+            vuelven al comienzo de la sesión siguiente a encontrar cuerpo.
+      - title: Heridas Espirituales y Psíquicas
+        compacta: c2-CMP-0032
+        core: c2-ES-01154
+        points:
+          - >-
+            Las armas con la etiqueta *Trascendente* y los hechizos con sintonía *Mágica* o *Psíquica* hieren tu
+            espíritu. No se nota en el anfitrión, pero quien pueda percibirte te ve desvanecerte con cada herida.
+          - >-
+            Las heridas físicas y las espirituales comparten tus casillas de heridas: 6 físicas y 1 espiritual
+            también te dejan [[Fuera de Combate]].
+          - >-
+            Solo quedas [[Herido de Muerte]] o destruido si todas tus heridas vienen de armas *Trascendentes* o de
+            hechizos *Mágicos* o *Psíquicos*. Con una mezcla, solo quedas desanclado hasta encontrar otro cuerpo, y
+            el exorcismo o la destrucción fracasan.
+          - Entre seres incorpóreos, todas las heridas cuentan como de un arma con la etiqueta *Trascendente*.
+      - title: Alcanzar a Través
+        compacta: c2-CMP-0037
+        core: c2-ES-01159
+        points:
+          - >-
+            Incorpóreo, puedes descargar energía sobre los vivos para asustarlos, animarlos o imponerles tus
+            pulsiones, sin ningún control fino.
+          - >-
+            Es una acción (Combate Cuerpo a Cuerpo si es física, Liderazgo o Persuasión si es social) contra la
+            Defensa o la Integridad del objetivo, con una Complicación Moderada: si no la pagas, se llenan todas las
+            casillas de heridas de tu Nivel de Herida actual, sin importar la armadura.
+          - Para cualquier cosa más precisa, y sin heridas, hace falta un hechizo.
+      - title: Función Post Mortem
+        compacta: c2-CMP-0039
+        core: c2-ES-01161
+        points:
+          - >-
+            Un cadáver poseído no necesita respirar, comer ni beber, y su sangre y demás funciones quedan quietas
+            salvo que las animes con un hechizo.
+          - >-
+            Puedes imitar la vida con un esfuerzo consciente; olvidarlo es una Complicación Menor habitual en las
+            escenas sociales.
+          - >-
+            Un anfitrión vivo funciona, sana y se trata con normalidad; si muere contigo dentro, puedes seguir
+            manejándolo como un cadáver.
+      - title: Condena
+        compacta: c2-CMP-0047
+        core: c2-ES-01169
+        points:
+          - >-
+            Tu pulsión es una emoción (terror, dolor, pena, ira…) que se expresa a través de un vicio o pecado. Si
+            tu Senda Mayor es el Linaje, la eliges tú; si es la Familia, la marca tu Familia.
+          - >-
+            Cuando te quedas con 0 dados de maldición, tus pulsiones te dominan: no ganas dados de maldición hasta
+            actuar según tu pulsión o despertarla en otra persona, y solo puedes lanzar hechizos si un Motivo reduce
+            su coste a 0 dados.
+          - >-
+            Satisfacerla es difícil estando incorpóreo (ver Alcanzar a Través), así que los Muertos buscan un
+            anfitrión cuando se acercan a la Condena.
+          - >-
+            **Resolución:** una acción significativa que exprese, cumpla o fomente tu pulsión, sea con los efectos
+            de tu Senda Mayor (tabla de Familias) o de forma narrativa, si el Guía Narrativo lo acepta. Ganas 1 dado
+            de maldición, y 1 Ímpetu si la acción le causa un inconveniente a tu Círculo.
+    urge_label: Pulsión
+    families_intro: >-
+      Las Familias de los Muertos reúnen a quienes comparten una misma pulsión. Con la Familia como Senda Mayor, su
+      pulsión dice cómo resuelves la Condena y ganas su Herencia. Las Habilidades y Atributos de Senda, el Hechizo
+      Secreto y los Motivos de cada Familia están en su página del libro.
+    lineage_path:
+      compacta: c2-CMP-0042
+      core: c2-ES-01163
+      urge: >-
+        Amplificar cualquier emoción hasta un grado negativo, fomentando un vicio o pecado (codicia con un robo, ira
+        con un asesinato, lujuria con una seducción…): [[Agonía]], [[Tedio]], [[Temperamento Alterado]],
+        [[Agotado]] o [[Aterrorizado]].
+      inheritance: >-
+        1 casilla de herida de armadura con la etiqueta *Resistencia Mágica*. Al resistir daño mágico de efectos de
+        área o de efectos de estado apropiados, ganas aciertos antes de la tirada iguales a tu Entramado.
+    families:
+      - name: Furias
+        who: Muertos injustamente que regresan con sed de venganza e ira justa.
+        compacta: c2-CMP-0089
+        core: c2-ES-01214
+        urge: >-
+          **Rabia.** Fomentar la rabia, el dolor o la violencia contra sí mismas u otros en la escena: [[Agonía]],
+          [[Temperamento Alterado]] o el efecto de área *Pasiones Encendidas*.
+        inheritance: >-
+          Una vez por sesión, estando incorpórea, aplicas *Pasiones Encendidas* al Área con una Complicación Mayor
+          en lugar de Moderada. Acción simple, sin tirada.
+      - name: Guardianes
+        who: Protegen a los necesitados; unidos como una iglesia en torno a «Madre».
+        compacta: c2-CMP-0157
+        core: c2-ES-01248
+        urge: >-
+          **Compasión.** Producir protección, desesperación, compasión o un «amor» asfixiante en sí mismos u otros
+          en la escena: [[Confundido]], [[Agotado]] o el efecto de área *Código Social*.
+        inheritance: >-
+          Una vez por sesión, tu imagen aparece en la visión periférica de alguien y le inflige [[Confundido]], con
+          +2 a la dificultad en lugar de +1. Acción simple, sin tirada; no hace falta estar incorpóreo.
+      - name: Mavens
+        who: Buscadores de emociones fuertes, de fiesta en fiesta.
+        compacta: c2-CMP-0106
+        core: c2-ES-01281
+        urge: >-
+          **Alegría.** Causar emociones fuertes, alegría, euforia química o pérdida de control a sí mismos u otros
+          en la escena: [[Asombrado]], [[Mareado]] o el efecto de área *Sobreestimulante*.
+        inheritance: >-
+          Una vez por sesión, estando incorpóreo, aplicas *Sobreestimulante* al Área con una Complicación Mayor en
+          lugar de Moderada. Acción simple, sin tirada.
+      - name: Poltergeists
+        who: Aterrorizan a los vivos para darles lecciones; una Familia unida y llena de reglas.
+        compacta: c2-CMP-0123
+        core: c2-ES-01315
+        urge: >-
+          **Miedo.** Causar miedo, caos, ansiedad o pánico a sí mismos u otros en la escena: [[Inmovilizado]],
+          [[Aterrorizado]] o el efecto de área *Terror*.
+        inheritance: >-
+          Una vez por sesión, estando incorpóreo, aplicas *Terror* al Área con una Complicación Mayor en lugar de
+          Menor. Acción simple, sin tirada.
+      - name: Sombras
+        who: Castigan a quienes han quedado sin castigo; pena y justicia poética.
+        compacta: c2-CMP-0140
+        core: c2-ES-01350
+        urge: >-
+          **Pena.** Inculcar culpa, pena, vergüenza o humillación a sí mismas u otros en la escena: [[Abatido]],
+          [[Cargado de Culpa]] o el efecto de área *Sobreestimulante*.
+        inheritance: >-
+          Una vez por sesión, infliges [[Cargado de Culpa]] a alguien en tu misma área con una Complicación Moderada
+          en lugar de Menor: culpa por algo relacionado contigo o, si no sabe que existes, por algo que hizo mal.
+          Acción simple, sin tirada; no hace falta estar incorpórea.
+      - name: Zeds
+        who: Terminan con las vidas que se alargan sin merecerlo; organizados como una empresa.
+        compacta: c2-CMP-0174
+        core: c2-ES-01384
+        urge: >-
+          **Fatalismo.** Fomentar la quietud, el pesimismo, el nihilismo o la fatalidad en sí mismos u otros en la
+          escena: [[Tedio]], [[Aturdido]] o el efecto de área *Inquietante*.
+        inheritance: >-
+          En todos tus ataques de Combate Cuerpo a Cuerpo tienes el Truco *Puerta de la Muerte* (1 acierto): el
+          objetivo gana [[Toxina de Acción Lenta]], que solo puede tratarse con magia, y si no paga la Complicación
+          se inflige 1 herida cada vez que actúa después.
+    lore:
+      - compacta: text:con asuntos pendientes, y regresan como fantasmas
+        text: >-
+          Son personas que murieron, a menudo de forma violenta o con asuntos pendientes, y regresaron como
+          fantasmas con una maldición lo bastante fuerte como para conservar su voluntad y su personalidad.
+      - core: text:dama de la montaña
+        text: >-
+          La maldición nació de unos que intentaron engañar a la dama de la montaña, una oráculo, para obtener la
+          vida eterna: los ató a sus cuerpos, gobernados por sus peores pulsiones, y al ceder a ellas maldijeron a
+          otros.
+      - compacta: text:sombra y ectoplasma
+        text: >-
+          Su forma natural es incorpórea, de sombra y ectoplasma. Para sobrevivir necesitan un anfitrión, casi
+          siempre su propio cadáver al principio; luego pueden saltar a otro en un cementerio, una morgue o una sala
+          de urgencias.
+      - core: text:aguja e hilo@c2-ES-01068
+        text: >-
+          Su cuerpo no se descompone ni envejece mientras lo habitan, pero tampoco sana solo: todo Muerto lleva aguja
+          e hilo.
+      - compacta: text:no se alimentan de emociones
+        text: >-
+          Su poder sale de las emociones, ligadas a cómo murieron o a su peor arrepentimiento. No se alimentan de
+          ellas (eso lo hacen algunas Familias de Hambrientos): las despiertan en los demás para sentirse vivos.
+      - core: c2-ES-01097
+        text: >-
+          No son fantasmas comunes: los espectros son ecos sin mente que repiten sus ciclos, mientras que un Muerto
+          conserva toda su mente. Solo los Zeds se esfuerzan por ayudar a los espectros a seguir adelante.
+      - core: c2-ES-01103
+        text: >-
+          Se llama nigromante a quien trata con fantasmas, y muchos Muertos lo son. Los cazafantasmas y exorcistas
+          que no distinguen a un Muerto de un espectro son una molestia frecuente.
+      - core: c2-ES-01106
+        text: >-
+          Tienen fama de organizar fiestas. Los Grandes Velatorios son fiestas solo para Muertos, con invitación,
+          donde las Familias tratan sus asuntos y se apoyan entre sí.
+      - core: c2-ES-01113
+        text: >-
+          Sus Familias no son de sangre: se formaron en torno a la pulsión que más atraía a sus miembros, para no
+          perderse en ella. En la práctica, uno se une a la Familia que lo encuentra primero.
+      - core: c2-ES-01120
+        text: >-
+          Los Hambrientos viven tanto como ellos y a veces hacen tratos con ellos (la sangre de un Muerto no les
+          sirve); los Proscritos los inquietan por su relación con los Afueras; los Hechiceros tratan bien con los
+          espectros, pero ofrecen tratos abusivos; los Primordiales desconfían de ellos.
+      - core: c2-ES-01120
+        text: >-
+          Pasar por vivo cuesta esfuerzo: su piel está fría y a veces olvidan parpadear.
+      - core: c2-ES-01132
+        text: >-
+          Solo dejan de existir de dos maneras: pasando tanto tiempo incorpóreos que sus pulsiones los convierten en
+          algo peor que un espectro, o siendo exorcizados, absorbidos por un Afuera, destruidos por energía psíquica
+          o devorados por un Gaki. No es la muerte, sino la nada.
+  - name: Hambrientos
+    title: Los Hambrientos
+    file: hambrientos
+    compacta: c2-CMP-0192-0
+    core: c2-ES-01418
+    shorthand: Vampiros que se alimentan de sangre y de sustentos más ilícitos; los aristócratas de los Malditos.
+    curse: Su hambre maldita los obliga a consumir el sustento que dicta su Senda Mayor.
+    practices:
+      - { name: Fuerza Vital, theme: sangre y esencia vital }
+      - { name: El Edicto de Hierro, theme: dominio sobre personas y animales }
+      - { name: Humo y Sombra, theme: oscuridad y sombras }
+    rules:
+      - title: Sed de Sangre
+        compacta: c2-CMP-0197
+        core: c2-ES-01524
+        points:
+          - >-
+            Una vez por sesión debes dedicar una escena a alimentarte. Tú decides cómo: con delicadeza o de forma
+            sangrienta y mortal, de una sola persona o repartiendo la comida entre varias.
+          - >-
+            Si te dan la sangre libremente, no hay tirada. Beber de un humano consciente que se resiste suele ser Combate
+            Cuerpo a Cuerpo + Vigor o Persuasión + Manipulación (nunca en una acción mixta) contra su Defensa o
+            Integridad; con éxito, la víctima gana [[Drenado]].
+          - >-
+            Si el resto de tu Círculo te ayuda a conseguir de quién alimentarte, o se te ofrece, se añade 1 Ímpetu a la
+            reserva.
+          - >-
+            La sed se sacia al consumir alrededor de 1 litro de sangre humana o al satisfacer, en su lugar, el hambre de
+            tu Senda Mayor. Si fallas al alimentarte o pasas la sesión sin hacerlo, pierdes dados de maldición iguales a
+            tu Entramado, lo que puede desencadenar tu Condena.
+          - >-
+            Con el acuerdo del Guía Narrativo, la sed puede (y a veces debe) saciarse «fuera de cámara», y aún puede
+            resolverse con una tirada; el Guía Narrativo puede aplicar una Complicación Menor que, si no se resuelve,
+            trae problemas narrativos más adelante.
+          - >-
+            Si muerdes sin haber comprado el Truco *Establecer Agarre*, la víctima gana [[Sangrando]] de inmediato; si se
+            inicia [[Agarrado]], puedes sellar la herida después de beber hasta saciarte. Los colmillos tienen la
+            etiqueta *Doloroso*.
+      - title: Hambre Maldita
+        compacta: c2-CMP-0203
+        core: c2-ES-01530
+        points:
+          - >-
+            El hambre es la segunda necesidad y se manifiesta a través de tu Condena, que se activa cuando retienes 0
+            dados de maldición. Recuerdos, corazones, emociones y otras sustancias malditas consumidas antes de llegar a
+            0 sacian la sed en lugar de la sangre.
+          - >-
+            El hambre solo se sacia satisfaciendo el hambre de tu Senda Mayor. Si no te alimentas en la escena en que se
+            activó la Condena, ganas [[Privado]] de inmediato (1 herida cada vez que no pagas su Complicación) y debes
+            intentarlo de nuevo en la escena siguiente.
+          - >-
+            Para saciarla tomas una acción, y eliges entre la resolución mecánica (el hambre de tu Senda Mayor, en la
+            tabla de Familias) o una narrativa, funcionalmente similar.
+          - >-
+            Si en la resolución mecánica tienes éxito, consumes lo que necesitas y ganas 1 dado de maldición. La víctima
+            siempre gana un efecto de estado negativo, que depende de tu tipo de alimentación.
+      - title: Depredador Nocturno
+        compacta: c2-CMP-0208
+        core: c2-ES-01536
+        points:
+          - Entre la puesta y la salida del sol ganas una Mejora +1 a todas las acciones de influencia.
+          - >-
+            De día sufres el efecto de estado [[Exposición]], y mientras tu piel esté expuesta a la luz solar sufres una
+            Complicación Menor en todas tus acciones: 1 herida cada vez que no la pagas.
+      - title: Fuerza No Muerta
+        compacta: c2-CMP-0211
+        core: c2-ES-01541
+        points:
+          - Eres inmune a las enfermedades mortales, no envejeces y puedes regenerar las heridas de tu cuerpo.
+          - >-
+            Sangra 1 dado de maldición para elegir un beneficio y una perdición durante el resto de la escena. Puedes
+            activar tantas instancias como quieras, incluso apilándolas en el mismo ámbito: cada una cuesta otro dado de
+            maldición y trae una nueva perdición.
+          - >-
+            Beneficios: Mejora +1 acumulable a las acciones con un Atributo Físico, Mental o Social (uno por
+            instancia), o regenerar 1 herida al comienzo de cada ronda (salvo las que vengan de una perdición o de
+            [[Privado]]).
+          - >-
+            Una perdición te repele: dentro de su rango corto sufres una Complicación Moderada en todas las acciones. Si
+            no la pagas, sufres 1 herida y un efecto de estado apropiado, o no puedes recuperar dados de maldición, a
+            discreción del Guía Narrativo.
+          - >-
+            Cada vez que tomas un beneficio eliges 1 perdición de una categoría diferente: Elementos (luz brillante,
+            fuego, plata, estacas de madera…), Fe (símbolos sagrados, oración…), Folclore (ajo, círculos de sal…) o
+            Distancia (+1 paso al rango de una perdición que ya tengas).
+          - >-
+            Tú eliges la perdición (el libro sugiere un efecto de estado para cada ejemplo), pero siempre debe ser algo
+            que pueda ocurrir dentro de la escena.
+      - title: Condena
+        compacta: c2-CMP-0234
+        core: c2-ES-01563
+        points:
+          - >-
+            Con 0 dados de maldición retenidos, el hambre maldita te supera y debes consumir en esa escena el sustento
+            que dicta tu Senda Mayor. No puedes lanzar hechizos ni recuperar dados de maldición salvo resolviendo tu
+            Condena.
+          - >-
+            Si no te alimentas en la escena en que sangraste tu último dado, ganas [[Privado]] (1 herida cada vez que no
+            pagas su Complicación); desde entonces debes alimentarte en la escena siguiente o quedas [[Fuera de
+            Combate]].
+          - >-
+            Debes consumir de un humano (mundano o sobrenatural): sin tirada si está dispuesto, inconsciente o no puede
+            resistirse. Si no, la acción que dicta tu Senda Mayor va contra su Defensa o Integridad, con una Complicación
+            según tu Entramado: 1-4 Menor, 5-7 Moderada, 8-10 Mayor.
+          - >-
+            Si no pagas esa Complicación, apenas evitas la Condena y caes a 0 dados de maldición retenidos al comienzo
+            de la escena siguiente.
+          - >-
+            **Resolución:** alimentarte según el hambre de tu Senda Mayor (tabla de Familias), de forma mecánica o
+            narrativa. Ganas 1 dado de maldición, y tu Círculo gana 1 Ímpetu si alimentarte le complica las cosas.
+    urge_label: Hambre
+    families_intro: >-
+      Las Familias de los Hambrientos están unidas por maldiciones que las obligan a consumir de formas antinaturales.
+      Con la Familia como Senda Mayor, su hambre dice qué consumes para resolver la Condena y ganas su Herencia. Las
+      Habilidades y Atributos de Senda, el Hechizo Secreto y los Motivos de cada Familia están en su página del libro.
+    lineage_path:
+      compacta: c2-CMP-0229
+      core: c2-ES-01557
+      urge: >-
+        Una cantidad excesiva de sangre: tiras como para la sed de sangre, pero tus víctimas ganan [[Herida Agravada]];
+        una segunda alimentación del mismo objetivo le inflige [[Herido de Muerte]].
+      inheritance: >-
+        Curas 1 herida por dado de maldición ganado al alimentarte. Una vez por sesión, al empezar una ronda en el Nivel
+        de Herida Moribundo, recuperas 1 Nivel de Herida completo si hay mortales en la escena, y los que estén hasta
+        rango medio ganan [[Drenado]]. Sin mortales, puedes lograrlo con una acción opuesta de Esotérica contra un
+        Maldito, que gana [[Drenado]]; si se ofrece, tu Círculo gana 1 Ímpetu.
+    families:
+      - name: Ascetas
+        who: Magos y científicos que beben recuerdos para acumular secretos y saber oculto.
+        compacta: c2-CMP-0286
+        core: c2-ES-01622
+        urge: >-
+          **Recuerdos humanos.** Enigmas + Ingenio o Ciencia + Manipulación contra su Integridad. Truco *Robar
+          Recuerdos* (1 acierto): si la víctima está involucrada en una investigación, obtienes una pieza de evidencia
+          que ella sabría sobre sí misma o sobre lo investigado.
+        inheritance: >-
+          Una vez por sesión, describes un elemento de la historia en una escena como si gastaras 1 Ímpetu. Una vez por
+          sesión, al activar tu fuerza no muerta, puedes ganar la elección adicional de Ventaja de Intelecto +1 a cambio
+          de una perdición.
+      - name: Casa Báthory
+        who: Nobles del lujo, las artes y la pompa que se bañan en la sangre de sus víctimas.
+        compacta: c2-CMP-0355
+        core: c2-ES-01654
+        urge: >-
+          **Bañarse en sangre.** Cubrir la mayor parte del cuerpo de sangre humana fresca y sin estropear, que absorbes
+          al final de la escena; las víctimas sufren [[Sangrando]]. Ataque melé contra su Defensa o Integridad. Truco
+          *Sangría* (1 acierto): eliminas un efecto de estado negativo o curas una herida.
+        inheritance: >-
+          Cuando sufres un efecto de estado, ganas una nueva condición de resolución para eliminarlo: cubrirte cara y
+          manos de sangre (frotada, rociada, embadurnada o sumergiéndolas). Una vez por sesión; sangrando 1 dado de
+          maldición, puedes hacerlo una vez más en la sesión sobre otro personaje.
+      - name: Corazones Negros
+        who: Se alimentan de emociones extremas; una banda de moteros que rechaza la aristocracia.
+        compacta: c2-CMP-0303
+        core: c2-ES-01689
+        urge: >-
+          **Emociones intensificadas.** El objetivo debe sufrir una emoción fuerte (por un efecto de estado o por estar
+          en un efecto de área apropiado). Persuasión + Manipulación contra su Integridad. Truco *Beber Emociones* (1
+          acierto): consumes una emoción y ganas [[Inspirado]] para tu siguiente acción.
+        inheritance: >-
+          Tus vínculos positivos con mortales empiezan siempre en 2 en lugar de 1, y tus vínculos negativos con otros
+          Hambrientos también empiezan en 2. Puedes tener un número infinito de vínculos de nivel 2.
+      - name: Gaki
+        who: Nigromantes que devoran fantasmas; un templo regido por el «código mortis».
+        compacta: c2-CMP-0320
+        core: c2-ES-01723
+        urge: >-
+          **Fantasmas.** Tradicionalmente espectros, en rango cercano y que puedas percibir. Esotérica + Resolución
+          contra su Defensa o Integridad. Truco *Consumo de Fantasmas* (1 acierto): consumes 1 herida del fantasma, que
+          pasa a ti como 1 armadura con la etiqueta *Resistencia Mágica* hasta el final de la escena.
+        inheritance: >-
+          Una vez por sesión, en un Área donde ocurrió una muerte o se guardan cuerpos, invocas un espectro con la
+          plantilla Espanto: te habla y sigue tus órdenes el resto de la escena, y luego embruja el Área. No puedes
+          obligarlo a hacerse daño ni notará que vas a alimentarte de él hasta que lo hagas; si recibe daño, se vuelve
+          hostil.
+      - name: Herederos
+        who: La realeza de los Hambrientos; dominan a todos y comen el corazón de quien se les resiste.
+        compacta: c2-CMP-0337
+        core: c2-ES-01755
+        urge: >-
+          **Corazones humanos.** La víctima ya debe estar muerta, [[Fuera de Combate]], [[Herido de Muerte]] o
+          [[Agarrado]]; si lucha, Medicina + Vigor o Destreza contra su Defensa. Truco *Devorador de Corazones* (1
+          acierto): beneficio social de fuerza no muerta y una perdición por la escena; la víctima queda [[Herido de
+          Muerte]] y muere en 1 ronda, no en 3.
+        inheritance: >-
+          Ventaja Social +1 en acciones para persuadir a otros de que tienes razón o tienes el control. Si has comido un
+          corazón humano en esta sesión, un personaje que elijas con Ventaja Social +1 sobre ti pierde su Ventaja
+          completa.
+      - name: Iscariotes
+        who: Caníbales que devoran carne al servicio del bien ético; una fe llena de herejías.
+        compacta: c2-CMP-0372
+        core: c2-ES-01788
+        urge: >-
+          **Carne humana.** La víctima ya debe estar muerta, [[Fuera de Combate]], [[Herido de Muerte]] o [[Agarrado]],
+          y sufre [[Herida Agravada]]. Combate Cuerpo a Cuerpo + Vigor contra su Defensa. Truco *Devorador de Carne* (1
+          acierto): beneficio físico de fuerza no muerta y una perdición por la escena, como si sangraras 1 dado.
+        inheritance: >-
+          Al prometer algo a alguien, puedes formar con él un vínculo temporal de intensidad 2 (o subir 1 el que ya
+          tengas), aun por encima de tu límite; su Mejora solo sirve para cumplir o traicionar la promesa. Una promesa a
+          la vez. Una vez por sesión, traicionas a alguien vinculado sin arriesgar el nivel del vínculo.
+      - name: Vorare
+        who: Infernalistas que beben almas y empuñan las llamas del infierno.
+        compacta: c2-CMP-0389
+        core: c2-ES-01823
+        urge: >-
+          **Almas humanas.** Contacto físico con un objetivo que no esté desalmado. Esotérica + Ingenio contra su
+          Integridad. Truco *Ladrón de Almas* (1 acierto): ganas a la víctima como vínculo de nivel 1 (presa) y ella a ti
+          (depredador), más alto si repites víctima; se desvanecen al final de la historia.
+        inheritance: >-
+          Cuando atacas para proteger a alguien con quien tienes un vínculo positivo, tus ataques ganan la etiqueta
+          *Ígnea*. La Complicación que sufres del efecto de área *En llamas* es siempre Menor, sea cual sea su gravedad.
+          Tu perdición nunca puede ser el fuego.
+    lore:
+      - compacta: text:dominar el estado mental
+        text: >-
+          Son vampiros que desean sangre y, a menudo, sustentos cada vez más ilícitos; muchos son no muertos, y todos
+          ansían algo que horrorizaría a los humanos, como carne, almas o corazones. Dominan la mente ajena, la
+          oscuridad y la sangre.
+      - compacta: text:imperativo Familiar
+        text: >-
+          Manipuladores seductores que toman de los vivos (y de los muertos, los Gaki), de vida larga y fuerza
+          perturbadora: pastorean a los mortales, controlan territorio y ejercen su dominio. Se los considera los
+          nobles, o al menos los aristócratas, de los Malditos.
+      - compacta: text:La mayor riqueza, la mayor pompa
+        text: >-
+          La mayor riqueza, pompa y ceremonia acaban siempre ligadas a ellos, y sus linajes fuertes y rencores
+          duraderos dejan una huella perdurable en el mundo que los rodea.
+      - core: c2-ES-01489
+        text: >-
+          La Condena nace de la ambición llevada demasiado lejos, del deseo y del ansia. Casi siempre hace falta que
+          otro Hambriento maldiga a la víctima (con su sangre, carne o saliva) y la traiga de vuelta de entre los
+          muertos, y el creador suele hacer traumático ese regreso.
+      - core: c2-ES-01470
+        text: >-
+          Deben comer a los vivos: sangre, carne, almas…, pero siempre algo que está o estuvo vivo. La comida normal
+          no los alimenta salvo mezclada con algo vivo, y no les sabe a nada si no han bebido hace poco.
+      - core: text:filas de esas cosas como tiburones
+        text: >-
+          Casi todos tienen colmillos, en sitios distintos según la Familia: la Casa Báthory en los premolares, los
+          Herederos en los incisivos, los Ascetas en los caninos, y los Iscariotes en filas, como los tiburones.
+      - core: text:Todas las debilidades en la cultura popular
+        text: >-
+          Las debilidades del folclore vampírico (plata, ciertas hierbas, animales blancos, madera, cruces…) nacen de
+          las perdiciones: cada pizca de fuerza no muerta que usan les da algo que puede herirlos de verdad.
+      - core: text:Primero, pierdes tus poderes
+        text: >-
+          Si no sacian el hambre, pueden estallar en un baño de sangre o hundirse en una parálisis vigil: primero
+          pierden sus poderes y luego a sí mismos. Con sangre se los puede traer de vuelta de casi cualquier cosa.
+      - core: text:No te hagas famoso
+        text: >-
+          Tienen tres normas para no levantar sospechas: no hacerse famoso, no dejarse atrapar y no convertir jamás a
+          un niño. El Corazón Negro más viejo es uno de esos niños vampiro, y es un homicida.
+      - core: c2-ES-01504
+        text: >-
+          No hay cura: el último Hambriento que al parecer volvió a ser mortal fue Lázaro, hace dos mil años. Luchar
+          contra la Condena parece avivar el hambre; es mejor hacer las paces con ella y ayudar a los compañeros
+          Malditos.
+      - core: text:siete principales
+        text: >-
+          Hay Familias por todo el mundo: siete principales y un montón de líneas de sangre derivadas.
+      - core: c2-ES-01513
+        text: >-
+          Se parecen más a los Muertos, también no muertos (los Gaki tienen una relación tensa con ellos). Los
+          Proscritos y los Hechiceros tienen magia impredecible y enemigos peores que los mortales; los Primordiales
+          son excelentes en una pelea y grandes espías.
+  - name: Proscritos
+    title: Los Proscritos
+    file: proscritos
+    compacta: c2-CMP-0406-0
+    core: c2-ES-01857
+    shorthand: Desterrados del Afuera y sus descendientes, portales a otros reinos bajo una máscara humana.
+    curse: Sin dados de maldición revelan su forma liminal y deben hacer penitencia ante la humanidad.
+    practices:
+      - { name: Caos, theme: 'alterar la realidad: pactos y caza' }
+      - { name: Conjuración, theme: 'objetos, armas y criaturas' }
+      - { name: Perfección Física, theme: cuerpo y mente perfeccionados }
+    rules:
+      - title: Quitarse la Máscara
+        compacta: c2-CMP-0411
+        core: c2-ES-01937
+        points:
+          - >-
+            Quitarte la máscara, desatando tu lado liminal, requiere sangrar 1 dado de maldición y dura el resto de la
+            escena. Describe tu apariencia semiliminal: así te perciben desde entonces, salvo que algo la altere. No es tu
+            estado completamente liminal, que solo se ve con la Condena.
+          - >-
+            Ganas 1 acierto automático antes de la tirada en las acciones de influencia contra cualquiera que te vea
+            liminal en esta escena.
+          - >-
+            Tus ataques sin armas ganan una Mejora +1, la etiqueta *Fijada* y 2 etiquetas más que eliges cada vez:
+            *Ocultable*, *Sintonía Elemental*, *Ígnea*, *Arma Ligera*, *Doloroso*, *Perforante*, *Envenenado*, *Alcance*,
+            *Escudo*, *Silencioso*, *Aturdidor*, *Trascendente* o *Versátil*.
+          - >-
+            Accedes a una forma especial de movimiento, como volar con alas, dar saltos extraordinarios con patas de cabra
+            o adherirte a paredes y techos con apéndices insectoides.
+          - En tu estado semiliminal eres inmune al Truco *Golpe Crítico*.
+          - >-
+            Puedes terminar el efecto cuando quieras en tu turno, con una acción refleja y sin sangrar más dados de
+            maldición.
+          - >-
+            En cualquier liminalidad cuentas como si te hubieras quitado la máscara, sin sangrar el dado. En un Afuera
+            puedes mostrarte semiliminal, completamente liminal o humano, como prefieras, y conservas los beneficios.
+      - title: Portal al Afuera
+        compacta: c2-CMP-0420
+        core: c2-ES-01946
+        points:
+          - >-
+            Detectas automáticamente cualquier liminalidad en el Área de la escena. Con una acción simple de Esotérica de
+            dificultad 0 localizas su umbral; Complicación Menor: si no la pagas, algo al otro lado del umbral advierte tu
+            presencia.
+          - >-
+            En esa acción puedes comprar el Truco *Ojo de Cerradura Liminal* (1 acierto): averiguas el ritual o la llave
+            que hace falta para cruzar a esa liminalidad.
+          - >-
+            Localizado el umbral, entras en ese Afuera sangrando 2 dados de maldición, sean cuales sean los rituales,
+            circunstancias o cerrojos que lo impidan. La entrada tiene que ser visible: un destello, una rasgadura
+            brillante en el aire, entrar en un espejo…
+          - >-
+            Solo entras en liminalidades de la misma área en la que estás. Volver al mundo mortal es una acción refleja
+            que no sangra dados, y sales donde entraste, salvo que dentro encuentres otro portal que lleve a otro lugar.
+          - >-
+            Otros pueden acompañarte a propósito si haces un ritual asociado a ese Afuera (verter sal en el charco, llamar
+            tres veces a la puerta…) y sangras 1 dado de maldición más, para un grupo de hasta nueve personas.
+          - >-
+            A discreción del Guía Narrativo, algún transeúnte puede verse arrastrado por accidente contigo a un Afuera.
+      - title: Castigo Eterno
+        compacta: c2-CMP-0428
+        core: c2-ES-01954
+        points:
+          - >-
+            Si en un Afuera quedas [[Fuera de Combate]] en el Nivel de Herida Moribundo, en la escena siguiente reapareces
+            entero en la Tierra, en un lugar que reconoces, con tu apariencia humana, en el Nivel de Herida Lacerado y con
+            [[Agotado]].
+          - >-
+            Esa «resurrección» te hace perder todos tus vínculos, positivos y negativos.
+          - >-
+            En el mundo mortal, en el Nivel de Herida Moribundo quedas [[Fuera de Combate]] como cualquier humano, pero
+            solo mueres si un ser sintiente que no venga del Afuera (tú mismo y otros Proscritos incluidos) acaba con tu
+            vida a propósito, normalmente con [[Herido de Muerte]].
+          - >-
+            Si la causa es la enfermedad, el veneno, la edad o heridas autoinfligidas, quedas [[Fuera de Combate]], pero
+            no mueres. Si logras seguir consciente estando Moribundo, cambias [[Fuera de Combate]] por [[Agonía]],
+            [[Drenado]], [[Ralentizado]] o [[Aturdido]], a tu elección.
+      - title: Condena
+        compacta: c2-CMP-0437
+        core: c2-ES-01968
+        points:
+          - >-
+            Cada vez que retienes 0 dados de maldición, quien tenga una vista despejada de ti en el Área vislumbra tu
+            estado completamente liminal: más que un aspecto, el Afuera al que estás ligado. Los mortales que lo ven ganan
+            el efecto de estado de tu Senda Mayor (tabla de Familias).
+          - >-
+            Un vínculo de 3 o más que el mortal tuviera contigo baja 1 nivel; uno de 2 o menos queda a 0. El recuerdo se
+            fragmenta, pero le deja pesadillas, paranoia o pensamientos obsesivos. Otros Proscritos, tus compañeros de
+            Círculo y los Forasteros son inmunes.
+          - >-
+            Tú defines cómo se ve tu estado completamente liminal, y los testigos reaccionan como quieras. La penitencia
+            funciona mejor si contrarresta el efecto que tuvo en ellos.
+          - >-
+            Mientras cumples la penitencia puedes ocultar tu estado completamente liminal; si haces cualquier otra cosa
+            con 0 dados de maldición, vuelve a filtrarse y afecta a los nuevos testigos. Tras la resolución vuelves a
+            ocultarlo.
+          - >-
+            **Resolución:** un acto de penitencia por tu naturaleza exiliada, según tu Senda Mayor (tabla de Familias),
+            que cambie la actitud de los testigos o forje un vínculo nuevo con al menos un personaje (puede ser negativo
+            si encaja con la penitencia). Ganas 1 dado de maldición, y tu Círculo 1 Ímpetu si el acto le causa un
+            inconveniente.
+    urge_label: Exilio
+    families_intro: >-
+      Las Familias de los Proscritos descienden de un exiliado expulsado de un Afuera, o lo veneran. Con la Familia como
+      Senda Mayor, su exilio marca el efecto que sufren los testigos de tu Condena y la penitencia que la resuelve, y
+      ganas su Herencia. Las Habilidades y Atributos de Senda, los Hechizos Secretos y los Motivos de cada Familia están
+      en su página del libro.
+    lineage_path:
+      compacta: c2-CMP-0432
+      core: c2-ES-01958
+      urge: >-
+        Los testigos ganan [[Abatido]]. Actúas para fortalecer los lazos de una comunidad, como convencer a sus miembros
+        más ricos de invertir en un proyecto juvenil o pactar la paz entre pandillas en guerra.
+      inheritance: >-
+        Una vez por sesión puedes quitarte la máscara sin sangrar el dado de maldición. Además, sangrando 1 dado de
+        maldición ves automáticamente el estado completamente liminal de otro Proscrito, aunque no sepas de antemano que
+        lo es.
+    families:
+      - name: Ángeles del Campo de Batalla
+        who: Seres divinos hechos para la guerra; una milicia rígida contra las intrusiones del Afuera.
+        compacta: c2-CMP-0480
+        core: c2-ES-02010
+        urge: >-
+          **Humillar a un monstruo.** Los testigos ganan [[Temperamento Alterado]]. Humillas, de la forma que sea, a una
+          persona o grupo que somete a otros más débiles; funciona mejor si hay testigos.
+        inheritance: >-
+          Las acciones de trabajo en equipo que te incluyan a ti y al menos a otro Maldito tienen −1 a la dificultad
+          (puede llegar a 0). Los hechizos, acciones de influencia o efectos que puedan infligirte [[Cargado de Culpa]] o
+          [[Aterrorizado]] tienen +1 a la dificultad, por tu testarudez.
+      - name: Guardianes de la Vid Rota
+        who: Ven en la naturaleza desatada lo más sagrado; crean parques y preservan especies raras.
+        compacta: c2-CMP-0514
+        core: c2-ES-02043
+        urge: >-
+          **Brindar santuario.** Los testigos ganan [[Confundido]]. Das santuario, en un territorio que controlas, a una
+          persona, un grupo de personas o un animal amenazados.
+        inheritance: >-
+          Tienes −1 a la dificultad para identificar, curar y elaborar venenos y enfermedades. Una vez por sesión tienes
+          los ingredientes para crear una medicina herbal con una acción simple; aplicada a un objeto (acción refleja), da
+          Mejora +3 acumulable y la etiqueta *Venenoso* a su siguiente ataque. Se echa a perder al final de la sesión.
+      - name: Liga de la Encrucijada Oculta
+        who: Fáusticos que pactan con quienes son más débiles y cumplen lo acordado a toda costa.
+        compacta: c2-CMP-0531
+        core: c2-ES-02078
+        urge: >-
+          **Satisfacer gratis una demanda contratada.** Los testigos ganan [[Privado]]. Cumples sin cobrar una demanda
+          contratada para una persona o grupo necesitado.
+        inheritance: >-
+          Al cumplir un contrato para alguien menos capaz que tú (un mortal te paga por un servicio mortal), Ventaja
+          Social +1 al cumplirlo y al cobrar. Al influir en alguien para que haga algo que normalmente no haría, 1 acierto
+          antes de la tirada; si te tenía una actitud negativa, forjas además un vínculo negativo de desconfianza a nivel
+          1.
+      - name: Munificentes
+        who: Acaparan riqueza, influencia y estatus para abrirse paso de vuelta a los Afueras.
+        compacta: c2-CMP-0548
+        core: c2-ES-02111
+        urge: >-
+          **Sacrificar una riqueza considerable.** Los testigos ganan [[Cargado de Culpa]]. Sacrificas una parte
+          importante de tu riqueza, recursos o materiales por una persona o grupo sin vínculo contigo.
+        inheritance: >-
+          Al cumplir un contrato para alguien más capaz que tú (un Forastero con poder mágico o un mortal con una riqueza
+          ridícula te ofrece un regalo por un servicio desafiante), Ventaja Social +1 en las acciones para cumplirlo.
+          Quien se niegue a pagarte sufre de inmediato [[Mala Suerte]] hasta que pague.
+      - name: Nefilim
+        who: Ángeles caídos, maestros de las rutas ocultas a cielos e infiernos; una gran familia.
+        compacta: c2-CMP-0565
+        core: c2-ES-02149
+        urge: >-
+          **Revelar secretos.** Los testigos ganan [[Asombrado]]. Revelas un secreto o un crimen oculto a otra persona o
+          grupo y te aseguras de que lo entiendan.
+        inheritance: >-
+          Una vez por escena, sangrando 1 dado de maldición (no 2, y sin llamar la atención), entras y sales de una
+          liminalidad del Área: al comienzo de la ronda siguiente apareces en un lugar real que conozcas, quizá fuera
+          del alcance de los ataques. No muestras tu estado liminal y llevas hasta nueve personas por 1 dado más, sin
+          ritual.
+      - name: Quimeras
+        who: Antiguos humanos que se transformaron en algo «mejor»; estudian tiempo, carne y almas.
+        compacta: c2-CMP-0497
+        core: c2-ES-02182
+        urge: >-
+          **Brindar cuidados.** Los testigos ganan [[Aterrorizado]]. Cuidas de una persona o grupo que sufre un
+          padecimiento médico o psicológico.
+        inheritance: >-
+          Sangra 1 dado de maldición para crear con tu alma un arma, armadura o herramienta orgánica más pequeña que tú
+          (Mejora +2 acumulable a tareas relacionadas, 2 etiquetas; cuenta como posesión para hechizos y Bazas). Una nueva
+          reabsorbe la anterior. Si la pierdes, es polvo al final de la escena, ganas [[Drenado]] y puedes crear otra en
+          la siguiente.
+    lore:
+      - compacta: text:desterrados de reinos y dimensiones del Afuera
+        text: >-
+          Son los desterrados de reinos y dimensiones del Afuera (cielos, infiernos, liminalidades, tormentos
+          dimensionales) y sus descendientes, que no saben nada de ello. Pocos conocen su naturaleza hasta que algo los
+          despierta: una frase desencadenante, algo sobrenatural, entrar en una liminalidad.
+      - compacta: text:su máscara mortal
+        text: >-
+          Tienen tres formas: su máscara mortal, una apariencia semiliminal e inquietante y su estado completamente
+          liminal, absolutamente alienígena. Pueden ajustar su forma para crear caos, asombro o terror.
+      - compacta: text:localizar puertas a otros reinos
+        text: >-
+          Su conexión con las liminalidades y los Afueras les permite percibir desgarros en la realidad, localizar puertas
+          a otros reinos y cruzar al otro lado con mucha más facilidad que cualquier otro Maldito.
+      - compacta: text:casi garantizada
+        text: >-
+          Es casi imposible que otros Proscritos o criaturas del Afuera los maten: su castigo es seguir en el exilio, la
+          muerte no es una escapatoria y la resurrección está casi garantizada.
+      - compacta: text:recuperar el favor de sus amos
+        text: >-
+          Unos libran una guerra contra el Afuera, los arcontes y los Feéricos que los castigaron; otros quieren recuperar
+          su favor. Todos hallan consuelo en la humanidad y en otros Malditos, y casi todos se dedican a proteger a la
+          comunidad que han elegido.
+      - core: text:liminalidades andantes
+        text: >-
+          Cada Proscrito es una ventana a un Afuera, un espejo roto oculto bajo una apariencia humana. Su ser liminal
+          asoma con la Condena o al viajar a un Afuera; esa forma no cambia sus rasgos ni es un cambio físico, salvo con
+          hechizos.
+      - core: text:subcategoría de Forastero
+        text: >-
+          Un Forastero es cualquiera que vive en un Afuera; los arcontes, que lo controlan y pueden expulsar a alguien de
+          él, son a la vez juez, jurado y carcelero. Su marca pasa a todos los parientes del exiliado.
+      - core: text:registros ancestrales detallados
+        text: >-
+          Saben de su ascendencia de formas distintas: algunas Familias guardan registros ancestrales, otras siguen a un
+          líder que tuvo una visión de un Afuera y otras mantienen sus mitos en blogs, podcasts y foros.
+      - core: text:lobo solitario
+        text: >-
+          Muchos buscan papeles en los que ser «demasiado» es lo normal: políticos, artistas, gestores, abogados e incluso
+          clérigos. Los «lobos solitarios» que huyen de todo acaban muertos o secuestrados: necesitan sus lazos mortales.
+      - core: text:la herramienta de los arcontes
+        text: >-
+          Apoyan a los demás Malditos: ven en cada Linaje una parte de su propia Condena, y dividirse por las
+          circunstancias les parece mezquino, destructivo y la herramienta de los arcontes.
+      - core: text:campos de batalla invisibles
+        text: >-
+          Son los Malditos que se ocupan de los lugares donde un Afuera se filtra en la realidad, los campos de batalla, y
+          pocos dejarían tirado a alguien atrapado en uno. Huir a un Afuera no sirve: tarde o temprano un arconte te
+          devuelve a la Tierra.
+      - core: text:esencia arcóntica
+        text: >-
+          Su magia es «gloria»: pueden parecer humanos de belleza superlativa, gente serpiente, siluetas de luz o vacíos y
+          vórtices. Algunos llevan objetos imbuidos de esencia arcóntica, los «legados».
+  - name: Primordiales
+    title: Los Primordiales
+    file: primordiales
+    compacta: c2-CMP-0582-0
+    core: c2-ES-02217
+    shorthand: >-
+      Cambiaformas de maldiciones bestiales y elementales, azuzados por una Criatura interior.
+    curse: >-
+      Sin dados de maldición, la Criatura los transforma y deben herir a una presa capaz de contraatacar.
+    practices:
+      - { name: Furia Insondable, theme: 'ira primigenia, bestias y manada' }
+      - { name: Forma Mutable, theme: cambios de forma controlados }
+      - { name: El Extraño, theme: 'engaños, misterios y pesadillas' }
+    rules:
+      - title: Forma Salvaje
+        compacta: c2-CMP-0587
+        core: c2-ES-02307
+        points:
+          - >-
+            Transformarte en tu forma salvaje es una acción refleja que sangra 1 dado de maldición. Para hacerlo sin
+            gritar ni aullar de dolor necesitas una acción de Aguante o de Resolución, o gastar 1 dado de maldición
+            adicional.
+          - >-
+            La forma salvaje, vehículo de la Criatura, es siempre más grande que tu forma humana: una quimera de animal,
+            monstruo y elemental, distinta en cada Familia.
+          - >-
+            Transformado, puedes comunicarte (con una voz anormal) y resolver problemas, pero tu forma puede impedirte
+            la sutileza y el acceso a algunos lugares. Quien te ve reacciona como ante una bestia primitiva que lo
+            acecha.
+          - >-
+            Al entrar voluntariamente en forma salvaje eliges 2 cambios de Linaje y 2 de tu Familia (con Entramado
+            1-4). Cambiarlos ya transformado es una acción refleja que sangra 1 dado de maldición; los nuevos salen de
+            las mismas listas.
+          - >-
+            Cada Familia tiene su propia selección de seis cambios, en tablas junto a estas reglas y en el apéndice
+            «Cambios de Forma Salvaje». Los cambios de Linaje son estos seis:
+          - >-
+            Mejora +1 acumulable en todas las acciones físicas relacionadas con el uso de la fuerza.
+          - >-
+            Mejora +1 acumulable en todas las acciones de influencia relacionadas con la
+            intimidación.
+          - >-
+            Mejora +1 acumulable en las acciones defensivas.
+          - >-
+            Al final de la ronda regeneras 1 herida, salvo si viene de un ataque con la etiqueta
+            *Mágica* o de un hechizo.
+          - >-
+            Cualquiera de los cuatro cambios anteriores, por segunda vez.
+          - >-
+            El Truco *Distracción* es también un Truco de Influencia.
+      - title: Desafíos Proteicos
+        compacta: c2-CMP-0592
+        core: c2-ES-02362
+        points:
+          - >-
+            En forma salvaje sufres +1 a la dificultad en todas las acciones de influencia que no impliquen
+            intimidación, y no tienes disponible el Truco de Combate *Aflojar el Golpe*.
+          - >-
+            Complicación Menor en cualquier acción que no sea de ataque cuando te desafían. Si no la pagas, no puedes
+            dejar la forma salvaje hasta sufrir al menos 1 herida, y la Criatura (el Guía Narrativo) dicta tu siguiente
+            acción, acorde con el impulso de tu Familia.
+          - >-
+            Complicación Moderada en cualquier acción que no sea de ataque si un compañero de vínculo ha sido herido o
+            humillado en la escena. Si no la pagas, no dejas la forma salvaje hasta el final de la escena y la Criatura
+            dicta tu siguiente acción, acorde con tu impulso.
+          - >-
+            Si no quieres ceder el control, rechazas la influencia de la Criatura, pero la siguiente acción que se tome
+            contra ti, venga de donde venga, gana una Mejora +1.
+      - title: Sentido Primordial
+        compacta: c2-CMP-0604
+        core: c2-ES-02370
+        points:
+          - >-
+            Al comienzo de cualquier escena puedes sangrar 1 dado de maldición para hacerle al Guía Narrativo una de
+            las preguntas siguientes.
+          - >-
+            *¿Qué es aquí la mayor amenaza?* · *¿Qué es aquí más poderoso que yo?* · *¿Qué es aquí más débil que yo?*
+          - >-
+            *¿Quién está asustado aquí?* · *¿Quién está herido o sufriendo una enfermedad aquí?* · *¿Quién tiene aquí
+            un vínculo fuerte (3+) con otra persona presente?*
+          - >-
+            Con la aprobación del Guía Narrativo puedes hacer otra pregunta acorde con la naturaleza depredadora de un
+            Primordial.
+      - title: Condena
+        compacta: c2-CMP-0621
+        core: c2-ES-02390
+        points:
+          - >-
+            Cada vez que tu reserva de dados de maldición llega a 0, la necesidad de imponerte como una fuerza de la
+            naturaleza toma el control: cambias a una forma salvaje dominada por la Criatura, una bestia elemental en su
+            punto más perturbador.
+          - >-
+            Todo mortal que presencie el cambio y tenga contigo una intensidad de vínculo menor que 2 gana el efecto de
+            estado [[Mareado]].
+          - >-
+            Eliges 4 cambios de tu Senda Mayor (de Linaje si tu Senda Mayor es el Linaje) y no puedes dejar
+            voluntariamente esa forma hasta cumplir el impulso de tu Criatura (tabla de Familias).
+          - >-
+            Sufres una Complicación Mayor en tu siguiente acción: si no la pagas, la Criatura dicta qué impulso agresivo
+            sigues. No ganas dados de maldición hasta resolver la Condena.
+          - >-
+            **Resolución:** una acción que imponga al menos 1 herida y el efecto de estado de tu Senda Mayor (tabla de
+            Familias) a una víctima capaz de contraatacar. Vuelves a tu forma humana y recuperas 1 dado de maldición;
+            si la acción causa inconvenientes a tu Círculo, este gana 1 Ímpetu.
+          - >-
+            **Resoluciones narrativas:** el jugador y el Guía Narrativo pueden decidir la forma salvaje sin elegir 4
+            cambios, y tu Criatura puede tener un impulso propio, distinto del de tu Familia, expresado con agresión o
+            decisiones precipitadas. Al actuar conforme a él, el cambio termina.
+    urge_label: Impulso
+    families_intro: >-
+      Las Familias Primordiales se eligen a un nivel instintivo y unen al futuro Primordial a un animal antes incluso de
+      que conozca su maldición. Con la Familia como Senda Mayor, su impulso marca tu Condena y ganas su Herencia. Sus
+      seis cambios de forma salvaje, sus Habilidades y Atributos de Senda, sus Hechizos Secretos y sus Motivos están
+      en el libro.
+    lineage_path:
+      compacta: c2-CMP-0616
+      core: c2-ES-02380
+      urge: >-
+        **Destrucción.** Imponer [[Herido de Muerte]] (o reducir sus heridas a 0) a una víctima capaz de contraatacar.
+        Forma: criatura proteica cuyo tamaño, forma, elementos, garras y dientes cambian rápidamente.
+      inheritance: >-
+        Al realizar una acción para cazar o rastrear a un objetivo, añades tu Entramado como aciertos antes de la
+        tirada. Además, la primera vez en cada sesión que ganas una pieza de evidencia, puedes ganar una segunda sin
+        gastar nada.
+    families:
+      - name: Camada de Lyka
+        who: Hombres lobo y elementales del trueno que defienden a su gente y su territorio.
+        compacta: c2-CMP-0681
+        core: c2-ES-02431
+        urge: >-
+          **Dominio.** Imponer al menos 1 herida y [[Sangrando]] a una víctima capaz de contraatacar. Forma:
+          monstruosidad peluda de enormes mandíbulas, con electricidad crepitando en el pelaje y truenos al moverse.
+        inheritance: >-
+          Todos tus ataques sin armas llevan las etiquetas *Brutal* e *Hiriente*, dentro y fuera de la forma salvaje.
+          Además, ganas una Mejora +1 en Combate Cuerpo a Cuerpo dentro del efecto de área *Clima Extremo*.
+      - name: Esfinges
+        who: Felinos del ácido que buscan la satisfacción en el lujo y en la caída de sus enemigos.
+        compacta: c2-CMP-0749
+        core: c2-ES-02468
+        urge: >-
+          **Satisfacción.** Imponer al menos 1 herida y [[Pérdida]] a una víctima capaz de contraatacar. Forma: felino
+          descomunal y furioso, con ácido goteando de las mandíbulas, el pelaje y las garras.
+        inheritance: >-
+          Una vez por sesión, subes temporalmente 1 grado tu intensidad de vínculo con alguien de la escena, como con
+          el Truco de Influencia *Profundizar Vínculo*, y puedes aplicar su Mejora a cualquier acción tuya, aunque no
+          te ayude. Además, Mejora +1 en Combate Cuerpo a Cuerpo dentro de *Abarrotado* y *Sobreestimulante*.
+      - name: Hydes
+        who: Monstruos que experimentaron consigo mismos; académicos de la evolución forzada.
+        compacta: c2-CMP-0698
+        core: c2-ES-02503
+        urge: >-
+          **Evolución.** Imponer al menos 1 herida y [[Asombrado]] a una víctima capaz de contraatacar. Forma: mutante
+          musculoso y deforme, de extremidades anormales, con el cráneo y los ojos encendidos de fuego prometeico.
+        inheritance: >-
+          Una vez por sesión, fuera de la forma salvaje, puedes embotellar uno de tus hechizos al activarlo sangrando 1
+          dado de maldición adicional; luego lo activas gratis como acción refleja en tu turno. Se gasta al usarlo y solo
+          puedes tener uno a la vez. En forma salvaje, todos tus ataques tienen la etiqueta *Destructora*.
+      - name: Las Ocho Manos
+        who: Hombres araña de la oscuridad que acumulan secretos; organizados como un cártel.
+        compacta: c2-CMP-0664
+        core: c2-ES-02538
+        urge: >-
+          **Secretos.** Imponer al menos 1 herida e [[Inmovilizado]] a una víctima capaz de contraatacar. Forma:
+          arácnido erizado de cien extremidades y mandíbulas rechinantes, que suelta arañas y esparce oscuridad.
+        inheritance: >-
+          Una vez por sesión, usas como propio un contacto de cualquiera con quien tengas un vínculo, sin la
+          Complicación por emplear un contacto más de una vez en la escena. Además, ganas una Mejora +1 en Combate
+          Cuerpo a Cuerpo dentro del efecto de área *Oscuridad*.
+      - name: Progenie de Vodník
+        who: Sectarios anfibios del Leviatán; acechadores, espías e intermediarios silenciosos.
+        compacta: c2-CMP-0732
+        core: c2-ES-02573
+        urge: >-
+          **Miedo.** Imponer al menos 1 herida y [[Aterrorizado]] a una víctima capaz de contraatacar. Forma: criatura
+          primitiva, húmeda y con tentáculos, de ojos pesados, boca ancha y dientes de aguja.
+        inheritance: >-
+          Una vez por sesión, al buscar adquirir algo, puedes sangrar 1 dado de maldición para ganar Recursos extra
+          iguales a la mitad de tu Entramado (hacia arriba): lo que la persona desee, sea dinero, información o sueños.
+          El bono se aplica a todas tus acciones de influencia contra ella. Además, Mejora +1 en Combate Cuerpo a Cuerpo
+          y a Distancia en *Inundación* y *Sumergida*.
+      - name: Rapaces
+        who: La Familia más antigua, de reptiles y aves; protegen el mundo de las brechas al Afuera.
+        compacta: c2-CMP-0715
+        core: c2-ES-02608
+        urge: >-
+          **Legado.** Imponer al menos 1 herida y [[Herida Agravada]] a una víctima capaz de contraatacar. Forma:
+          gigante alado y dracónico, con magia liminal radiante filtrándose por las grietas de sus escamas metálicas.
+        inheritance: >-
+          Una vez por sesión, como acción simple, robas una maldición a alguien en la escena y ganas dados de maldición
+          hasta tu Entramado; si la víctima es sobrenatural, provoca un choque de acción de Esotérica contra su
+          Integridad. Además, ganas una Mejora +1 en Combate Cuerpo a Cuerpo dentro de las liminalidades.
+    lore:
+      - compacta: text:alterados por maldiciones bestiales
+        text: >-
+          Son quienes han sido alterados por maldiciones bestiales y elementales: se transforman en bestias proteicas
+          de tamaño y ferocidad antinaturales, azuzadas por una Criatura interior y cargadas de poder elemental en
+          bruto.
+      - compacta: text:en los márgenes de la sociedad de los Malditos
+        text: >-
+          Viven en los márgenes de la sociedad de los Malditos, en la periferia de las ciudades o en entornos rurales
+          y salvajes, y son los que más se mantienen con su Familia y su Linaje: protectores con los suyos y peligrosos
+          con sus enemigos.
+      - compacta: text:mucho más que simples cambiaformas
+        text: >-
+          Más que simples cambiaformas: cada vez que cambian eligen entre distintos poderes, así que su forma para una
+          cacería, una batalla o una ronda territorial nunca es la misma. Son maestros de la intimidación y casi
+          siempre saben quién es el más débil y quién la mayor amenaza.
+      - compacta: text:pulsa los botones de sus impulsos
+        text: >-
+          La Criatura fuerza el cambio, las reacciones físicas violentas y la revelación de la maldición bajo el
+          caparazón humano. Muchos acaban rechazando por completo la humanidad y cediéndole el control total.
+      - core: text:Solo los animales le responden
+        text: >-
+          Tienen muchas historias de origen, casi todas en parte ciertas. La de los Lykanos cuenta que una madre
+          amenazada por una «Cabeza de Familia» de los Hambrientos rezó a todo, solo le respondieron los animales, y
+          se convirtió en un monstruo que le comió el corazón.
+      - core: c2-ES-02249
+        text: >-
+          Antes del primer cambio empiezas a ver a la gente como presa. El cambio duele: la piel se abre y los huesos
+          se retuercen. Cada Familia lo llama a su manera: el cambio, la transformación, el proteus.
+      - core: text:miles de años
+        text: >-
+          Existen desde hace miles de años y, según sus mayores, pertenecen a los lugares salvajes. Llaman a su
+          maldición «la Criatura», un impulso incontrolable que los hace más rápidos, más fuertes y más longevos.
+      - core: text:dividir el territorio y reclamarlo
+        text: >-
+          Se reparten el territorio y lo reclaman: lo que haya en él, misterios incluidos, es de quien lo tiene. Si
+          otros Primordiales lo disputan, hay alianza o pelea, y algunos viejos exigen territorio y vasallaje.
+      - core: c2-ES-02281
+        text: >-
+          Los Proscritos los apuntan contra sus enemigos; los Hambrientos los contratan para cazar víctimas (y hay una
+          vieja disputa: la primera Lykan se comió a uno); los Hechiceros son su mejor esperanza de cura, pero sacan
+          provecho del trato; los Muertos los traen de vuelta del borde.
+      - core: text:Los cambiaformas araña llamados Las Ocho Manos
+        text: >-
+          Las Familias se disputan el territorio: Las Ocho Manos reclaman lo subterráneo y oculto (y los Hydes se lo
+          discuten); la Camada de Lyka, bosques, montañas y campos (a veces contra los Rapaces); a las Esfinges les
+          interesa la geografía social, y a la Progenie de Vodník, las personas.
+      - core: text:Tienes a la Facultad
+        text: >-
+          Hay organizaciones que los ayudan o los estudian: la Facultad, una red de maestros y científicos nacida en
+          Reddit, y el culto de Proteo, que mata por ellos, pero responde ante los viejos cambiaformas.
+      - core: c2-ES-02293
+        text: >-
+          Las emociones fuertes provocan cambios parciales (garras, colmillos, cola…); si algo grande despierta a la
+          Criatura, cambia todo el cuerpo. La Criatura exige presas capaces de defenderse y le gustan los trofeos,
+          aunque no hace falta matar.
+  - name: Hechiceros
+    title: Los Hechiceros
+    file: hechiceros
+    compacta: c2-CMP-0766-0
+    core: c2-ES-02642
+    shorthand: Humanos que hicieron pactos a cambio de poder y magia, y quedaron marcados por la maldición.
+    curse: >-
+      Su magia pide cada vez más; sin dados de maldición se desborda hasta que sacrifican algo valioso.
+    practices:
+      - { name: Adquisición, theme: 'riqueza, bienes y reconocimiento' }
+      - { name: Biomancia, theme: materia viva y plantas }
+      - { name: Sifón Consumidor, theme: 'robar vida, experiencia y poder' }
+      - { name: Ilusión, theme: percepción y sensaciones falsas }
+      - { name: Espiritualismo, theme: el mundo invisible e inhumano }
+      - { name: Telelocalización, theme: 'portales, teletransporte y telequinesis' }
+      - { name: Taumaturgia, theme: poder mágico puro y elementos }
+    rules:
+      - title: Sacrificios
+        compacta: c2-CMP-0771
+        core: c2-ES-02738
+        points:
+          - >-
+            En cualquier momento puedes hacer un sacrificio ritual para ganar 1 dado de maldición. Debe ser algo
+            significativo para ti: tiempo, riqueza, lazos de amistad, bienestar, energía o un objeto físico.
+          - >-
+            Preparar y hacer el ritual y el sacrificio ocupa una escena. Puede ser tan elaborado o escueto como quieras;
+            si encuentras formas de incluir al resto de tu Círculo, añades 1 Ímpetu a la reserva.
+          - >-
+            El sacrificio suele dejarte [[Pérdida]] (el objeto perdido o el vínculo roto), aunque el Guía Narrativo puede
+            sugerir 1 herida u otro efecto de estado: [[Mareado]], [[Reputación Destruida]], [[Agotado]] o [[Mala
+            Suerte]].
+      - title: Lanzamiento en Ayuno
+        compacta: c2-CMP-0774
+        core: c2-ES-02741
+        points:
+          - >-
+            Siempre puedes lanzar hechizos, aunque tengas 0 dados de maldición. Si no puedes o no quieres sangrar o
+            retener los dados que pide un hechizo, lo lanzas en ayuno: sin ningún avance y con una Complicación Moderada.
+          - >-
+            Si el hechizo no tiene reserva de dados, tiras según la tabla de lanzamiento en ayuno (tú eliges qué reserva
+            de sintonía usar): *Elemental*, Enigmas o Ciencia; *Emocional*, Empatía o Persuasión; *Liminal*, Enigmas o
+            Esotérica; *Mágica*, Artes o Esotérica.
+          - >-
+            Sigue la tabla: *Física*, Atletismo, Combate a Distancia o Combate Cuerpo a Cuerpo; *Psíquica*, Empatía o
+            Ciencia; *Ruina*, Latrocinio o Persuasión; *Soporte*, Empatía o Liderazgo.
+          - >-
+            Si no pagas la Complicación, el hechizo sale mal: el Guía Narrativo sugiere 1 herida para ti o un aliado, un
+            objetivo nuevo o distinto, o un efecto de estado como [[Agonía]], [[Ardiendo]], [[Temperamento Alterado]] o
+            [[Infectado]].
+          - >-
+            Un segundo lanzamiento en ayuno en la misma escena sube la Complicación a Mayor. Si el hechizo duraría
+            mientras retuvieras dados, dura hasta el final de la escena o hasta que lances otro hechizo que pida retener
+            dados.
+      - title: Mimetismo de Hechizos
+        compacta: c2-CMP-0778
+        core: c2-ES-02755
+        points:
+          - >-
+            Puedes lanzar un hechizo que no conoces si lo has visto lanzar en la misma escena. Necesitas tener dados de
+            maldición y sangrar 1 más aparte de su coste; ese dado extra no se puede reducir de ninguna manera.
+          - >-
+            Con Entramado 1-4 puedes imitar cualquier hechizo de Hechicero o con sintonía *Compartida* para un Linaje
+            (aunque no sea el tuyo), pero solo de prácticas de Malditos, salvo con un hechizo que te deje usar una
+            Cualidad o Poder Temible de un adversario.
+          - >-
+            Debes cumplir todos sus prerrequisitos, como el Entramado y los dados de maldición para activarlo, y lo
+            lanzas con la Complicación Moderada del lanzamiento en ayuno (con su tabla).
+      - title: Condena
+        compacta: c2-CMP-0789
+        core: c2-ES-02765
+        points:
+          - >-
+            Cuando te quedas con 0 dados de maldición, pierdes el control y la magia influye en todo lo que haces: lanzas
+            hechizos sin pensar, aunque usar magia sea inapropiado o excesivo para la situación.
+          - >-
+            Hasta que hagas un sacrificio, todas tus acciones sufren la Complicación Moderada del lanzamiento en ayuno.
+            Puedes lanzar en ayuno cualquier hechizo que conozcas, y hasta tus acciones con tirada que no son hechizos
+            llevan magia suficiente para crear un contragolpe mágico.
+          - >-
+            **Resolución:** sacrificas algo significativo para ti según tu Senda Mayor (tabla de Familias) y tomas
+            [[Pérdida]], o el efecto de estado de ese sacrificio si el Guía Narrativo lo ve más apropiado. Ganas 1 dado
+            de maldición, y 1 Ímpetu si el sacrificio le causa problemas a tu Círculo.
+          - >-
+            Un sacrificio puede resolverse de forma narrativa, con algo importante para ti o tu Familia; no deja
+            necesariamente un efecto de estado o una herida, salvo que eso aumente la diversión o el dramatismo de la
+            escena.
+    urge_label: Sacrificio
+    families_intro: >-
+      Cada Familia tiene acceso inicial a tres Invocaciones (sus Prácticas, en la tabla). Puedes aprender hechizos de
+      cualquier Invocación, pero para los de las que tu Familia no enseña necesitas a alguien que te los enseñe. Con la
+      Familia como Senda Mayor, su sacrificio resuelve tu Condena y ganas su Herencia. Las Habilidades y Atributos de
+      Senda, el Hechizo Secreto y los Motivos de cada Familia están en su página del libro.
+    lineage_path:
+      compacta: c2-CMP-0784
+      core: c2-ES-02759
+      urge: >-
+        **Energía, recursos, tiempo.** El sacrificio suele producir [[Privado]], [[Reputación Destruida]], [[Agotado]] o
+        [[Ralentizado]], o 1 herida.
+      inheritance: >-
+        Eliges una escuela de interés que refina una Habilidad (química para Ciencia, criptografía para Enigmas,
+        apuestas para Latrocinio…). Siempre que aprovechas tu área de interés, ganas aciertos antes de la tirada iguales
+        a tu Entramado en las acciones apropiadas.
+    families:
+      - name: Archivistas
+        who: Aspiran a un conocimiento casi omnisciente de su campo; la información es su moneda.
+        compacta: c2-CMP-0854
+        core: c2-ES-02838
+        urge: >-
+          **Conocimiento, secretos, cordura.** El sacrificio suele producir [[Confundido]], [[Privado]], [[Drenado]] o
+          [[Aterrorizado]].
+        inheritance: >-
+          Una vez por sesión, haces al Guía Narrativo dos preguntas sobre la situación actual, como con 2 aciertos en el
+          Truco de Investigación *Preguntas y Respuestas*, y responde con la verdad. Deben ser cosas que podrías saber
+          por investigación, lectura o métodos más extraños, y no tienen por qué ser de sí o no.
+        practices: [Ilusión, Espiritualismo, Telelocalización]
+      - name: Custodios
+        who: Druidas de sacrificios de sangre que manipulan la vida, la muerte y la naturaleza.
+        compacta: c2-CMP-0926
+        core: c2-ES-02873
+        urge: >-
+          **Muerte, salud, vida.** El sacrificio suele producir [[Sangrando]], [[Privado]] o [[Drenado]], o 1 herida.
+        inheritance: >-
+          Rebajas en 1 la Complicación que sufres por los efectos de área que alteran físicamente el Área, hasta un
+          mínimo de Menor, y no sufres Complicaciones por el efecto de área *Sobrecrecimiento*.
+        practices: [Biomancia, Sifón Consumidor, Espiritualismo]
+      - name: Liberados
+        who: Rehúyen la jerarquía y la Familia formal; usan la magia para resolver problemas reales.
+        compacta: c2-CMP-0944
+        core: c2-ES-02911
+        urge: >-
+          **Arte, creaciones, recuerdos.** El sacrificio suele producir [[Privado]], [[Tedio]] o [[Mala Suerte]].
+        inheritance: >-
+          Si haces algo que llama la atención sobre ti, puedes sangrar 1 dado de maldición para que los testigos
+          describan detalles incorrectos. Un sobrenatural puede invocar un choque con tu Supervivencia para ignorar la
+          penalización, pero ganas Ventaja Social +1 en la acción.
+        practices: [Biomancia, Ilusión, Telelocalización]
+      - name: Premiere
+        who: Crean maldiciones a cambio de estatus; una gran Familia de celebridades con dinero y fama.
+        compacta: c2-CMP-0908
+        core: c2-ES-02950
+        urge: >-
+          **Anonimato, integridad, respeto.** El sacrificio suele producir [[Abatido]], [[Privado]] o [[Reputación
+          Destruida]].
+        inheritance: >-
+          Una vez por sesión, ordenas a alguien que no esté en tu Círculo que haga una acción en tu nombre, si no viola
+          un vínculo ni le causa dificultades excesivas. Una entidad sobrenatural puede hacer un choque para ignorar la
+          orden, pero ganas Ventaja Social +1 en la tirada.
+        practices: [Adquisición, Espiritualismo, Taumaturgia]
+      - name: Red
+        who: Comercian con información sobre personas; rastrean, localizan o traen a quien sea.
+        compacta: c2-CMP-0890
+        core: c2-ES-02985
+        urge: >-
+          **Vínculos, conexiones, confianza.** El sacrificio suele producir [[Privado]], [[Favor Inesperado]] (hacia
+          el contacto quemado) o [[Poco Fiable]].
+        inheritance: >-
+          Puedes declarar un vínculo con alguien sin haber interactuado con esa persona durante una escena. Además,
+          cada uno de tus vínculos positivos de nivel 1 te da 2 de Mejora para gastar en acciones de trabajo en equipo
+          para superar Ventaja.
+        practices: [Sifón Consumidor, Telelocalización, Taumaturgia]
+      - name: Sin Rostro
+        who: Cambiaron su identidad por poder; criminales, mercenarios, gánsteres y asesinos.
+        compacta: c2-CMP-0872
+        core: c2-ES-03020
+        urge: >-
+          **Lesión personal, seguridad, protección.** El sacrificio suele producir [[Agonía]], [[Privado]] o
+          [[Aturdido]], o 1 herida.
+        inheritance: >-
+          Disfrazado, siempre ganas Ventaja Social +1 al intentar engañar a otros, salvo que sepan de antemano que vas
+          disfrazado; si alguien ve a través del disfraz con magia, la Ventaja Social +1 se aplica en la acción
+          defensiva de choque. Puedes adoptar un disfraz así una vez por sesión, y el anterior se quema.
+        practices: [Adquisición, Ilusión, Taumaturgia]
+    lore:
+      - compacta: text:jugaron con las maldiciones y sobrevivieron
+        text: >-
+          Son humanos que hicieron pactos a cambio de poder, de magia o de la ocasión de adivinar y manipular el futuro,
+          y sobrevivieron con nuevos dones. Su maldición los empuja a usar cada vez más magia: son adictos a las
+          maldiciones.
+      - compacta: text:Eso hace que se los venere y se los tema
+        text: >-
+          Saben que la magia es real y que hay espacios liminales entre mundos, y controlan el mundo como pocos: se los
+          venera y se los teme. No todos buscaron su maldición; algunos se cruzaron con la bruja equivocada o nacieron
+          en el linaje de magos equivocado.
+      - compacta: text:Los Hechiceros necesitan a sus Familias
+        text: >-
+          Necesitan a sus Familias: cuando la Condena los hunde en sacrificios destructivos, acuden a ellas en busca de
+          apoyo, patrocinio y refugio, o corren el riesgo de quedar atormentados para siempre.
+      - core: text:un grupo voluble de criaturas mágicas
+        text: >-
+          En algún momento alguien hizo un trato con los Feéricos por su magia. Las versiones no cuadran (los Feéricos
+          los maldijeron, los engañaron con el trato o murieron maldiciéndolos), y los Feéricos ya no están para
+          aclararlo.
+      - core: c2-ES-02675
+        text: >-
+          Cualquiera puede mover magia con un ritual, un sacrificio y una intención, pero con efectos pequeños que pasan
+          por suerte o coincidencia. Un Hechicero, en cambio, puede lanzar fuego.
+      - core: c2-ES-02685
+        text: >-
+          Se ven y actúan como gente corriente, pero lanzan mejor magia y pagan un precio más alto: su magia maldita
+          pide cada vez más para el mismo efecto. Merlín, Saint Germain, John Dee o Rasputín fueron probablemente
+          Hechiceros.
+      - core: c2-ES-02693
+        text: >-
+          Su maldición no los cambia físicamente como a otros Malditos, pero el poder que manejan los vuelve monstruos
+          igual. En un Círculo suelen ser los que investigan y planean.
+      - core: c2-ES-02700
+        text: >-
+          Están malditos a necesitar magia: si pasan más de un día sin lanzarla sufren, y a la semana sangran por los
+          ojos. Los sacrificios rituales, incluso hechos con antelación, les dan algo de control sobre ella.
+      - core: c2-ES-02706
+        text: >-
+          Si no eligen el sacrificio, la maldición toma algo: un hueso roto, sangre, una migraña, o daño a un amigo o a
+          inocentes. Quien cree no tener nada más que dar deja de sacrificar y queda atormentado, un peligro para sí
+          mismo y para los demás.
+      - core: c2-ES-02712
+        text: >-
+          Las Familias nacieron cuando los Hechiceros vieron que transmitían la maldición a sus hijos. Tras una guerra
+          de magos, son quienes te criaron o te enseñaron, o con quienes compartes tu moral; las define la magia que
+          enseñan y cómo sacrifican.
+      - core: c2-ES-02718
+        text: >-
+          Su magia se enseña: pueden imitar la que ven, pero necesitan estudiarla para conocerla. Todas las Familias
+          persiguen a quien rompe sus dos reglas: no usar magia en asuntos grandes como la política o la religión, y no
+          sacrificar humanos.
+      - core: c2-ES-02725
+        text: >-
+          Sus mejores amigos suelen ser los Proscritos; los Muertos entienden su necesidad de lanzar hechizos; con los
+          Hambrientos se llevan peor, aunque los jóvenes enseñan magia de sangre; los Primordiales son amigos leales. A
+          los practicantes humanos los llaman magos rústicos o brujas.

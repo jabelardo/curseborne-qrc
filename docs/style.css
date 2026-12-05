@@ -57,6 +57,7 @@ h4 { font-size: 1.2rem; }
 
 .page { color: var(--muted); white-space: nowrap; }
 h3 .page { font-size: 0.7em; font-weight: normal; }
+h4 .page { font-size: 0.8em; font-weight: normal; }
 
 .link-list { padding-left: 1.2rem; }
 .link-list li { margin: 0.3rem 0; }
@@ -81,11 +82,14 @@ table.cards col.c-type { width: 8.5rem; }
 table.cards col.c-att { width: 9rem; }
 table.cards col.c-level { width: 6.4rem; }
 table.cards col.c-spell-cost { width: 5.9rem; }
+table.cards col.c-practices { width: 13rem; }
+table.cards col.c-family-practices { width: 9.5rem; }
 .facts { list-style: none; padding-left: 0; }
 .facts li { margin: 0.15rem 0; }
 tr.sub th { padding-left: 1.4rem; }
 .sub-mark { color: var(--muted); font-weight: normal; }
 .toc { line-height: 1.9; }
+ul.rules li, ul.lore li { margin: 0.35rem 0; }
 
 /* A status effect named in a text: pop-up card on hover or tap. */
 .status { position: relative; }

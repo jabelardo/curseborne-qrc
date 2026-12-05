@@ -47,6 +47,7 @@ STATUS = load('status_effects.yml')
 STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
 TRICKS = load('tricks.yml')
 DREAD = load('dread_powers.yml')
+SPELLS = load('spells.yml')
 
 
 def page_ref(entry, where):
@@ -314,11 +315,101 @@ def dread_powers():
     return {'poderes-temibles.html': layout('Poderes Temibles', nl.join(parts), 'dread_powers')}
 
 
+COST = re.compile(r'^(Sangrar|Retener) (\d+) dados? de maldición$')
+
+
+def short_cost(cost):
+    """«Sangrar 1 dado de maldición» -> «Sangrar 1» for the table column (its header says they are curse dice)."""
+    m = COST.match(cost)
+    return f'{m.group(1)} {m.group(2)}' if m else cost
+
+
+def spell_page(s, practice):
+    """hechizos/<slug>.html: one spell with its advances."""
+    nl = '\n'
+    base = '../'
+    where = s['name']
+    rows = []
+    for a in s['advances']:
+        rows.append(f'<tr><th scope="row">{html.escape(a["name"])}</th>'
+                    f'<td class="num" data-label="Entramado">{a["level"]}</td>'
+                    f'<td data-label="Efecto">{render(a["effect"], base, where)}</td></tr>')
+    body = f'''<h2>{html.escape(s["name"])}</h2>
+<ul class="facts">
+<li><strong>Práctica:</strong> <a href="{base}hechizos.html#{slug(practice["name"])}">{html.escape(practice["name"])}</a> (Linaje: {html.escape(practice["lineage"])})</li>
+<li><strong>Coste:</strong> {html.escape(s["cost"])}</li>
+<li><strong>Sintonías:</strong> {html.escape(s["attunements"])}</li>
+<li><strong>Página:</strong> {page_ref(s, where)}</li>
+</ul>
+<p>{render(s["summary"], base, where)}</p>
+<h3>Avances</h3>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col class="c-level"><col></colgroup>
+<thead><tr><th>Avance</th><th>Entramado</th><th>Efecto</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>
+<p><a href="{base}hechizos.html#{slug(practice["name"])}">← {html.escape(practice["name"])}</a> · <a href="{base}hechizos.html">Todos los hechizos</a></p>'''
+    return layout(s['name'], body, 'spells', base)
+
+
+def spells():
+    for p in SPELLS['practices']:
+        for field in ('name', 'lineage', 'compacta', 'spells'):
+            if not p.get(field):
+                errors.append(f'spells.yml: practice «{p.get("name", "?")}» has no «{field}»')
+        for s in p.get('spells') or []:
+            for field in ('name', 'compacta', 'cost', 'attunements', 'summary', 'advances'):
+                if not s.get(field):
+                    errors.append(f'spells.yml: «{s.get("name", "?")}» has no «{field}»')
+            for a in s.get('advances') or []:
+                for field in ('name', 'level', 'effect'):
+                    if not a.get(field):
+                        errors.append(f'spells.yml: «{s.get("name", "?")}», advance «{a.get("name", "?")}» has no «{field}»')
+    nl = '\n'
+    practices = sorted(SPELLS['practices'], key=lambda p: sort_key(p['name']))
+    toc = ' · '.join(f'<a href="#{slug(p["name"])}">{html.escape(p["name"])}</a>' for p in practices)
+    casting, fields = SPELLS['casting'], SPELLS['fields']
+    parts = ['<h2>Hechizos</h2>',
+             f'<p>{render(SPELLS["intro"], where="spells.yml")} <span class="page">(pág. {page_ref(SPELLS, "spells.yml")})</span></p>',
+             f'<p>{render(casting["text"], where="spells.yml")} <span class="page">(pág. {page_ref(casting, "spells.yml casting")})</span></p>',
+             f'<p>{render(fields["text"], where="spells.yml")} <span class="page">(pág. {page_ref(fields, "spells.yml fields")})</span></p>',
+             f'<p class="toc">{toc}</p>']
+    files, used = {}, set()
+    for p in practices:
+        rows = []
+        for s in sorted(p['spells'], key=lambda s: sort_key(s['name'])):
+            ident = slug(s['name'])
+            if ident in used:
+                errors.append(f'spells.yml: «{s["name"]}» appears twice')
+            used.add(ident)
+            where = f'{s["name"]} ({p["name"]})'
+            rows.append(f'<tr id="{ident}"><th scope="row"><a href="hechizos/{ident}.html">{html.escape(s["name"])}</a></th>'
+                        f'<td data-label="Coste">{html.escape(short_cost(s["cost"]))}</td>'
+                        f'<td data-label="Sintonías">{html.escape(s["attunements"])}</td>'
+                        f'<td data-label="Efecto">{render(s["summary"], where=where)}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(s, where)}</td></tr>')
+            files[f'hechizos/{ident}.html'] = spell_page(s, p)
+        parts.append(f'''<h3 id="{slug(p["name"])}">{html.escape(p["name"])} <span class="page">(pág. {page_ref(p, p["name"])})</span></h3>
+<p>Práctica de los {html.escape(p["lineage"])}.</p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col class="c-spell-cost"><col class="c-att"><col><col class="c-page"></colgroup>
+<thead><tr><th>Hechizo</th><th>Coste</th><th>Sintonías</th><th>Efecto</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    files['hechizos.html'] = layout('Hechizos', nl.join(parts), 'spells')
+    return files
+
+
 # Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
 BUILDERS = {
     'status_effects': (lambda: STATUS, status_effects),
     'tricks': (lambda: TRICKS, tricks),
     'dread_powers': (lambda: DREAD, dread_powers),
+    'spells': (lambda: SPELLS, spells),
 }
 
 

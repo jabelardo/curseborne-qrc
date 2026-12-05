@@ -1,0 +1,2687 @@
+# Spells (Edición Compacta, ch. 5, «Prácticas de Linaje»): the 95 Fundamental spells, by Practice.
+#
+# Summaries written by Claude from the Spanish text of the Compacta, using its terms, checked against the Core (ch. 6),
+# which has the same 95 spells with the same costs, attunements and advances. The differences found were fixed in the
+# books (compacta-v1.5, core-v1.4): Infundir Terror and Saboteador Social without «Ruina» and Olor a Peligro's
+# «Hambriento» in the Compacta, Voz Arcóntica's «Hambriento» in both, and Grifo de Poder's advance «Relamerse»
+# (English «Lap it Up»), until then «A Lengüetazos» in the Compacta and «Disfrutar» in the Core.
+# Rituals (end of ch. 5) are not included, as on the English site.
+# Top level:
+#   compacta    «Prácticas de Linaje»; `core` everywhere is the same thing in the Core (shown only if the Compacta
+#               lacks it)
+#   intro       what Practices are and how a spell is cast
+#   casting     {compacta, core}: «Lanzar Hechizos», the page shown after the intro
+#   fields      what the Coste column and the advances mean; `compacta`/`core`: «Cómo Leer un Hechizo»
+#   practices   in the book's order; listed in Spanish alphabetical order on the page
+# Fields of each practice:
+#   name        as in the book; its page address is hechizos.html#<name as a slug>
+#   lineage     the Lineage whose native Practice it is (the book's «Prácticas de …» group)
+#   compacta    the Practice's heading
+#   spells      listed in Spanish alphabetical order on the page; data order doesn't matter
+# Fields of each spell (each has its own page, hechizos/<name as a slug>.html):
+#   name        as in the book
+#   compacta    the spell's heading (label in cap5.typ); `core`: label in the Core's cap6.typ
+#   cost        the book's «Costo» line, without the full stop
+#   attunements the book's «Sintonías» line
+#   summary     what it does, in one to four sentences (the table and the spell's page)
+#   advances    in the book's order: name, level (the Entramado it requires) and effect; «dados» are curse dice,
+#               and «1 dado más» is one more than the spell's cost
+compacta: c5-CMP-0076
+core: c6-ES-04702
+intro: >-
+  Cada Linaje tiene sus Prácticas, y cada Práctica agrupa hechizos de un mismo tema. Un Maldito aprende los de las
+  Prácticas de su Linaje; la sintonía Compartida dice qué otros Linajes o Familias pueden aprender ese hechizo.
+casting:
+  compacta: c5-CMP-0102
+  core: c6-ES-04728
+  text: >-
+    Lanzar un hechizo es una acción simple, sin tirada salvo en una acción mixta (Esotérica a dificultad 1, y nunca
+    dos hechizos juntos). Solo los hechizos que lo dicen se lanzan como acción refleja, fuera de tu turno.
+fields:
+  compacta: c5-CMP-0096
+  core: c6-ES-04722
+  text: >-
+    **Coste:** *sangrar* quita los dados de maldición de tu reserva cuando el hechizo surte efecto; *retener* exige
+    tenerlos guardados para activarlo, y el efecto dura mientras retengas ese mínimo. **Avances:** cada uno cuesta 5
+    EXP y pide el Entramado indicado; se compran en cualquier orden. En los avances, «dados» son dados de maldición,
+    y «1 dado más» se suma al coste del hechizo.
+practices:
+  - name: Manipulación Emocional
+    lineage: Muertos
+    compacta: c5-CMP-0120
+    core: c6-ES-04746
+    spells:
+      - name: Disonancia
+        compacta: c5-CMP-0122
+        core: c6-ES-04748
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Psíquica
+        summary: >-
+          Ataque psíquico con Empatía + Ingenio contra un enemigo a rango medio, con la etiqueta Aturdidor y doble 9.
+        advances:
+          - name: Tocar para la Audiencia
+            level: 1
+            effect: >-
+              Usa un vínculo conocido del objetivo como vector del ataque: Mejora igual a su intensidad (máximo +3).
+              Cada vínculo, una vez por escena.
+          - name: Asalto Sónico
+            level: 2
+            effect: >-
+              El ataque gana el Truco *Privación* (1 acierto): inflige [[Privado]], que solo se resuelve con magia o
+              alejándose más allá de rango medio de ti.
+          - name: Cacofonía
+            level: 3
+            effect: >-
+              El ataque gana la etiqueta Brutal y Mejora +1 acumulable.
+      - name: Rompehogares
+        compacta: c5-CMP-0131
+        core: c6-ES-04788
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Compartida (Corazones Negros), Ruina
+        summary: >-
+          Durante la escena, cambia el vínculo del objetivo con otro personaje: de negativo a positivo o al revés, o
+          su intensidad en un punto (puede romperlo temporalmente, pero no crear uno nuevo). Contra sobrenaturales,
+          choque con Empatía.
+        advances:
+          - name: Dúo
+            level: 1
+            effect: >-
+              Retén 2 dados más para saber cuál es el vínculo más alto del objetivo y con quién.
+          - name: Faro
+            level: 2
+            effect: >-
+              Mientras dure, puedes rastrear al objetivo siguiendo su clamor emocional; si se esconde o te evita,
+              Mejora +2 para encontrarlo.
+          - name: Apalancamiento
+            level: 2
+            effect: >-
+              Mejora +1 acumulable en acciones de influencia contra un personaje cuyo vínculo manipulaste esta escena.
+          - name: Cristalino
+            level: 3
+            effect: >-
+              Retén 2 dados más para conocer la actitud del objetivo y sus intensidades de vínculo con cada personaje
+              de la escena. Si es sobrenatural, choque con Empatía con Mejora +1 acumulable.
+          - name: Aislamiento
+            level: 4
+            effect: >-
+              Sangra 2 dados: todos los vínculos del objetivo bajan 1 nivel durante la historia, y no puede subirlos
+              ni forjar nuevos. Contra sobrenaturales, choque con Empatía.
+      - name: Fortaleza Mental
+        compacta: c5-CMP-0141
+        core: c6-ES-04767
+        cost: Retener 3 dados de maldición
+        attunements: Emocional, Psíquica, Compartida (Hechiceros)
+        summary: >-
+          Gana 1 de armadura con Resistencia Mágica que no sirve contra daño físico, e ignora la primera vez que
+          sufrirías [[Confundido]], [[Mareado]] o [[Aterrorizado]] mientras dure.
+        advances:
+          - name: Caparazón Mental
+            level: 2
+            effect: >-
+              Sangra 1 dado más al activarlo: un aliado también recibe la protección hasta que termine. Gana la
+              sintonía de Soporte.
+          - name: Baluarte Mental
+            level: 3
+            effect: >-
+              Retén 1 dado más: la armadura sube a la mitad de tu Entramado (redondeado hacia arriba).
+          - name: Inviolable
+            level: 3
+            effect: >-
+              Sangra 1 dado más: la armadura también protege contra el daño físico y los hechizos con sintonía Física.
+          - name: Contragolpe
+            level: 4
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja cuando un enemigo ataca psíquica o emocionalmente a
+              alguien protegido: el atacante sufre una Complicación Mayor; si no la paga, sufre 1 herida.
+      - name: Espacio Tranquilo
+        compacta: c5-CMP-0150
+        core: c6-ES-04758
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Mágica, Compartida (La Red)
+        summary: >-
+          Impón en tu Área durante la escena el efecto de área Código Social, con un código basado en tus ideales.
+          Quien no pague la Complicación sufre [[Tedio]]; tú eres inmune.
+        advances:
+          - name: Sentidos Claros
+            level: 1
+            effect: >-
+              Retén 1 dado más: quien tenga [[Sereno]] gana Mejora +1 acumulable en acciones de Investigación dentro
+              de tu Código Social.
+          - name: Entonación Pacífica
+            level: 3
+            effect: >-
+              Actívalo como acción refleja ante un estallido de violencia: quien intente golpearte o actuar con
+              agresividad sufre una Complicación Mayor; si no la paga, su siguiente acción no puede ser agresiva,
+              salvo que lo hayan herido entretanto.
+          - name: Orden Impuesto
+            level: 4
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja cuando alguien falla una acción de influencia: haces
+              con éxito esa misma acción contra quien la intentó. Contra sobrenaturales, choque con Liderazgo y Mejora
+              +1.
+      - name: Provocación
+        compacta: c5-CMP-0158
+        core: c6-ES-04777
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Compartida (Iscariotes), Ruina
+        summary: >-
+          Intensifica la emoción actual de un objetivo que veas: sufre el efecto de estado acorde, [[Asombrado]],
+          [[Confundido]], [[Tedio]], [[Temperamento Alterado]], [[Cargado de Culpa]] o [[Aterrorizado]].
+          Sobrenaturales o resistentes a efectos emocionales: choque con Empatía.
+        advances:
+          - name: Avivar el Fuego
+            level: 1
+            effect: >-
+              Sangra 1 dado: un efecto de área emocional de tu Área sube un nivel su Complicación; si ya es Mayor,
+              pagarla exige 4 aciertos.
+          - name: Azuzar
+            level: 2
+            effect: >-
+              Retén 2 dados más: el hechizo ignora la resistencia a efectos emocionales.
+          - name: Desarmonía
+            level: 3
+            effect: >-
+              Inflige un segundo efecto de estado de la lista, aunque no refleje su emoción actual.
+          - name: Fuego Distante
+            level: 3
+            effect: >-
+              Sangra 1 dado más para elegir a alguien que no ves pero cuya ubicación conoces, aunque no estés allí.
+          - name: Incitar un Motín
+            level: 4
+            effect: >-
+              Sangra 1 dado más: Onda Expansiva gratis sobre tantos objetivos adicionales como tu Entramado, cada uno
+              con el efecto de estado de su emoción. Si hay varios sobrenaturales, un solo choque con Complicación
+              Moderada; si no la pagas, solo afecta a uno adicional.
+  - name: Incorporeidad
+    lineage: Muertos
+    compacta: c5-CMP-0168
+    core: c6-ES-04799
+    spells:
+      - name: Comulgar
+        compacta: c5-CMP-0170
+        core: c6-ES-04801
+        cost: Retener 2 dados de maldición
+        attunements: Liminal, Psíquica, Compartida (Gaki)
+        summary: >-
+          Puedes hablar con todos los fantasmas y espectros de tu Área y entenderlos, aunque no verlos si son
+          invisibles. Los espectros con los que hablas tienen actitud positiva +1 hacia ti.
+        advances:
+          - name: Visión Espectral
+            level: 1
+            effect: >-
+              Retén 1 dado más para ver a los fantasmas y espectros incorpóreos de tu Área (no objetos invisibles ni
+              cosas ocultas por magia).
+          - name: Acción Directa
+            level: 2
+            effect: >-
+              Sangra 1 dado para dar a un espectro una orden simple, que intentará cumplir antes del final de la
+              sesión; al cumplirla gana [[Inspirado]]. Si no quiere, choque con Enigmas.
+          - name: Muéstrate
+            level: 2
+            effect: >-
+              Una acción de influencia con doble 9 obliga al espectro con el que hablas a usar el Poder Temible
+              Materializar, aunque no lo tenga.
+          - name: Fuerza Compartida
+            level: 3
+            effect: >-
+              Sangra 1 dado: toma prestadas Mejoras o Ventajas de un espectro con el que hablaste esta sesión, si
+              consiente; él las pierde mientras las usas.
+          - name: Ejército Espectral
+            level: 4
+            effect: >-
+              Sangra 1 dado para atar a un espectro con el que hablas: durante la historia acude al instante cuando
+              sangras 1 dado para llamarlo, y si te aprecia, Acción Directa solo exige 1 dado retenido. Uno por
+              escena; como máximo, tantos como tu Entramado.
+      - name: Muñeca Espeluznante
+        compacta: c5-CMP-0180
+        core: c6-ES-04832
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal
+        summary: >-
+          Habita durante la escena un objeto del Área (hasta un cubo de 5 m) mientras tu cuerpo queda en coma. Actúas
+          como el objeto: Mejora +2 en lo que hace por naturaleza, Complicación Moderada en lo impropio ([[Aturdido]]
+          si no la pagas). En un vehículo, lo pilotas con un nivel de herida Ensangrentado extra, armadura 2 e
+          Impenetrable, pero Defensa base 0. No se lanza en una acción mixta; los cadáveres cuentan como objetos.
+        advances:
+          - name: Tamaño Industrial
+            level: 2
+            effect: >-
+              Posee objetos adicionales que funcionan como parte de tu cuerpo, reteniendo 1 dado más por cada uno.
+          - name: Objetos Oponibles
+            level: 2
+            effect: >-
+              Con al menos 3 dados retenidos, animas objetos pequeños a tu alrededor: la Complicación por acciones
+              impropias baja a Menor.
+          - name: Cambiarse de Ropa
+            level: 3
+            effect: >-
+              Sangra 1 dado para activarlo como acción refleja y poseer un objeto al instante, incluso en respuesta a
+              un ataque o a una acción de influencia.
+          - name: Torrente de Vida
+            level: 3
+            effect: >-
+              Sangra 2 dados para poseer a alguien vivo que consienta: actúas con sus Atributos y tus Habilidades
+              mientras lo permita. Si retira el consentimiento y no quieres salir, choque con Empatía; si fallas,
+              vuelves a tu forma incorpórea. Gana la sintonía Emocional.
+          - name: Ropa Prestada
+            level: 4
+            effect: >-
+              Sangra 3 dados para poseer durante la escena a un anfitrión no dispuesto o inconsciente; quien te
+              resista conscientemente o se haya protegido provoca un choque con Enigmas. Tus acciones sufren una
+              Complicación Moderada; si no la pagas, te expulsa tras tu acción. Gana la sintonía Emocional.
+      - name: Manifestación
+        compacta: c5-CMP-0192
+        core: c6-ES-04823
+        cost: Retener 2 dados de maldición
+        attunements: Liminal
+        summary: >-
+          Estando incorpóreo, apareces durante la escena como un reflejo fantasmal: puedes hablar y ser oído, pero no
+          tocar nada físico. Los mundanos que te ven sufren [[Aterrorizado]]. Puedes terminarlo como acción refleja.
+        advances:
+          - name: Fantasma en la Máquina
+            level: 2
+            effect: >-
+              Manifestado, puedes operar aparatos tecnológicos, aunque no moverlos ni apuntarlos.
+          - name: Voz a Distancia
+            level: 2
+            effect: >-
+              Retén 1 dado más para proyectar tu voz desde un objeto u otro lugar del Área; tus acciones de influencia
+              que no sean para calmar ganan Mejora +1 acumulable.
+          - name: Objetos Voladores
+            level: 4
+            effect: >-
+              Sangra 1 dado más para actuar en el mundo físico durante la escena, aunque esa ronda pueden atacarte: el
+              daño te quita temporalmente puntos de Habilidades o Atributos (a tu elección), que recuperas al volver a
+              tu cuerpo. Si los pierdes todos, quedas desvinculado de tu cuerpo.
+      - name: Sentidos Compartidos
+        compacta: c5-CMP-0200
+        core: c6-ES-04845
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Herederos), Soporte
+        summary: >-
+          Comparte durante la escena los sentidos de una persona dispuesta: con una acción simple ves, oyes y sientes
+          desde su cuerpo. La ayudas en trabajo en equipo a distancia como si vuestro vínculo fuera un grado más alto
+          (máximo 5), y puedes sufrir su daño en su lugar.
+        advances:
+          - name: Vigilancia Protectora
+            level: 1
+            effect: >-
+              Sangra 1 dado como acción refleja: Mejora +2 acumulable a la acción defensiva de tu anfitrión contra un
+              ataque.
+          - name: Segundo Par de Manos
+            level: 3
+            effect: >-
+              Sangra 1 dado para hacer una acción física con el cuerpo de tu anfitrión en su turno, sin gastar la
+              suya, con tus Mejoras de vínculo con él.
+          - name: Dos Almas
+            level: 4
+            effect: >-
+              Sangra 1 dado más para lanzar cualquiera de tus hechizos a través de tu anfitrión, como si lo usara él.
+      - name: Escudriñar el Alma
+        compacta: c5-CMP-0208
+        core: c6-ES-04812
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Mágica, Compartida (Hechiceros)
+        summary: >-
+          Durante la escena percibes a distancia un lugar que conozcas o hayas visto, o a una persona con la que
+          tengas un vínculo positivo; cambiar tu atención entre ese lugar y el tuyo es una acción simple.
+        advances:
+          - name: Caminante de Sueños
+            level: 1
+            effect: >-
+              Sangra 1 dado para escudriñar los sueños de alguien con quien tengas un vínculo (choque con Esotérica si
+              es sobrenatural): tu vínculo con él sube 1 hasta el final de la historia. No combina con Asalto Remoto.
+          - name: Susurro
+            level: 2
+            effect: >-
+              Mientras escudriñas, puedes susurrar a alguien del Área, o a la persona, como si le hablaras al oído. Si
+              no quiere oírte, choque con Empatía.
+          - name: Proyección
+            level: 3
+            effect: >-
+              Con 2 dados retenidos, creas junto a ti una imagen ilusoria, visible para todos, del Área o persona que
+              escudriñas, o proyectas allí tu propia imagen.
+          - name: Asalto Remoto
+            level: 4
+            effect: >-
+              Sangra 1 dado más para lanzar hechizos con sintonía Mágica al lugar que escudriñas; contra personas,
+              choque con Esotérica.
+          - name: Quemadura del Alma
+            level: 4
+            effect: >-
+              Sangra 2 dados para teletransportar tu forma fantasma al lugar que ves, a cualquier distancia. Si no
+              tienes forma fantasma, sufre 1 herida y usa las reglas de incorporeidad de los Muertos.
+  - name: Metafísica
+    lineage: Muertos
+    compacta: c5-CMP-0218
+    core: c6-ES-04854
+    spells:
+      - name: Como Humo
+        compacta: c5-CMP-0220
+        core: c6-ES-04866
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Compartida (Los Sin Rostro), Ruina
+        summary: >-
+          Acción refleja ante un ataque de Combate Cuerpo a Cuerpo: ese ataque y los demás contra ti en la ronda
+          sufren una Complicación Moderada. Si no la pagan, el golpe te atraviesa y alcanza a otro en tu rango de
+          distancia; si no hay nadie, el atacante te daña pero cae tumbado.
+        advances:
+          - name: Humo en el Viento
+            level: 2
+            effect: >-
+              Retén 2 dados más: si un ataque a distancia falla por Como Humo, te mueves al instante a rango cercano
+              del atacante (desde hasta rango medio).
+          - name: Parpadeo
+            level: 3
+            effect: >-
+              Sangra 1 dado como acción refleja ante un ataque: tu Defensa sube la mitad de tu Entramado (redondeado
+              hacia arriba) durante la ronda.
+          - name: Entre sus Dedos
+            level: 3
+            effect: >-
+              Sangra 1 dado como acción refleja para librarte de [[Agarrado]] u otras retenciones; si era Agarrado,
+              puedes infligírselo a quien te agarraba.
+          - name: Evaporar
+            level: 4
+            effect: >-
+              Retén 3 dados más: la Complicación pasa a Mayor, y el atacante que cae tumbado sufre 1 daño.
+      - name: Terreno Embrujado
+        compacta: c5-CMP-0229
+        core: c6-ES-04897
+        cost: Sangrar 2 dados de maldición
+        attunements: Mágica, Psíquica, Ruina
+        summary: >-
+          Convierte para siempre tu Área en un adversario Espacio Destrozado con las cualidades Presencia Aterradora y
+          Laberíntico, y los Poderes Temibles Doblar Mentes y Enredar. No lo controlas, pero os aprecia moderadamente
+          a ti y a tus aliados; su motivación es protegerse.
+        advances:
+          - name: Casa Maligna
+            level: 1
+            effect: >-
+              Puedes crearlo con Atento y Laberíntico, y los Poderes Temibles Alterar Ambiente y Canibalizar.
+          - name: No Puedes Escapar
+            level: 2
+            effect: >-
+              Retén 2 dados más: el Espacio Destrozado gana la cualidad Aura Mortal.
+          - name: Estás Atrapado Aquí Conmigo
+            level: 3
+            effect: >-
+              Retén 3 dados más: eliges su motivación y sus acciones de reserva Primaria y Secundaria, y puede
+              ayudarte como un aliado.
+          - name: Casa Monstruosa
+            level: 4
+            effect: >-
+              Sangra 2 dados más: forjas con él un vínculo positivo de intensidad 5 (fuera del límite de vínculos);
+              puede gastar la Mejora de vínculo para usar más sus Poderes Temibles o en trabajo en equipo contigo.
+      - name: Paisaje de Memoria
+        compacta: c5-CMP-0238
+        core: c6-ES-04888
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Psíquica, Compartida (Ascetas)
+        summary: >-
+          Proyecta para todos un recuerdo de un objetivo dispuesto (o tuyo), como una obra de teatro, hasta que
+          termine. Si es mundano, eliges el recuerdo; si no, lo elige él.
+        advances:
+          - name: Aprender del Pasado
+            level: 1
+            effect: >-
+              Si el recuerdo es una advertencia, quien la siga gana Mejora +1 en las acciones para evitar ese destino.
+          - name: Conexión de la Psique
+            level: 3
+            effect: >-
+              Sangra 1 dado: proyecta un recuerdo a un objetivo con Esotérica + Manipulación contra su Integridad; si
+              aciertas, Mejora +1 acumulable en influencia para empujarlo a actuar.
+          - name: Cápsula del Tiempo
+            level: 3
+            effect: >-
+              Sangra 1 dado más: proyecta en un Área un lugar tal como el objetivo lo vio en el pasado, explorable
+              como si fuera real; doble 9 en acciones de investigación allí y una pieza de evidencia gratis con una
+              etiqueta de indicio a tu elección.
+      - name: A Través del Tiempo
+        compacta: c5-CMP-0246
+        core: c6-ES-04856
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Compartida (Liberados), Soporte
+        summary: >-
+          Saca del pasado inmaterial un objeto que una persona pueda llevar, nunca de tecnología moderna, con Mejora
+          +1 y una etiqueta de herramienta a tu elección. Dura hasta el final de la escena.
+        advances:
+          - name: Viejos Favoritos
+            level: 1
+            effect: >-
+              Sangra 1 dado para traer un objeto con el que interactuaste en persona: Mejora +1 adicional. Uno por
+              escena.
+          - name: Sueños de Silicio
+            level: 1
+            effect: >-
+              Retén 1 dado más para traer alta tecnología, de al menos una década de antigüedad.
+          - name: Al por Mayor
+            level: 2
+            effect: >-
+              Sangra 1 dado más para equipar hasta a una docena de personas; los objetos duran hasta el final de la
+              sesión.
+          - name: Para el Camino
+            level: 3
+            effect: >-
+              Sangra 1 dado más para traer objetos grandes, como vehículos o maquinaria industrial, que duran hasta el
+              final de la historia.
+      - name: Ojo de Cerradura Universal
+        compacta: c5-CMP-0255
+        core: c6-ES-04876
+        cost: Retener 2 dados de maldición
+        attunements: Mágica, Física, Compartida (Primordiales)
+        summary: >-
+          Pasa a través de una barrera delgada (una pared, una puerta cerrada) por cualquier hueco, aunque sea un
+          agujero de taladro. El Guía Narrativo dice si es demasiado gruesa.
+        advances:
+          - name: Mirilla
+            level: 2
+            effect: >-
+              Retén 3 dados: durante la escena ves a través de las barreras que podrías cruzar y sabes el grosor de
+              las que no.
+          - name: Túnel Invisible
+            level: 2
+            effect: >-
+              Sangra 1 dado más para atravesar con una acción de movimiento cualquier barrera; debes acabar al otro
+              lado y no puedes hacer una acción mixta.
+          - name: Paso sin Esfuerzo
+            level: 3
+            effect: >-
+              Retén 2 dados más para activarlo como acción refleja en tu turno.
+          - name: La Puerta se Abre
+            level: 3
+            effect: >-
+              Sangra 1 dado más por cada personaje que te acompañe al cruzar. Gana la sintonía de Soporte.
+          - name: Llave Maldita
+            level: 4
+            effect: >-
+              Sangra 1 dado más para cruzar una puerta normalmente infranqueable hacia una liminalidad.
+          - name: Largo Alcance
+            level: 4
+            effect: >-
+              Sangra 1 dado y elige un espacio cerrado o contenedor que veas: durante la sesión puedes sacar o meter
+              cosas en él con una acción simple, estés donde estés.
+  - name: Fuerza Vital
+    lineage: Hambrientos
+    compacta: c5-CMP-0270
+    core: c6-ES-04909
+    spells:
+      - name: Ofrenda de Sangre
+        compacta: c5-CMP-0272
+        core: c6-ES-04939
+        cost: Retener 2 dados de maldición
+        attunements: Elemental, Mágica, Compartida (Custodios)
+        summary: >-
+          Acción simple, nunca en una acción mixta: sufre 1 herida y gana [[Inspirado]] para una acción que tú eliges;
+          esa Mejora es acumulable.
+        advances:
+          - name: Magnanimidad
+            level: 1
+            effect: >-
+              El [[Inspirado]] puede ir a un aliado a rango medio; tú sufres la herida y eliges la acción.
+          - name: Maldición de Sangre
+            level: 2
+            effect: >-
+              Sangra 1 dado: maldice a un enemigo a rango corto con [[Infectado]], [[Aterrorizado]] o [[Mala Suerte]],
+              solo uno a la vez. Contra sobrenaturales, choque con Artes. Gana la sintonía de Ruina.
+          - name: Icono Sangrante
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el [[Inspirado]] se aplica a ti y a todos tus aliados a rango corto, y cada uno elige
+              su acción. Gana la sintonía de Soporte.
+      - name: Humores Viles
+        compacta: c5-CMP-0280
+        core: c6-ES-04920
+        cost: Sangrar 1 dado de maldición
+        attunements: Física, Compartida (Hydes)
+        summary: >-
+          Acción refleja tras sufrir heridas: devuelves esas heridas a su fuente. Si venían de un efecto de estado o
+          de área, su Complicación baja un nivel para ti durante la escena.
+        advances:
+          - name: Herramientas Asesinas
+            level: 1
+            effect: >-
+              Sangra 1 dado como acción refleja cuando un enemigo te hiere: la próxima vez que te ataque, antes de que
+              compre Trucos, usas sus aciertos para comprarle el Truco Desarmar.
+          - name: Icor Enfermizo
+            level: 2
+            effect: >-
+              Sangra 1 dado más: impones el efecto de área Asfixiante con Complicación Mayor hasta rango medio de la
+              fuente del daño (un efecto de área que te dañó se vuelve Asfixiante). Dura la escena, puedes disiparlo
+              como acción refleja y eres inmune.
+          - name: Fragua Sanguínea
+            level: 3
+            effect: >-
+              Sangra 1 dado más para forjar con sangre una réplica del arma que te hirió, con su Mejora y sus
+              etiquetas (o las cualidades del adversario si era un arma natural), hasta el final de la escena.
+          - name: Regalos Cálidos
+            level: 3
+            effect: >-
+              Sangra 1 dado: un aliado a rango corto podrá hacer un ataque como acción refleja contra el próximo
+              enemigo que hiera, aunque ya haya actuado (no en una acción mixta). Gana la sintonía de Soporte.
+      - name: Puente Vital
+        compacta: c5-CMP-0289
+        core: c6-ES-04949
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Física
+        summary: >-
+          Ataque cuerpo a cuerpo con doble 9 (con Medicina en vez de Combate Cuerpo a Cuerpo, si quieres) y el Truco
+          *Sifón* (1 acierto): curas tantas heridas como inflija el ataque.
+        advances:
+          - name: Protección Sin Sentido
+            level: 2
+            effect: >-
+              Retén 2 dados más: el ataque gana la etiqueta Perforante.
+          - name: Impulso de Presa
+            level: 2
+            effect: >-
+              Tras comprar Sifón, Mejora +1 acumulable durante la escena en ataques o acciones de influencia para
+              asustar o intimidar al objetivo.
+          - name: Heridas Compartidas
+            level: 4
+            effect: >-
+              Retén 3 dados más: el ataque gana el Truco *Látigo de Sangre* (1 acierto), que le inflige las heridas
+              que sufres o hasta tu Entramado en efectos de estado de combate que padeces. Gana la sintonía Elemental.
+      - name: Muerte Roja
+        compacta: c5-CMP-0300
+        core: c6-ES-04930
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Mágica
+        summary: >-
+          Ataque a distancia a rango medio con Medicina o Esotérica, doble 9 y la etiqueta Hiriente. Mejora +2 si el
+          objetivo ha sangrado esta escena; si le infliges [[Sangrando]], su Complicación es Mayor.
+        advances:
+          - name: Condición Crónica
+            level: 2
+            effect: >-
+              Retén 2 dados más: el [[Sangrando]] de Muerte Roja solo se resuelve con magia.
+          - name: Contagio
+            level: 3
+            effect: >-
+              Retén 2 dados más: Onda expansiva cuesta 1 acierto menos en este ataque.
+          - name: Plaga
+            level: 4
+            effect: >-
+              Sangra 1 dado más: impón el efecto de área Terror, solo para tus enemigos, en un Área hasta rango medio
+              del objetivo; quien no pague la Complicación sufre además 1 daño. Gana la sintonía Ruina.
+      - name: Flujo Vital
+        compacta: c5-CMP-0308
+        core: c6-ES-04911
+        cost: Sangrar 2 dados de maldición
+        attunements: Mágica, Física, Soporte
+        summary: >-
+          Un objetivo (o tú) gana la cualidad Anatomía Inusual y parece no muerto durante la sesión: sin pulso, sin
+          comer ni dormir, inmune a [[Privado]], [[Agotado]] y [[Exposición]] salvo los de una Condena. Hambrientos y
+          Muertos ganan los beneficios que su Linaje no les da; un mundano que muere así queda Condenado como
+          Hambriento o Muerto (decide el Guía Narrativo).
+        advances:
+          - name: Necrocirujano
+            level: 2
+            effect: >-
+              Retén 2 dados más: Mejora +1 acumulable en hechizos o acciones de Medicina para curar al objetivo
+              transformado.
+          - name: Ghoul
+            level: 3
+            effect: >-
+              Retén 3 dados más: el objetivo forja un vínculo positivo de intensidad 5 hacia ti (fuera de sus límites)
+              y el efecto dura la historia; doble 9 para persuadirlo. Contra sobrenaturales, choque con Esotérica.
+              Pedirle algo mortal o autolesivo rompe el efecto y vuelve negativo el vínculo.
+          - name: Levantar el Ejército de No-Muertos
+            level: 4
+            effect: >-
+              Sangra 3 dados: todos los de tu Área en los que usaste Flujo Vital esta historia vuelven a recibirlo
+              durante la escena, con los avances que quieras activar.
+  - name: El Edicto de Hierro
+    lineage: Hambrientos
+    compacta: c5-CMP-0316
+    core: c6-ES-04961
+    spells:
+      - name: Familiar Bestial
+        compacta: c5-CMP-0318
+        core: c6-ES-04963
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Primordiales)
+        summary: >-
+          Un animal del Área con actitud neutral o positiva hacia ti se convierte en tu familiar durante la sesión:
+          espía, trae cosas, encuentra lo oculto o explora; si le pides atacar, lo hace a su manera (lo controla el
+          Guía Narrativo). Usa la plantilla Escalofrío, con reserva principal de recabar información y espiar y
+          secundaria de esconderse y seguir.
+        advances:
+          - name: Llamada Común
+            level: 1
+            effect: >-
+              Retén 2 dados más para usarlo sin animales en tu Área: uno apropiado aparece en cuanto puede.
+          - name: Servicio Duradero
+            level: 1
+            effect: >-
+              Sangra 1 dado más: dura el resto de la historia.
+          - name: Presencia Acechante
+            level: 2
+            effect: >-
+              Retén 1 dado más: Mejora +2 en acciones para intimidar, distraer o influir con ayuda del familiar.
+          - name: Llamar a la Horda
+            level: 3
+            effect: >-
+              Sangra 1 dado más para atar a todos los animales del Área como familiares; los que están bajo el influjo
+              de otro provocan un choque con Persuasión.
+      - name: Mandato Nefasto
+        compacta: c5-CMP-0327
+        core: c6-ES-04991
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Proscritos, Primordiales)
+        summary: >-
+          Un animal o persona a rango medio obedece una orden breve con un solo fin («mata a mi enemigo») hasta
+          cumplirla o hasta el final de la escena. Nada que lo ponga en peligro mortal o vaya contra su naturaleza; un
+          animal debe poder hacerlo. Un objetivo a la vez; contra sobrenaturales, choque con Liderazgo.
+        advances:
+          - name: Mascota Amada
+            level: 1
+            effect: >-
+              Retén 1 dado más: el objetivo trata su actitud y sus vínculos hacia ti como positivos.
+          - name: Paso a Paso
+            level: 2
+            effect: >-
+              Sangra 1 dado más para encadenar una segunda orden simple tras la primera (solo una vez).
+          - name: Iluminación
+            level: 3
+            effect: >-
+              Sangra 1 dado más: un animal objetivo gana inteligencia humana; entiende órdenes complejas y evita
+              peligros, aunque no habla.
+      - name: Habitar la Bestia
+        compacta: c5-CMP-0335
+        core: c6-ES-04973
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Compartida (Muertos, Primordiales)
+        summary: >-
+          Posee durante la escena a un animal de plantilla Terror o inferior, con tu cuerpo inerte: usas sus reservas,
+          puedes añadir Investigación e Intimidación a la principal, y las heridas las sufre el animal.
+        advances:
+          - name: Vigor Ansioso
+            level: 1
+            effect: >-
+              Poseyendo un animal herido, sangra los dados que quieras: cada uno cura 1 herida a ti o al animal.
+          - name: Sirviente Favorito
+            level: 2
+            effect: >-
+              Retén 2 dados más para poseer, a cualquier distancia, a un animal en el que ya usaste Habitar la Bestia
+              o Familiar Bestial.
+          - name: Sangre Aullante
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el animal gana armadura y armas naturales (o +1 de armadura y una etiqueta para sus
+              armas). Si no tiene una habilidad de combate en sus reservas principales, la gana; si la tiene, Mejora
+              +2 en tus acciones de combate.
+      - name: Infundir Terror
+        compacta: c5-CMP-0343
+        core: c6-ES-04982
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Ruina
+        summary: >-
+          Un aura de autoridad llena el Área: quien desobedezca una orden directa o actúe contra tus deseos declarados
+          sufre una Complicación Moderada; si no la paga, sufre [[Inmovilizado]].
+        advances:
+          - name: Aura Asesina
+            level: 2
+            effect: >-
+              Los combatientes afectados que te atacan sufren Complicación Mayor.
+          - name: Marca de Favor
+            level: 3
+            effect: >-
+              Retén 2 dados más para eximir a tantos personajes como tu Entramado, que además comparten tu aura en el
+              Área.
+          - name: Terror Opresivo
+            level: 3
+            effect: >-
+              Quien no pague la Complicación puede sufrir [[Aturdido]] en lugar de Inmovilizado.
+      - name: Tabula Rasa
+        compacta: c5-CMP-0351
+        core: c6-ES-05000
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Archivistas)
+        summary: >-
+          Edita los recuerdos de un personaje sobre la escena actual o la anterior: puedes borrar información, no
+          sustituirla, y su mente rellena el hueco de forma natural. Contra sobrenaturales, choque con Empatía.
+        advances:
+          - name: No Me Olvides
+            level: 2
+            effect: >-
+              Sangra 1 dado: refuerza los recuerdos de un personaje (o los tuyos) sobre la escena actual o la
+              anterior; quien intente alterarlos o leerlos provoca un choque con Empatía, en el que el objetivo usa tu
+              Entramado y gana Mejora +1.
+          - name: Piedra Rosetta
+            level: 3
+            effect: >-
+              Sangra 1 dado más para reescribir sus recuerdos a tu gusto; los viejos quedan encerrados, y quien los
+              lea con magia verá ambas versiones sin saber cuál es la cierta.
+          - name: Amnesia Selectiva
+            level: 4
+            effect: >-
+              Sangra 1 dado: reescribe todo lo que el objetivo recuerda de un tema (una persona, un suceso, un lugar).
+              Es permanente, salvo que el tema sea alguien con quien tiene un vínculo (dura hasta el final de la
+              sesión). Contra sobrenaturales, choque con Empatía; no combina con otros avances.
+  - name: Humo y Sombra
+    lineage: Hambrientos
+    compacta: c5-CMP-0359
+    core: c6-ES-05009
+    spells:
+      - name: Paso de Ébano
+        compacta: c5-CMP-0361
+        core: c6-ES-05039
+        cost: Sangrar 1 dado de maldición
+        attunements: Física
+        summary: >-
+          Acción refleja: muévete un rango de distancia hacia tu objetivo, ignorando el terreno o los efectos de área
+          que frenan o bloquean. Tus ataques de la ronda ganan el Truco *Asalto Inicial* (3 aciertos): una herida
+          adicional si te moviste así.
+        advances:
+          - name: De la Nada
+            level: 1
+            effect: >-
+              Si el objetivo no te había visto, sufre Defensa -1 (hasta 0) contra tu primer ataque de la escena.
+          - name: Velocidad Cegadora
+            level: 3
+            effect: >-
+              Sangra hasta 3 dados más: un rango de distancia adicional por cada uno.
+          - name: Alas de Oscuridad
+            level: 4
+            effect: >-
+              Fuera de la luz solar directa, vuelas al moverte con este hechizo e ignoras los efectos de área, trampas
+              y obstáculos del suelo.
+      - name: Abrazado por la Oscuridad
+        compacta: c5-CMP-0370
+        core: c6-ES-05011
+        cost: Retener 2 dados de maldición
+        attunements: Elemental, Mágica, Compartida (Muertos, Proscritos)
+        summary: >-
+          Mientras estés en una sombra, eres invisible a los sentidos mundanos (no a la tecnología); termina si llamas
+          la atención, como al tocar a alguien o gritar. La magia que revela lo oculto provoca un choque con
+          Latrocinio, con Mejora +1 para ti.
+        advances:
+          - name: Marionetas de Sombra
+            level: 1
+            effect: >-
+              Retén 2 dados: moldeas las sombras para tener Mejora +2 al distraer, confundir o engañar con trucos
+              visuales.
+          - name: Sombras en la Estática
+            level: 1
+            effect: >-
+              Mientras dure, la tecnología no puede captarte ni detectarte por la vista o la luz, salvo bajo luz solar
+              directa.
+          - name: Sombra Asesina
+            level: 3
+            effect: >-
+              Retén 1 dado más: tu sombra ataca a distancia hasta rango medio, sin armas, con Mejora +1 en penumbra
+              (no más que luna llena) y +2 en oscuridad total, sin romper el hechizo. Contra sobrenaturales, choque
+              con Latrocinio.
+          - name: Uno con la Sombra
+            level: 4
+            effect: >-
+              Retén 2 dados más para volverte incorpóreo; puedes materializarte como acción refleja en tu turno (no
+              vuelves a ser incorpóreo hasta tu siguiente turno), y corpóreo el hechizo no termina aunque llames la
+              atención.
+      - name: Bastión de Penumbra
+        compacta: c5-CMP-0379
+        core: c6-ES-05021
+        cost: Retener 2 dados de maldición
+        attunements: Elemental, Compartida (Poltergeists), Ruina
+        summary: >-
+          Apaga toda luz y crea el efecto de área Oscuridad con Complicación Moderada hasta rango medio de ti, que no
+          se mueve y dura la escena. Ves a través de tu propia oscuridad. Contra la luz mágica, choque con Latrocinio.
+        advances:
+          - name: Sudario Sombrío
+            level: 2
+            effect: >-
+              Retén 1 dado más: la oscuridad se mueve contigo, pero no avanzas más de un rango de distancia a la vez.
+          - name: Uno con la Noche
+            level: 2
+            effect: >-
+              Con la Oscuridad activa, sangra 1 dado para trasladarte hasta rango medio sin recorrer la distancia,
+              ignorando obstáculos y efectos de área.
+          - name: Cegar el Tercer Ojo
+            level: 3
+            effect: >-
+              Con la Oscuridad activa, retén 1 dado más para ser invisible a los sentidos mundanos hasta que actúes
+              directamente contra alguien; aun así, identificarte tiene +2 a la dificultad. La detección mágica
+              provoca un choque con Latrocinio.
+      - name: Depredador Personal
+        compacta: c5-CMP-0387
+        core: c6-ES-05030
+        cost: Sangrar 2 dados de maldición
+        attunements: Liminal, Psíquica, Compartida (Rapaces)
+        summary: >-
+          Ordena a la sombra de un objetivo a rango medio que lo ataque: plantilla Espanto con Incorpóreo, Anatomía
+          Inusual y Vulnerabilidad (Fuego). Lo mantiene [[Agarrado]] mientras existe y lucha hasta ser destruida o
+          hasta el final de la escena.
+        advances:
+          - name: Depredador de Emboscada
+            level: 2
+            effect: >-
+              Retén 2 dados más: el primer ataque de la sombra gana Mejora +2 y la etiqueta Perforante.
+          - name: Desatado
+            level: 3
+            effect: >-
+              Sangra 2 dados y elígete: tu sombra se separa y te defiende atacando a enemigos a rango corto, justo
+              después de tu acción (la controla el Guía Narrativo). Nadie queda Agarrado.
+          - name: Liberado de Ataduras
+            level: 4
+            effect: >-
+              Sangra 1 dado más: la sombra no queda unida al objetivo, gana la cualidad Atento y el Poder Temible
+              Halar, y ataca a quien el Guía Narrativo considere su enemigo (nunca a ti).
+      - name: Visión Tenebrosa
+        compacta: c5-CMP-0395
+        core: c6-ES-05049
+        cost: Retener 2 dados de maldición
+        attunements: Elemental, Compartida (Las Ocho Manos)
+        summary: >-
+          Ves perfectamente en cualquier oscuridad: eres inmune al efecto de área Oscuridad durante la escena y ganas
+          Mejora +1 en acciones de influencia y de combate dentro de él. Contra oscuridad mágica, choque con
+          Latrocinio.
+        advances:
+          - name: Mente Calmada
+            level: 2
+            effect: >-
+              Retén 1 dado más: inmune al efecto de área Sobreestimulante durante la escena.
+          - name: Manada de Caza
+            level: 3
+            effect: >-
+              Sangra 1 dado por cada aliado que comparta sus beneficios. Gana la sintonía de Soporte.
+          - name: Visión de Depredador
+            level: 4
+            effect: >-
+              Sangra 1 dado: durante la escena, si aún no has actuado en la ronda, puedes interrumpir la acción de un
+              enemigo para actuar antes, incluso después de oír lo que planea.
+  - name: Caos
+    lineage: Proscritos
+    compacta: c5-CMP-0405
+    core: c6-ES-05060
+    spells:
+      - name: Voz Arcóntica
+        compacta: c5-CMP-0407
+        core: c6-ES-05101
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Compartida (Hambrientos), Ruina
+        summary: >-
+          Mientras hablas, inflige [[Asombrado]] a un objetivo hasta rango largo, contigo como fuente; se resuelve si
+          sales de su alcance auditivo o al final de la escena. Contra sobrenaturales, choque con Persuasión. Todos en
+          ese rango te oyen, y en el choque ignoras las Complicaciones del efecto de área Sobreestimulante.
+        advances:
+          - name: Campanas de Plata
+            level: 2
+            effect: >-
+              Sangra 1 dado como acción refleja en una acción de influencia: usa Artes o Persuasión en vez de la
+              Habilidad habitual, con doble 9 y el Truco *Compeler* (1 acierto), que obliga al objetivo a revelar un
+              secreto útil para ti.
+          - name: Eco Resonante
+            level: 3
+            effect: >-
+              Sangra 1 dado más: [[Asombrado]] a todos los que te oyen hasta rango largo. Los sobrenaturales provocan
+              un choque con Persuasión, con Mejora +1 para ti.
+          - name: Himno Interminable
+            level: 4
+            effect: >-
+              Sangra 1 dado más: el [[Asombrado]] dura hasta el final de la sesión. Resolverlo o cambiar su objetivo
+              provoca un choque con Persuasión contra una dificultad igual a la mitad de tu Entramado (redondeado
+              hacia arriba).
+      - name: Trato del Diablo
+        compacta: c5-CMP-0420
+        core: c6-ES-05092
+        cost: Retener 3 dados de maldición
+        attunements: Emocional, Psíquica
+        summary: >-
+          Un personaje a rango cercano que te presta atención (o cuya conversación oyes) te revela un deseo, que
+          puedes orientar con una pregunta. Si se lo das antes del final de la historia, gana [[Favor Inesperado]].
+          Contra sobrenaturales, choque con Persuasión.
+        advances:
+          - name: Oro de Tontos
+            level: 2
+            effect: >-
+              Sangra 1 dado: durante la escena, un objeto sin valor parece muy deseable. Quien lo ve lo codicia: su
+              Integridad baja 1 en influencia relacionada con él, y si se lo das, hará por ti una acción importante
+              como tras una influencia exitosa.
+          - name: Negociador Impasible
+            level: 3
+            effect: >-
+              Sangra 1 dado: durante la escena eres inmune a la persuasión, con Mejora +1 acumulable en acciones de
+              Integridad y choques para cambiar tu opinión; si aceptas una negociación difícil, siempre te favorece.
+          - name: Letra Pequeña
+            level: 4
+            effect: >-
+              Sangra 2 dados más para romper todos los acuerdos que el objetivo hizo esta historia (choque con
+              Persuasión si son mágicos, como un pacto con un Forastero o un Contrato de Alma). Los acuerdos contigo
+              se anulan sin consecuencias para ti.
+      - name: Perseguidor Implacable
+        compacta: c5-CMP-0428
+        core: c6-ES-05073
+        cost: Retener 2 dados de maldición
+        attunements: Física, Compartida (Primordiales)
+        summary: >-
+          Nombra un objetivo: durante la escena nada te disuade de perseguirlo, e ignoras los efectos de área
+          naturales que te frenarían o dificultarían seguirlo (terreno peligroso, poca visibilidad); si no hay
+          ninguno, Mejora +1 acumulable. Un objetivo a la vez.
+        advances:
+          - name: Resoluto
+            level: 1
+            effect: >-
+              Retén 1 dado más: ignoras también los efectos de área mundanos que te harían perder tiempo, recibir
+              información falsa o delatarte ante el objetivo.
+          - name: Sabueso del Infierno
+            level: 2
+            effect: >-
+              Ignoras en su lugar los efectos de área y de estado sobrenaturales que te frenarían o dificultarían la
+              persecución. Si el objetivo tiene un poder para no ser rastreado, choque con Supervivencia con Mejora +1
+              para él.
+          - name: Asesino Imparable
+            level: 3
+            effect: >-
+              Retén 1 dado más: ignoras las Complicaciones al atacar a tu objetivo o que te dañarían por acciones
+              físicas, y puedes sangrar 1 dado por cada efecto de estado así que quieras terminar.
+          - name: Una Docena de Vidas para Desperdiciar
+            level: 4
+            effect: >-
+              Retén 3 dados más: no puedes quedar [[Fuera de Combate]], y tras tu última acción en el nivel de herida
+              Moribundo no sufres [[Herido de Muerte]]: ignoras las heridas y actúas con normalidad. Cuando el hechizo
+              termina, todo ese daño te alcanza.
+      - name: Contrato de Alma
+        compacta: c5-CMP-0437
+        core: c6-ES-05062
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Psíquica, Ruina
+        summary: >-
+          Acción refleja: una influencia exitosa para que alguien actúe, a cambio de algo, se vuelve un pacto
+          vinculante hasta que ambos cumplís (su tarea, un solo fin concreto). Quien lo rompe sufre [[Mala Suerte]] y
+          la otra parte lo sabe. Contra sobrenaturales, choque con Liderazgo. Como máximo, tantos contratos activos
+          como tu Entramado.
+        advances:
+          - name: Contabilidad General
+            level: 1
+            effect: >-
+              Mientras dure, sabes siempre dónde está el objetivo y su estado de salud general.
+          - name: Rompejuramentos
+            level: 2
+            effect: >-
+              Sangra 2 dados más: quien rompe el contrato sufre también [[Reputación Destruida]].
+          - name: Círculo Interno
+            level: 3
+            effect: >-
+              Sangra 1 dado más para sumar miembros al pacto, que siguen siendo dos partes; solo sufre las
+              consecuencias el miembro que lo incumple.
+          - name: Marca del Alma
+            level: 4
+            effect: >-
+              Sangra 1 dado: pacto con alguien que queda bajo tu protección mientras cumple tu encargo (puede ser
+              recurrente): gana un vínculo de intensidad 5 hacia ti, que sustituye al que tuviera, y 3 de armadura
+              solo contra las sintonías Emocional y Psíquica.
+      - name: Puntería Superna
+        compacta: c5-CMP-0447
+        core: c6-ES-05083
+        cost: Retener 2 dados de maldición
+        attunements: Mágica, Compartida (Zeds)
+        summary: >-
+          Tus ataques de Combate a Distancia llegan un rango de distancia más lejos (hasta rango largo); con un arma
+          que ya alcanza rango largo, Mejora +1 acumulable en su lugar. Puedes comprar Desarmar en ataques de Combate
+          a Distancia.
+        advances:
+          - name: La Bala del Matador
+            level: 1
+            effect: >-
+              Sangra 1 dado como acción refleja al atacar a distancia: la Defensa del objetivo baja 1 (2 si lleva
+              armadura); si bajaría de 1, Desarmar o Inmovilizar cuestan 1 acierto menos.
+          - name: Disparo Curvo
+            level: 2
+            effect: >-
+              Retén 1 dado más: tus proyectiles rodean obstáculos y la cobertura del objetivo baja una categoría.
+          - name: Ojo de Cazador
+            level: 2
+            effect: >-
+              Sangra 1 dado: durante la escena elige ignorar 1 de la Defensa del objetivo en Combate a Distancia, que
+              tus Trucos de Combate a Distancia contra él cuesten 1 acierto menos o que sus Complicaciones bajen un
+              nivel. Cambiar de opción cuesta otro dado.
+  - name: Conjuración
+    lineage: Proscritos
+    compacta: c5-CMP-0455
+    core: c6-ES-05111
+    spells:
+      - name: Constructo de Asistencia
+        compacta: c5-CMP-0457
+        core: c6-ES-05123
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal
+        summary: >-
+          Crea hasta el final de la sesión un pequeño constructo con plantilla Escalofrío (reserva principal
+          Proporcionar Ayuda, secundaria Acción Independiente Simple) que hace trabajo en equipo contigo, o con un
+          aliado, como con un vínculo de intensidad igual a la mitad de tu Entramado (redondeado hacia arriba).
+        advances:
+          - name: Creación Especialista
+            level: 2
+            effect: >-
+              Retén 2 dados más: añade una categoría de acciones no de combate a su reserva principal y otra a la
+              secundaria, con Mejora +1 acumulable en ellas.
+          - name: Servidor Observador
+            level: 3
+            effect: >-
+              Si ayuda en una acción de investigación, obtienes el Truco Evidencia Adicional gratis, incluso si
+              fallas.
+          - name: Defensor Listo para la Batalla
+            level: 4
+            effect: >-
+              Sangra 1 dado (o 1 más al conjurarlo) para una versión de combate: plantilla Espanto, Armas Naturales
+              con Brutal y Perforante y el Poder Temible Muerte Explosiva. Te defiende o ataca a quien tú ataques,
+              justo después de ti (lo dirige el Guía Narrativo).
+      - name: Halo Ardiente
+        compacta: c5-CMP-0465
+        core: c6-ES-05141
+        cost: Retener 2 dados de maldición
+        attunements: Elemental, Compartida (Vorare)
+        summary: >-
+          Un halo de luz ilumina hasta rango medio durante la escena y elimina los efectos de área de oscuridad y las
+          penalizaciones por falta de luz (choque con Artes si son mágicos). Mejora +1 acumulable contra criaturas
+          vulnerables a la luz o que la temen.
+        advances:
+          - name: Luz Reveladora
+            level: 2
+            effect: >-
+              Sangra 1 dado: una esfera de luz ilumina hasta rango corto de sí y la mueves como acción refleja en tu
+              turno, hasta rango largo de ti. Disipa la Oscuridad y da a los aliados iluminados Mejora +1 acumulable
+              para detectar lo oculto, ver tras disfraces mundanos o investigar.
+          - name: Brillo de Terror
+            level: 3
+            effect: >-
+              Retén 2 dados más: los enemigos iluminados sufren una Complicación Menor en sus acciones contra ti; si
+              no la pagan, sufren Sobreestimulado o [[Aterrorizado]], a tu elección.
+          - name: Asalto Glorioso
+            level: 4
+            effect: >-
+              Sangra 2 dados más: los enemigos que terminan su turno a rango cercano de ti sufren [[Ardiendo]], que
+              solo se resuelve alejándose de ti.
+      - name: Capa Elemental
+        compacta: c5-CMP-0474
+        core: c6-ES-05113
+        cost: Retener 3 dados de maldición
+        attunements: Elemental, Compartida (Hechiceros)
+        summary: >-
+          Te protege de los efectos elementales naturales (En Llamas, Temperatura Extrema, Clima Extremo, Inundación y
+          Hundimiento): sus Complicaciones bajan un nivel y las Menores se ignoran.
+        advances:
+          - name: Armario Abierto
+            level: 2
+            effect: >-
+              Sangra 1 dado más por cada personaje que reciba la protección durante la escena. Gana la sintonía de
+              Soporte.
+          - name: Blindado
+            level: 3
+            effect: >-
+              Sangra 1 dado más: gana tanta armadura física adicional como la mitad de tu Entramado (redondeado hacia
+              arriba).
+          - name: Barrera Elemental
+            level: 3
+            effect: >-
+              Sangra 1 dado: una barrera del elemento que elijas da cobertura pesada durante la escena a ti y a tus
+              aliados a rango cercano, contra ataques físicos y mágicos con sintonía Elemental.
+          - name: Sofocar la Llama
+            level: 4
+            effect: >-
+              Si reduces una Complicación a cero o superas una reducida, sangra 1 dado para terminar ese efecto de
+              área (los permanentes del lugar, como un río o un volcán, vuelven al final de la escena).
+      - name: Control del Clima
+        compacta: c5-CMP-0483
+        core: c6-ES-05132
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Liminal, Compartida (Primordiales, Hechiceros), Ruina
+        summary: >-
+          Un fenómeno climático aparece poco después (la ronda siguiente en combate): efecto de área Clima Extremo en
+          tu Área hasta el final de la escena. Para ti su Complicación es Menor, y puedes terminarlo como acción
+          refleja en tu turno. También sube o baja un nivel la Complicación del clima natural.
+        advances:
+          - name: Aguacero Repentino
+            level: 2
+            effect: >-
+              Puedes activarlo como acción refleja cuando eres objetivo de cualquier acción.
+          - name: Tornado
+            level: 3
+            effect: >-
+              Sangra 1 dado: un tornado que diriges como acción refleja de movimiento ataca con Brutal, Destructora y
+              Mejora +1 a los enemigos a rango cercano de él, y gana etiquetas según los efectos de área que cruza
+              (Ígnea por En Llamas, Perforante por Arruinada).
+          - name: Desastre Sobrenatural
+            level: 4
+            effect: >-
+              Sangra 2 dados más para fundirte con la tormenta: atacas a cualquiera del Área como si estuviera a rango
+              cercano, con Mejora +3, Perforante, Aturdidora y Destructora. Quien intente acabarla con magia provoca
+              un choque con Artes y ganas 1 acierto antes de tirar. Sales con una acción simple; si te expulsan,
+              reapareces tumbado.
+      - name: Hoja del Maestro de Armas
+        compacta: c5-CMP-0491
+        core: c6-ES-05151
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Física
+        summary: >-
+          Conjura un arma que hayas usado esta historia, esté donde esté (si está destruida o inalcanzable, una copia
+          mágica), con sus etiquetas más Fijada. Vuelve a su sitio o se disipa al final de la escena.
+        advances:
+          - name: Arma del Alma
+            level: 2
+            effect: >-
+              Retén 2 dados más: el arma gana 2 etiquetas de arma durante la escena (las imposibles son obviamente
+              mágicas).
+          - name: La Pistola del Diablo
+            level: 2
+            effect: >-
+              Sangra 1 dado: ataque de Combate a Distancia con cualquier arma a distancia, que dispara energía
+              maldita: doble 9 y la etiqueta Ígnea.
+          - name: Rayo Infernal
+            level: 3
+            effect: >-
+              Sangra 1 dado: rayo de energía hasta rango largo con Combate a Distancia o Esotérica, con Brutal,
+              Dolorosa, Perforante y Mejora +2. Este hechizo tiene la sintonía Mágica.
+          - name: Arsenal Conjurado
+            level: 4
+            effect: >-
+              Sangra 2 dados más: copias espectrales del arma atacan contigo; Onda Expansiva cuesta 0 aciertos contra
+              enemigos a rango cercano del objetivo y 1 contra los demás.
+  - name: Perfección Física
+    lineage: Proscritos
+    compacta: c5-CMP-0500
+    core: c6-ES-05161
+    spells:
+      - name: Corazón a Prueba de Balas
+        compacta: c5-CMP-0502
+        core: c6-ES-05163
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional
+        summary: >-
+          Acción refleja al sufrir un efecto de estado social: lo resuelves al instante y eres inmune a ese mismo
+          efecto durante la escena.
+        advances:
+          - name: Mente Sobre Materia
+            level: 2
+            effect: >-
+              Sangra 1 dado como acción refleja al sufrir daño de [[Sangrando]], [[Ardiendo]] o [[Toxina de Acción
+              Rápida]]: ese efecto se resuelve al instante.
+          - name: Columna de Acero
+            level: 3
+            effect: >-
+              Sangra 1 dado como acción refleja al sufrir [[Agonía]], [[Mareado]], [[Aturdido]] o [[Aterrorizado]]: lo
+              resuelves y eres inmune a él durante la escena.
+          - name: Aura Calmada
+            level: 4
+            effect: >-
+              Sangra 1 dado más: el efecto se aplica también a un personaje a rango corto; si no sufría el efecto de
+              estado que resuelves, gana [[Revitalizado]] además de la inmunidad. Gana la sintonía de Soporte.
+      - name: Función Ejecutiva
+        compacta: c5-CMP-0510
+        core: c6-ES-05182
+        cost: Retener 2 dados de maldición
+        attunements: Física
+        summary: >-
+          Acción simple, nunca en una acción mixta: durante la escena haces las acciones mixtas con la mayor de tus
+          reservas, no con la menor.
+        advances:
+          - name: Decisión Rápida
+            level: 2
+            effect: >-
+              Retén 1 dado más: las Complicaciones de acciones de agudeza mental (investigar, resolver un acertijo,
+              escuchar, detectar a alguien oculto) bajan un nivel, y las Menores se ignoran.
+          - name: Como una Máquina
+            level: 3
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja para ganar 1 acierto antes de tirar en una acción
+              mixta.
+          - name: Función de Otro Mundo
+            level: 4
+            effect: >-
+              Sangra 2 dados: durante la escena ganas [[Sereno]], cuya Mejora es acumulable, y cuando fallas una
+              acción ganas 2 de Ímpetu en lugar de 1.
+      - name: Movimiento Fluido
+        compacta: c5-CMP-0518
+        core: c6-ES-05191
+        cost: Retener 3 dados de maldición
+        attunements: Física, Compartida (Progenie de Vodník)
+        summary: >-
+          Te mueves por cualquier superficie, por delgada o precaria que sea. Mejora +1 acumulable al arremeter, y las
+          Complicaciones de terreno peligroso o efectos de área ambientales mundanos bajan un nivel (las Menores se
+          ignoran).
+        advances:
+          - name: Pisándoles los Talones
+            level: 2
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja para arremeter sin acción mixta; si no te mueves más de
+              un rango de distancia, Mejora +1 acumulable al ataque en su lugar.
+          - name: Descenso Controlado
+            level: 2
+            effect: >-
+              Sangra 1 dado como acción refleja al caer o cuando un movimiento forzado te afecta a ti o a un aliado a
+              rango cercano: no hay daño por la caída, o el movimiento forzado se reduce un rango de distancia. Gana
+              la sintonía de Soporte.
+          - name: Pirueta de Estilete
+            level: 4
+            effect: >-
+              Sangra 2 dados: durante la escena, moverte un rango de distancia hacia un enemigo y atacarlo es una sola
+              acción simple; si lo dejas en 0 heridas, puedes moverte otro rango hacia otro enemigo.
+      - name: Muchas Caras
+        compacta: c5-CMP-0526
+        core: c6-ES-05200
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Física, Compartida (Hechiceros, Hambrientos)
+        summary: >-
+          Cambias tu aspecto hasta el final de la sesión (cabello, piel, rasgos, unos centímetros de altura, unos 25
+          kilos de peso, complexión). No puedes suplantar a alguien, pero sí crear una identidad falsa, con Mejora +2
+          para ocultar quién eres (también en choques).
+        advances:
+          - name: Disfraz Alternativo
+            level: 2
+            effect: >-
+              Crea una identidad falsa al comprar este avance: adoptarla solo exige retener 1 dado en vez de
+              sangrarlo.
+          - name: Yo Robado
+            level: 3
+            effect: >-
+              Sangra 1 dado más para copiar el aspecto y los gestos de una persona concreta.
+          - name: Disfraz Desechado
+            level: 4
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja para dejar atrás tu disfraz como una cáscara que habla
+              y se mueve como él, con tantas casillas de herida como la mitad de tu Entramado (redondeado hacia
+              arriba). Mientras exista, Mejora del hechizo para escabullirte o huir; si lo haces ante un ataque, la
+              cáscara lo recibe.
+      - name: Defensa Veloz
+        compacta: c5-CMP-0534
+        core: c6-ES-05172
+        cost: Sangrar 1 dado de maldición
+        attunements: Física, Compartida (Primordiales)
+        summary: >-
+          Acción refleja al ser objetivo de un ataque: tu Defensa pasa a 2 durante la escena. Si haces una acción
+          defensiva, cuenta Defensa base 1, pero ganas Mejora +1 acumulable.
+        advances:
+          - name: Armadura de los Arcontes
+            level: 2
+            effect: >-
+              Mientras dure, gana 1 de armadura física, acumulable con la mundana; si se agota, no vuelve hasta la
+              escena siguiente.
+          - name: Furia de los Arcontes
+            level: 2
+            effect: >-
+              Al activarlo, la Defensa de tu atacante baja 1 para tu siguiente ataque contra él; si bajaría de 1,
+              Crítico cuesta 1 acierto menos.
+          - name: Escudo de los Arcontes
+            level: 3
+            effect: >-
+              Sangra 1 dado más para alejarte al instante un rango de distancia de tu atacante.
+          - name: Defensa Impenetrable
+            level: 4
+            effect: >-
+              Sangra 1 dado más: contra ese atacante, tu Defensa es 3 durante la escena y tienes 1 de armadura física
+              que se renueva cada ronda. Solo contra un enemigo a la vez.
+  - name: Forma Mutable
+    lineage: Primordiales
+    compacta: c5-CMP-0545
+    core: c6-ES-05211
+    spells:
+      - name: Aspecto de la Bestia
+        compacta: c5-CMP-0547
+        core: c6-ES-05213
+        cost: Retener 2 dados de maldición
+        attunements: Física, Compartida (Hambrientos)
+        summary: >-
+          Te transformas en el animal elegido al comprar el hechizo: haces lo que él puede hacer (nadar, volar) con
+          Mejora +1 en las acciones apropiadas, y hablas con los de su especie; entiendes tu idioma, pero no lo
+          hablas. Puedes terminarlo como acción refleja.
+        advances:
+          - name: Otra Forma
+            level: 1
+            effect: >-
+              Elige otro animal en el que puedes transformarte. Se puede comprar más de una vez.
+          - name: Registro de Formas
+            level: 2
+            effect: >-
+              Retén 1 dado más para transformarte en otro animal que esté o haya estado en tu Área en esta escena o en
+              la anterior.
+          - name: Defensa Cambiante
+            level: 2
+            effect: >-
+              Sangra 1 dado como acción refleja al ser objetivo de un ataque: te transformas y tu Defensa sube la
+              mitad de tu Entramado (redondeado hacia arriba) contra ese ataque. Si falla, sus Trucos contra ti
+              cuestan 1 acierto más hasta el final de la pelea.
+          - name: Enjambre Abrumador
+            level: 3
+            effect: >-
+              Retén 2 dados: te disuelves en un enjambre de animales pequeños. Quien te ataque sin efectos de área
+              sufre una Complicación Mayor; si no la paga, pierde algo en el enjambre (un objeto importante, munición,
+              el arma). Fuera de una pelea, pasas por cualquier hueco sin penalización.
+          - name: Transformación Grupal
+            level: 3
+            effect: >-
+              Sangra 1 dado más por cada objetivo dispuesto que transformas en tu mismo animal, con todos los
+              beneficios. Si puede retener dados, sigue así mientras los mantenga; si no, hasta el final de la escena.
+              Gana la sintonía de Soporte.
+          - name: Transformar a Otro
+            level: 4
+            effect: >-
+              Sangra 1 dado para transformar a otro personaje en el animal que elijas, con todos los beneficios
+              durante la escena. Si no está dispuesto, haz un ataque de Combate Cuerpo a Cuerpo que lo transforma en
+              vez de dañarlo, sin Trucos de combate normales.
+      - name: Voz Bestial
+        compacta: c5-CMP-0558
+        core: c6-ES-05254
+        cost: Retener 2 dados de maldición
+        attunements: Emocional, Compartida (Hambrientos)
+        summary: >-
+          Durante la escena, tu voz animalesca te da Mejora +1 acumulable en acciones de influencia para inspirar,
+          asustar o presionar.
+        advances:
+          - name: Lazos Familiares
+            level: 1
+            effect: >-
+              Hablas y entiendes a cualquier animal emparentado con aquellos en los que puedes transformarte.
+          - name: Lengua Secreta
+            level: 2
+            effect: >-
+              Retén 1 dado más: solo te oye aquel a quien te diriges.
+          - name: Aullido Distante
+            level: 3
+            effect: >-
+              Sangra 1 dado: durante la escena tu voz llega tan lejos como una ciudad; los mundanos oyen animales a lo
+              lejos, pero los sobrenaturales te entienden.
+      - name: Fuerza de la Naturaleza
+        compacta: c5-CMP-0566
+        core: c6-ES-05225
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Física
+        summary: >-
+          Durante la escena, tus ataques sin armas ganan Mejora +1 y doble 9, y cuentan como un hechizo con la
+          sintonía Elemental que elijas para superar armaduras.
+        advances:
+          - name: Furia Refinada
+            level: 1
+            effect: >-
+              Elige dos etiquetas de arma que se aplican a tus ataques sin armas con este hechizo.
+          - name: Poder Incesante
+            level: 3
+            effect: >-
+              Retén 1 dado más: Mejora +1 adicional en tus ataques.
+          - name: Conflagración Brutal
+            level: 4
+            effect: >-
+              Retén 2 dados más: tus ataques ganan el Truco *Inmolar* (3 aciertos; sangra 1 dado al comprarlo), que
+              inflige [[Asombrado]], [[Ardiendo]] e [[Inmovilizado]].
+      - name: Piel Impenetrable
+        compacta: c5-CMP-0575
+        core: c6-ES-05235
+        cost: Sangrar 1 dado de maldición
+        attunements: Física, Compartida (Ángeles del Campo de Batalla)
+        summary: >-
+          Gana 3 de armadura física hasta el final de la escena, no acumulable con ninguna otra armadura.
+        advances:
+          - name: Escudo Natural
+            level: 2
+            effect: >-
+              Retén 2 dados más: la armadura gana la etiqueta Resistencia Elemental.
+          - name: Crecimiento Rápido
+            level: 2
+            effect: >-
+              Puedes activarlo como acción refleja al ser objetivo de un ataque.
+          - name: Cuerpo Inviolable
+            level: 4
+            effect: >-
+              Sangra 2 dados como acción refleja ante un hechizo o ataque que te transformaría: Mejora +2 en el choque
+              y, aunque falles, inmunidad durante la escena a todo lo que cambiaría tu forma a la fuerza.
+      - name: Transformación Precisa
+        compacta: c5-CMP-0583
+        core: c6-ES-05244
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Física
+        summary: >-
+          Acción refleja: una parte de tu cuerpo se vuelve animal durante la escena, con Mejora +1 en las acciones a
+          las que ayuda (el hocico de un lobo para rastrear). No sirve para crear armas.
+        advances:
+          - name: Forma Salvaje Confiable
+            level: 2
+            effect: >-
+              Elige un animal: transformarte en partes suyas solo exige retener 1 dado en vez del coste normal. Se
+              puede comprar más de una vez, con otro animal.
+          - name: Armas de la Bestia
+            level: 2
+            effect: >-
+              Puedes convertir una parte del cuerpo en un arma natural durante la escena (colmillos, garras), con
+              Mejora +1 y dos etiquetas apropiadas.
+          - name: Maestría de Forma de Bestia
+            level: 3
+            effect: >-
+              Retén 1 dado más: Mejora +1 adicional en las acciones que se benefician de este hechizo y sus avances.
+          - name: Mezclar y Combinar
+            level: 4
+            effect: >-
+              Retén 1 dado más por cada rasgo animal adicional, cada uno con su Mejora para acciones distintas.
+  - name: Furia Insondable
+    lineage: Primordiales
+    compacta: c5-CMP-0592
+    core: c6-ES-05263
+    spells:
+      - name: Enfoque Cinético
+        compacta: c5-CMP-0594
+        core: c6-ES-05265
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Física, Compartida (Furias)
+        summary: >-
+          Un elemento envuelve tus manos durante la escena: los dados de bonificación de tus niveles de herida cuentan
+          como aciertos antes de tirar para superar la Defensa, comprar Crítico o comprar otros Trucos que causan
+          daño.
+        advances:
+          - name: Ignorar
+            level: 1
+            effect: >-
+              Retén 2 dados más para ignorar el primer efecto de estado físico tras activarlo; al final de la escena
+              sufres 2 heridas (si llegarías a Moribundo o peor, [[Herido de Muerte]]).
+          - name: Sed de Sangre
+            level: 2
+            effect: >-
+              Sangra 1 dado más: Mejora +1 acumulable en ataques contra un objetivo que ya tenga daño.
+          - name: Furia Duradera
+            level: 3
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja ante un ataque a rango cercano: el atacante sufre el
+              efecto de estado de tu elemento ([[Ardiendo]] con fuego, Electrificado con electricidad). Puedes activar
+              el hechizo y este avance a la vez sangrando 1 dado más. Gana la sintonía de Ruina.
+          - name: Rabia Propagada
+            level: 4
+            effect: >-
+              Sangra 1 dado más: tus aliados a rango cercano reciben el hechizo y los avances que conozcas. Gana la
+              sintonía de Soporte.
+      - name: Maestro de Bestias
+        compacta: c5-CMP-0603
+        core: c6-ES-05286
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Psíquica, Compartida (Muertos, Hambrientos), Ruina
+        summary: >-
+          Nunca en una acción mixta: un enjambre de criaturas locales (plantilla Espanto, Maleable y Aura Mortal)
+          ataca al objetivo que designes, tras tu turno y dirigido por el Guía Narrativo, hasta que uno de los dos
+          cae; luego se dispersa.
+        advances:
+          - name: Halo de Murciélagos
+            level: 2
+            effect: >-
+              Sangra 1 dado más: el Aura Mortal del enjambre actúa como el efecto de área Terror hasta rango corto,
+              solo contra tus enemigos.
+          - name: Erupción de Alimañas
+            level: 2
+            effect: >-
+              Retén 2 dados más: el enjambre gana Mejora +1 en sus ataques.
+          - name: Enjambre Duradero
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el enjambre dura hasta el final de la escena; si su objetivo cae, ataca al enemigo
+              más cercano o al que indiques.
+          - name: Oscurecer el Cielo
+            level: 4
+            effect: >-
+              Sangra 1 dado más: el enjambre tiene plantilla Terror y el Poder Temible Devorar, usable tantas veces
+              como tu Entramado.
+      - name: Líder de Manada
+        compacta: c5-CMP-0612
+        core: c6-ES-05275
+        cost: Retener 4 dados de maldición
+        attunements: Emocional, Compartida (La Premiere), Soporte
+        summary: >-
+          Tú y tus aliados a rango medio reducís un nivel la Complicación de los efectos de área de miedo, ira o
+          emociones intensas (las Menores se ignoran), aunque el efecto sigue ahí.
+        advances:
+          - name: Presencia Calmante
+            level: 1
+            effect: >-
+              Retén 1 dado más: el alcance llega a rango largo.
+          - name: Aspecto de Miedo
+            level: 2
+            effect: >-
+              Retén 1 dado más: esos efectos de área suben un nivel para tus enemigos, y pagar una Complicación Mayor
+              les cuesta 4 aciertos.
+          - name: Aura Formidable
+            level: 3
+            effect: >-
+              Sangra 1 dado más para terminar uno de esos efectos de área en tu alcance; si es mágico, choque con
+              Liderazgo.
+          - name: Corriendo con el Diablo
+            level: 4
+            effect: >-
+              Sangra 1 dado: durante la escena, cuando te mueves en tu turno, tus aliados pueden moverse un rango de
+              distancia como acción refleja para seguirte.
+          - name: Orden del Líder
+            level: 4
+            effect: >-
+              Sangra 2 dados: tus aliados a rango medio atacan o influyen a tu mismo objetivo como trabajo en equipo,
+              sumando ambas intensidades de vínculo (la tuya con cada uno y la suya contigo) para su Mejora.
+      - name: Rugido del Depredador
+        compacta: c5-CMP-0622
+        core: c6-ES-05307
+        cost: Sangrar 2 dados de maldición
+        attunements: Emocional, Compartida (Casa Báthory), Soporte
+        summary: >-
+          Un aliado que te oiga ataca a un enemigo a su alcance con Mejora +1 acumulable, aunque ya haya actuado en la
+          ronda.
+        advances:
+          - name: Sangre Creciente
+            level: 2
+            effect: >-
+              Retén 2 dados más: el aliado gana [[Inspirado]] para ese ataque.
+          - name: Caza en Manada
+            level: 3
+            effect: >-
+              Sangra 1 dado más para incluir a un segundo aliado.
+          - name: Marcha Aullante
+            level: 4
+            effect: >-
+              Los aliados pueden moverse un rango de distancia como acción refleja antes de atacar.
+      - name: Olor a Peligro
+        compacta: c5-CMP-0630
+        core: c6-ES-05296
+        cost: Retener 3 dados de maldición
+        attunements: Emocional, Compartida (Hambrientos), Ruina
+        summary: >-
+          Quien no tenga un vínculo contigo y esté a rango corto sufre [[Aterrorizado]], contigo como fuente. Los
+          sobrenaturales lo resisten con un choque de Supervivencia.
+        advances:
+          - name: Aroma de Miedo
+            level: 1
+            effect: >-
+              Mientras dure, retén 1 dado más para preguntar «¿A qué le tiene más miedo este personaje en esta
+              escena?» sobre alguien a tu alcance; el Guía Narrativo responde con sinceridad.
+          - name: Instintos Básicos
+            level: 2
+            effect: >-
+              Retén 3 dados: durante la escena, Mejora +1 acumulable para superar Complicaciones de Poderes Temibles
+              que causarían un efecto de estado social negativo y en choques contra hechizos con sintonía Emocional,
+              también los tuyos.
+          - name: Amo de Cobardes
+            level: 3
+            effect: >-
+              Sangra 1 dado más: los Trucos contra personajes [[Aterrorizado|Aterrorizados]] cuestan 1 acierto menos.
+          - name: Amenaza Acechante
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el alcance llega a rango medio.
+          - name: Terror Absoluto
+            level: 4
+            effect: >-
+              Sangra 1 dado más: quien termine su turno a rango cercano de ti sufre 1 daño, y quien esté
+              [[Aterrorizado]] dentro de tu alcance sufre 1 daño adicional.
+  - name: El Extraño
+    lineage: Primordiales
+    compacta: c5-CMP-0640
+    core: c6-ES-05316
+    spells:
+      - name: Agitación
+        compacta: c5-CMP-0642
+        core: c6-ES-05318
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Liminal, Ruina
+        summary: >-
+          Crea el efecto de área Inquietante en tu Área durante la escena; quien no pague su Complicación sufre, a tu
+          elección, [[Abatido]], [[Tedio]] o [[Temperamento Alterado]].
+        advances:
+          - name: Distorsión Vil
+            level: 2
+            effect: >-
+              Puedes crear en su lugar el efecto de área Terror con Complicación Moderada.
+          - name: Susurros Horribles
+            level: 2
+            effect: >-
+              Sangra 1 dado más: dentro de tu efecto de área, los Trucos para alentar la destrucción, las actitudes
+              negativas o la discordia cuestan 1 acierto menos.
+          - name: Presión Terrible
+            level: 3
+            effect: >-
+              Sangra 1 dado más: la Complicación de tu efecto de área pasa a Mayor.
+          - name: Peligro Acechante
+            level: 4
+            effect: >-
+              Sangra 1 dado más: gana el Poder Temible Mirada Aterradora, usable tantas veces por escena como la mitad
+              de tu Entramado (redondeado hacia arriba).
+      - name: Cosas Ocultas
+        compacta: c5-CMP-0651
+        core: c6-ES-05328
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Compartida (Liga de la Encrucijada Oculta)
+        summary: >-
+          Durante la escena, los objetos mundanos ocultos de tu Área emiten una señal mágica que solo tú percibes.
+          Ganas al instante una pista o una pieza de evidencia con una etiqueta de indicio a tu elección, y Mejora +1
+          para comprar Evidencia Adicional o Espécimen Perfecto.
+        advances:
+          - name: Iluminar lo Invisible
+            level: 1
+            effect: >-
+              Sangra 1 dado: revela un objeto o persona oculto por magia en tu Área (lo señalas si sabes quién es; si
+              no, elige el Guía Narrativo). Contra sobrenaturales, choque con Latrocinio con Mejora +1.
+          - name: Detalles Sutiles
+            level: 1
+            effect: >-
+              Retén 2 dados más: la Mejora se aplica también al Truco Preguntas y Respuestas.
+          - name: Ninguna Piedra Sin Remover
+            level: 2
+            effect: >-
+              Retén 2 dados más: los Trucos de investigación cuestan 1 acierto menos (mínimo 0).
+          - name: Seguir el Hilo
+            level: 3
+            effect: >-
+              Sangra 1 dado más: la señal marca un objeto concreto oculto o perdido en tu ciudad (o hasta rango
+              extremo fuera de ella) y un hilo te guía hacia él, sin saber la distancia. Si está oculto por magia,
+              choque con Latrocinio con Mejora +1.
+          - name: Revelaciones Absolutas
+            level: 4
+            effect: >-
+              Sangra 2 dados más: elimina todo ocultamiento, invisibilidad e ilusión mágicos del Área y revela a todos
+              lo oculto. Los sobrenaturales que ocultan algo o se esconden de ti provocan un choque con Latrocinio,
+              con Mejora +1 para ti. Gana la sintonía de Ruina.
+      - name: Pesadillas
+        compacta: c5-CMP-0661
+        core: c6-ES-05357
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Poltergeists)
+        summary: >-
+          Ataque a rango medio con Artes o Persuasión + Manipulación y doble 9, sin Trucos de Combate: en vez de
+          dañar, sume al objetivo en pesadillas, [[Fuera de Combate]] hasta el final de tu siguiente turno. Despierta
+          si sufre daño o con una acción de Medicina.
+        advances:
+          - name: Asaltar el Corazón
+            level: 1
+            effect: >-
+              Retén 2 dados más: al despertar, sufre [[Tedio]]. Gana la sintonía Emocional.
+          - name: Terrores Nocturnos
+            level: 2
+            effect: >-
+              Retén 2 dados más: el sueño dura tantas rondas más como la mitad de tu Entramado (redondeado hacia
+              arriba).
+          - name: Triturar la Mente
+            level: 3
+            effect: >-
+              Sangra 1 dado más: es un ataque a distancia normal que daña antes de dormirlo y admite tus Trucos de
+              Combate.
+          - name: Abismo de Horror
+            level: 4
+            effect: >-
+              Sangra 1 dado más: eliges qué ve en la pesadilla y forjas un vínculo negativo nuevo (o subes uno
+              negativo 1 nivel); el daño ya no lo despierta.
+      - name: Lengua de Plata
+        compacta: c5-CMP-0670
+        core: c6-ES-05348
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Compartida (Proscritos)
+        summary: >-
+          Nunca en una acción mixta: dices una mentira indistinguible de la verdad, y quienes la oyen la creen durante
+          la escena, salvo que sea flagrante e increíble. La detección mágica de mentiras provoca un choque de Enigmas
+          contra tu Latrocinio.
+        advances:
+          - name: Ojos Mentirosos
+            level: 1
+            effect: >-
+              Retén 2 dados: sabes cuándo hay mentirosos presentes, aunque no qué mienten.
+          - name: Esquivar Consecuencias
+            level: 2
+            effect: >-
+              Sangra 1 dado como acción refleja cuando alguien quiere vengarse de tu engaño: la represalia se aplaza a
+              la siguiente escena, aunque al final de la sesión siempre te alcanza.
+          - name: Inventando la Verdad
+            level: 4
+            effect: >-
+              Sangra 1 dado más: te creen incluso ante pruebas irrefutables o con mentiras flagrantes, y al final de
+              la escena adoptan tu mentira como verdad. Los sobrenaturales provocan un choque con Enigmas.
+      - name: Irrealidad
+        compacta: c5-CMP-0678
+        core: c6-ES-05339
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Psíquica, Compartida (Sombras)
+        summary: >-
+          Durante la escena, los demás perciben tu Área con un efecto de área ilusorio de tu elección (enredaderas, un
+          aguacero, un incendio) y la evitan si pueden; los sobrenaturales provocan un choque con Artes. Quien entra
+          sufre una Complicación Menor en todo; si no la paga, sufre [[Confundido]].
+        advances:
+          - name: Laberíntico
+            level: 2
+            effect: >-
+              Quien entra no puede salir sin una acción de Enigmas con éxito contra 1 + la mitad de tu Entramado
+              (redondeado hacia arriba), que no provoca la Complicación del hechizo.
+          - name: Descolocar
+            level: 3
+            effect: >-
+              El coste pasa a retener 2 dados.
+          - name: Más Allá de la Realidad
+            level: 4
+            effect: >-
+              Sangra 1 dado más: durante la escena el Área se vuelve un adversario Espacio Destrozado con los Poderes
+              Temibles Alterar Ambiente e Invertir Gravedad y la motivación depredadora que elijas. No os daña a ti ni
+              a tus aliados, y sufre una herida imparable cada vez que tú sufres una herida o un efecto de estado
+              negativo.
+  - name: Adquisición
+    lineage: Hechiceros
+    compacta: c5-CMP-0688
+    core: c6-ES-05369
+    spells:
+      - name: Transmutación
+        compacta: c5-CMP-0690
+        core: c6-ES-05413
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Compartida (Munificentes)
+        summary: >-
+          Durante la escena, un objeto tuyo (aunque no lo lleves encima) pasa de ordinario a extraordinario, como el
+          plomo en oro: conserva su función y gana la etiqueta Excepcional o Llamativa (si está dañado, solo se
+          repara). O bien un objeto de otro pierde todo su valor, o se daña sin remedio si ya no lo tenía.
+        advances:
+          - name: Transmutación No Fungible
+            level: 1
+            effect: >-
+              Funciona también con bienes intangibles (archivos digitales, fondos en línea, una patente), que mientras
+              dure no pueden copiarse.
+          - name: Mano Invisible del Mercado
+            level: 2
+            effect: >-
+              Retén 2 dados más: el objeto es además deseable; quien lo mira o lo usa mejora 1 su actitud hacia ti, y
+              tienes Mejora +2 para convencer a otros de que lo compren.
+          - name: Informe de Gastos
+            level: 3
+            effect: >-
+              Sangra 1 dado más para afectar a un segundo objeto; si aumentas su valor, puede ser de un aliado.
+      - name: Gratificación Instantánea
+        compacta: c5-CMP-0699
+        core: c6-ES-05375
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Compartida (Proscritos)
+        summary: >-
+          Un objeto que puedas llevar, a rango medio, aparece en tu poder. Si alguien lo sostiene, lo lleva o lo
+          vigila, haz una acción de Latrocinio con Mejora +1 contra su Integridad: con éxito no nota su falta durante
+          la escena; si fallas, se da cuenta, pero no sabe quién fue.
+        advances:
+          - name: Gran Robo
+            level: 2
+            effect: >-
+              Puedes tomar objetos demasiado grandes para llevarlos sin Atletismo; aparecen a tu lado.
+          - name: Robo en Defensa Propia
+            level: 3
+            effect: >-
+              Sangra 1 dado más para activarlo como acción refleja ante un ataque u otro efecto negativo: le impones
+              una Complicación Moderada y, si no la paga, te quedas con el arma u objeto que usaba contra ti.
+          - name: Gran Robo de Auto
+            level: 4
+            effect: >-
+              Sangra 1 dado más para quedarte al instante con algo tan grande como un vehículo, a rango largo, que
+              aparece a tu lado (quien iba en él llega al suelo a salvo).
+      - name: Saboteador Social
+        compacta: c5-CMP-0707
+        core: c6-ES-05384
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Ruina
+        summary: >-
+          Acción de influencia con doble 9 contra la Integridad del objetivo: si tienes éxito, pierde todos sus
+          vínculos durante la escena, y esos compañeros pasan a una actitud neutral hacia él. Gana el Truco *Patearlos
+          Mientras Están Caídos* (1 acierto), que le inflige [[Tedio]].
+        advances:
+          - name: Séquito
+            level: 2
+            effect: >-
+              Sangra 1 dado más: los vínculos que pierde pasan a ser tuyos durante la escena, sin cambiar sus
+              actitudes hacia ti.
+          - name: Perdedor de Mierda
+            level: 2
+            effect: >-
+              Con ese Truco puedes infligir [[Reputación Destruida]] en lugar de Tedio.
+          - name: Lo Que Te Espera
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el objetivo debe obedecer una orden (humillante si quieres, nunca autolesiva ni
+              mortal) y después sufre [[Temperamento Alterado]]; cuando este se resuelve, se resuelven todos sus
+              efectos de estado, y no puedes volver a usarle el hechizo hasta el final de la historia.
+      - name: Simpatía
+        compacta: c5-CMP-0716
+        core: c6-ES-05394
+        cost: Retener 2 dados de maldición
+        attunements: Mágica, Compartida (Guardianes), Soporte
+        summary: >-
+          Resuelve un efecto de estado negativo de un personaje a rango medio y pasa a ti, donde se resuelve con
+          normalidad. Solo cargas uno a la vez; si dejas de retener los dados, vuelve a su portador.
+        advances:
+          - name: Gracias Por Compartir
+            level: 2
+            effect: >-
+              Puedes tomar un efecto de estado positivo del objetivo; si no quiere, haz una acción de Empatía contra
+              su Integridad.
+          - name: No es una Carga
+            level: 2
+            effect: >-
+              Sangra 1 dado más: tu vínculo con el objetivo sube 1 al instante.
+          - name: Imán de Problemas
+            level: 3
+            effect: >-
+              Retén 1 dado más para asumir tantos efectos de estado como tu Entramado de todos los personajes a rango
+              medio.
+          - name: Una Carga Compartida
+            level: 4
+            effect: >-
+              Sangra 1 dado más para resolver al instante el efecto de estado que asumes; con Imán de Problemas,
+              puedes resolver uno cada ronda.
+      - name: Tomar el Protagonismo
+        compacta: c5-CMP-0725
+        core: c6-ES-05404
+        cost: Sangrar 2 dados de maldición
+        attunements: Emocional, Compartida (Mavens), Ruina
+        summary: >-
+          Te vuelves el centro de atención: todos en el Área sufren [[Asombrado]]. Los sobrenaturales provocan un
+          choque con Persuasión.
+        advances:
+          - name: Témanme y Desesperen
+            level: 1
+            effect: >-
+              Puedes infligir [[Abatido]] en vez de Asombrado; los choques usan Liderazgo.
+          - name: No Pueden Apartar la Mirada
+            level: 2
+            effect: >-
+              Retén 2 dados más: quien intente hacer algo que no sea prestarte atención sufre +2 a la dificultad.
+          - name: Gran Entrada
+            level: 3
+            effect: >-
+              Si aún no has hecho ninguna acción de influencia en la escena, crea el efecto de área Inquietante,
+              Sobreestimulante o Pasiones Encendidas; si ya hay uno, cámbialo por otro o sube su Complicación un
+              nivel.
+  - name: Biomancia
+    lineage: Hechiceros
+    compacta: c5-CMP-0733
+    core: c6-ES-05423
+    spells:
+      - name: Envenenar
+        compacta: c5-CMP-0735
+        core: c6-ES-05425
+        cost: Retener 2 dados de maldición
+        attunements: Mágica, Compartida (Quimeras)
+        summary: >-
+          Un arma natural o el arma que sostienes gana la etiqueta Venenosa, y sus ataques tienen doble 9.
+        advances:
+          - name: Escupitajo Ácido
+            level: 1
+            effect: >-
+              Retén 3 dados: durante la escena escupes o lanzas ácido, un arma a distancia con Largo Alcance, Fijada,
+              Destructora y Mejora +1.
+          - name: Glándula Venenosa
+            level: 2
+            effect: >-
+              Mientras dure, el Truco Veneno de la etiqueta Venenosa cuesta 1 acierto menos: de 0 a 3 aciertos para 1
+              a 4 turnos de [[Toxina de Acción Rápida]].
+          - name: Inmunidad Adquirida
+            level: 3
+            effect: >-
+              Retén 3 dados: inmune a [[Toxina de Acción Rápida]] durante la escena; puedes activarlo como acción
+              refleja al sufrirla para resolverla al instante.
+      - name: Fotosentidos
+        compacta: c5-CMP-0743
+        core: c6-ES-05434
+        cost: Retener 2 dados de maldición
+        attunements: Liminal, Compartida (Guardianes de la Vid Rota)
+        summary: >-
+          Durante la escena ves y oyes (sin hablar) a través de cualquier planta a rango largo, aunque no la veas;
+          cambiar de planta es una acción refleja en tu turno. Así percibes un Área tras paredes si hay una planta
+          dentro, y en combate atacas a distancia a objetivos con cobertura total que percibas así.
+        advances:
+          - name: Enredaderas Aferradoras
+            level: 2
+            effect: >-
+              Mientras dure, atacas cuerpo a cuerpo a rango cercano con una planta adecuada, como un arma con dos
+              etiquetas entre Arma Ligera, Perforante, Alcance, Silenciosa e Hiriente.
+          - name: Línea Compartida
+            level: 3
+            effect: >-
+              Sangra 1 dado más por cada aliado que comparta los beneficios. Gana la sintonía de Soporte.
+          - name: Voz de los Árboles
+            level: 4
+            effect: >-
+              Retén 2 dados más para poder hablar, a través de plantas lo bastante grandes para formar una boca.
+      - name: Preservación
+        compacta: c5-CMP-0751
+        core: c6-ES-05443
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Soporte
+        summary: >-
+          Acción simple: una entidad orgánica (un escritorio de madera, un árbol; si está viva, no más lista que un
+          perro) no puede ser dañada ni destruida hasta el final de tu siguiente turno, o unos cinco minutos fuera de
+          combate. Si es sintiente, tampoco sufre efectos de estado negativos.
+        advances:
+          - name: Preservación Avanzada
+            level: 2
+            effect: >-
+              Puedes elegir seres vivos pensantes, humanos incluidos.
+          - name: La Campana de Cristal
+            level: 2
+            effect: >-
+              Al curar con Medicina a un objetivo preservado, Mejora +1 acumulable, y ese examen termina todas sus
+              [[Toxina de Acción Rápida]], [[Infectado]] y [[Toxina de Acción Lenta]].
+          - name: Estasis Extendida
+            level: 3
+            effect: >-
+              Sangra 1 dado más: dura tantas rondas más como tu Entramado, o hasta el final de la sesión fuera de
+              combate.
+          - name: Espécimen Bizarro
+            level: 4
+            effect: >-
+              Puedes elegir criaturas sobrenaturales que no están vivas, como Muertos, Hambrientos, espectros o
+              arcontes.
+      - name: Proliferar
+        compacta: c5-CMP-0760
+        core: c6-ES-05453
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Soporte
+        summary: >-
+          Una planta o un animal a rango corto crece mucho hasta el final de la escena. La planta forma una barrera de
+          cobertura pesada o crea el efecto de área Sobrecrecimiento hasta rango medio de ella; el animal sube un
+          nivel su plantilla de adversario. No funciona con personas ni sobrenaturales.
+        advances:
+          - name: Protección de la Naturaleza
+            level: 1
+            effect: >-
+              Sangra 1 dado: tú o un aliado desarrolláis piel gruesa o corteza, una armadura con la etiqueta Reforzada
+              (2).
+          - name: Bosque de Bolsillo
+            level: 2
+            effect: >-
+              Si la planta es transportable (una semilla, una maceta), puedes llevarla contigo y el efecto se mueve
+              con ella.
+          - name: Crecimiento Invasivo
+            level: 3
+            effect: >-
+              Sangra 2 dados más para lanzarlo sobre una persona, tú incluido: gana 2 casillas de herida más en el
+              nivel Ensangrentado (no cuentan como armadura) y Mejora +2 acumulable en acciones físicas mientras es
+              grande.
+      - name: Recrecimiento
+        compacta: c5-CMP-0768
+        core: c6-ES-05462
+        cost: Sangrar 1 dado de maldición
+        attunements: Física, Compartida (Liga de la Encrucijada Oculta), Soporte
+        summary: >-
+          Cura 1 herida a un objetivo a rango cercano (tú incluido), o elimina uno de sus efectos de estado negativos.
+          Contra [[Fuera de Combate]], el objetivo vuelve a la escena al final de la ronda; no elimina [[Herido de
+          Muerte]].
+        advances:
+          - name: Crecimiento Adaptativo
+            level: 2
+            effect: >-
+              Puedes activarlo como acción refleja al sufrir un efecto de estado negativo, para eliminarlo al
+              instante.
+          - name: Recrecimiento Rápido
+            level: 2
+            effect: >-
+              Retén 3 dados más para activarlo como acción refleja al sufrir heridas: curas tantas como el daño
+              recibido (no por encima de tu máximo, pero puede reparar armadura).
+          - name: Recuperación
+            level: 3
+            effect: >-
+              Sangra 1 dado más: cura además tantas heridas como la mitad de tu Entramado (redondeado hacia abajo), y
+              ya puede eliminar [[Herido de Muerte]].
+          - name: Florecer
+            level: 4
+            effect: >-
+              Sangra 3 dados más: afecta a ti y a todos tus aliados a rango corto.
+  - name: Sifón Consumidor
+    lineage: Hechiceros
+    compacta: c5-CMP-0777
+    core: c6-ES-05472
+    spells:
+      - name: Drenar Cualidad
+        compacta: c5-CMP-0779
+        core: c6-ES-05483
+        cost: Sangrar 2 dados de maldición
+        attunements: Psíquica, Compartida (Proscritos), Ruina
+        summary: >-
+          Ataque a distancia a rango corto con doble 9 (con Empatía, si quieres): en vez de dañar, roba una cualidad
+          de adversario o un hechizo del objetivo, que no podrá usarlo durante la escena o hasta que tú lo uses.
+          Puedes usarlo como propio una vez.
+        advances:
+          - name: Rebanada de Terror
+            level: 2
+            effect: >-
+              Puedes robar también un Poder Temible.
+          - name: Anular
+            level: 4
+            effect: >-
+              Sangra 2 dados: una cualidad, hechizo o Poder Temible no puede usarse durante la escena. Los Malditos y
+              los adversarios Terror o Pesadilla pueden provocar un choque con su reserva secundaria cada vez que
+              quieran usarlo.
+          - name: Recuerdo Perfecto
+            level: 4
+            effect: >-
+              Sangra 1 dado: usa un Poder Temible o hechizo que robaste antes en esta escena. Una vez por escena.
+      - name: Mina de Experiencia
+        compacta: c5-CMP-0787
+        core: c6-ES-05503
+        cost: Sangrar 2 dados de maldición
+        attunements: Liminal, Psíquica, Compartida (Muertos)
+        summary: >-
+          Toca a un personaje (si no quiere, ataque con Medicina contra su Integridad) y toma su experiencia en una
+          Habilidad o campo de saber: durante la escena tienes Mejora +2 en esas acciones, y él sufre +1 a la
+          dificultad en ellas.
+        advances:
+          - name: Nueva Veta
+            level: 2
+            effect: >-
+              Sangra 1 dado más para nombrar una segunda Habilidad o campo de saber.
+          - name: El Sabor de la Memoria
+            level: 3
+            effect: >-
+              En su lugar, roba un recuerdo relacionado con esa Habilidad o saber: actuar según él te da Mejora +1
+              acumulable, y el objetivo sufre +2 a la dificultad en esas acciones mientras lo ha olvidado.
+          - name: Dragar Más Profundo
+            level: 4
+            effect: >-
+              Sangra 1 dado más: las bonificaciones duran hasta el final de la historia.
+      - name: Absorción de Vida
+        compacta: c5-CMP-0795
+        core: c6-ES-05474
+        cost: Sangrar 2 dados de maldición
+        attunements: Mágica
+        summary: >-
+          Durante la escena, cada vez que infliges heridas, curas 1 herida. No puedes comprar Crítico mientras tanto.
+        advances:
+          - name: Intercambio Equivalente
+            level: 2
+            effect: >-
+              Al curarte así, resuelves un efecto de estado negativo; si no tienes ninguno, ganas [[Revitalizado]]
+              (solo una instancia).
+          - name: Golpear un Pozo
+            level: 3
+            effect: >-
+              Ya puedes comprar Crítico en tus ataques.
+          - name: Extracción Industrial
+            level: 3
+            effect: >-
+              Sangra 1 dado más: Onda Expansiva cuesta 1 acierto menos en tus ataques.
+      - name: Vivisección Mental
+        compacta: c5-CMP-0803
+        core: c6-ES-05512
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Psíquica, Compartida (Hambrientos)
+        summary: >-
+          Examina a un objetivo a rango corto con Esotérica a dificultad 0; cada acierto responde una pregunta: qué
+          clase de sobrenatural es, su vínculo más intenso y con quién, si está bajo un hechizo u otro efecto mágico,
+          en qué es mejor y si sufre efectos de estado. Contra sobrenaturales, choque con Empatía.
+        advances:
+          - name: Lectura en Frío
+            level: 1
+            effect: >-
+              Nuevas preguntas: cuáles son sus intenciones inmediatas y quién es su próximo objetivo o víctima.
+          - name: Recoger Cabos Sueltos
+            level: 2
+            effect: >-
+              Nuevas preguntas: si ha usado un poder sobrenatural esta sesión y si ha dañado a alguien, física o
+              mágicamente, esta sesión.
+          - name: Varita de Zahorí
+            level: 3
+            effect: >-
+              Ganas 1 acierto antes de tirar.
+      - name: Grifo de Poder
+        compacta: c5-CMP-0820
+        core: c6-ES-05492
+        cost: Sangrar 2 dados de maldición
+        attunements: Psíquica
+        summary: >-
+          Ataque psíquico con Esotérica a rango medio y doble 9, con el Truco *Beber de la Copa* (3 aciertos): ganas 1
+          dado de maldición; el objetivo pierde 1 dado si es Maldito (un uso de Poder Temible si es adversario) o
+          sufre 1 herida si no lo es. Puede comprarse varias veces en el mismo turno, a 2 aciertos cada compra
+          adicional.
+        advances:
+          - name: Relamerse
+            level: 2
+            effect: >-
+              Sangra 1 dado más: Mejora +1 al ataque.
+          - name: Beber Profundo
+            level: 3
+            effect: >-
+              Beber de la Copa te da 2 dados de maldición en lugar de 1.
+          - name: Como Sangre y Agua
+            level: 3
+            effect: >-
+              Por cada dado que ganarías, puedes curar 1 herida o terminar un efecto de estado; el objetivo sufre
+              igualmente sus efectos.
+          - name: Devorador de Maleficios
+            level: 4
+            effect: >-
+              Sangra 1 dado más: con Beber de la Copa robas efectos de estado positivos, heridas o dados de maldición
+              del objetivo, en cualquier combinación, y ganas 1 acierto antes de tirar el ataque.
+  - name: Ilusión
+    lineage: Hechiceros
+    compacta: c5-CMP-0830
+    core: c6-ES-05530
+    spells:
+      - name: Alucinación
+        compacta: c5-CMP-0832
+        core: c6-ES-05533
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Psíquica, Compartida (Muertos)
+        summary: >-
+          Creas hasta el final de la escena una fantasmagoría del tamaño de un humano como máximo, que se mueve dentro
+          de un rango de distancia y actúa como lo haría si fuera real; los presentes la aceptan como real. Mejora +2
+          en acciones con ella o que la usen. Los sobrenaturales pueden ver a través con un choque de Medicina.
+        advances:
+          - name: Inquietante
+            level: 1
+            effect: >-
+              En vez de una fantasmagoría, puedes crear juegos de luz o sensaciones para asustar, perturbar, inquietar
+              o disuadir.
+          - name: Luz Dura
+            level: 3
+            effect: >-
+              Sangra 1 dado más: la fantasmagoría es tangible, aunque no puede atacar y desaparece al sufrir cualquier
+              daño. Mejora +1 acumulable en los choques para ver a través de ella.
+          - name: Rango Amplio
+            level: 4
+            effect: >-
+              Sangra 1 dado más: la fantasmagoría es enorme y ocupa un Área entera (un monstruo en el horizonte, un
+              edificio), hasta rango largo de ti.
+      - name: Doble de Cuerpo
+        compacta: c5-CMP-0840
+        core: c6-ES-05551
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Compartida (Munificentes)
+        summary: >-
+          Una copia ilusoria de ti a rango medio imita todo lo que haces y engaña incluso a sentidos sónicos o
+          térmicos. Quien te ataque a distancia debe superar una Complicación Mayor o ataca al doble sin efecto. Dura
+          hasta el final de la escena o hasta que sufre 1 daño.
+        advances:
+          - name: En Libertad
+            level: 2
+            effect: >-
+              Sangra 1 dado más: el doble se mueve un rango de distancia como acción refleja en tu turno, y los
+              ataques cuerpo a cuerpo también sufren la Complicación (si no la pagan, el doble recibe el golpe).
+          - name: Dos de Ellos
+            level: 3
+            effect: >-
+              Sangra 1 dado más: el doble es tangible y actúa a la vez que tú, con Mejora +2 acumulable en todas tus
+              acciones (si hace otra cosa, es una acción mixta con Mejora +1 acumulable). Aguanta 3 daños.
+          - name: Presencia Duradera
+            level: 4
+            effect: >-
+              Sangra 2 dados más: el doble dura hasta el final de la sesión o hasta sufrir tanto daño como tu
+              Entramado, y hace trabajo en equipo contigo con Mejora +1 acumulable.
+      - name: Camuflaje
+        compacta: c5-CMP-0848
+        core: c6-ES-05542
+        cost: Retener 2 dados de maldición
+        attunements: Liminal, Física, Compartida (Las Ocho Manos)
+        summary: >-
+          Un objeto que quepa en tus manos parece otra cosa de tamaño parecido, o parte de algo. Solo cambia a la
+          vista: cualquier interacción revela su forma real.
+        advances:
+          - name: Espejismo Duradero
+            level: 2
+            effect: >-
+              Retén 1 dado más: el objeto mantiene el disfraz al usarlo e incluso funciona como aquello que parece,
+              con Mejora +1 para ese uso, mientras retengas los dados.
+          - name: Cambio de Imagen
+            level: 3
+            effect: >-
+              Sangra 1 dado: una persona o un animal parece un objeto inanimado hasta el final de la escena; si no
+              quiere, choque con Artes.
+          - name: Transformación
+            level: 4
+            effect: >-
+              Sangra 2 dados más: el objeto se transforma de verdad y para siempre en su nueva forma, totalmente
+              funcional, con Mejora +2 para su propósito y dos etiquetas.
+      - name: Sobrecarga
+        compacta: c5-CMP-0856
+        core: c6-ES-05569
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Esfinges)
+        summary: >-
+          Ataque a distancia a rango medio con doble 9 (con Artes o Esotérica en vez de Combate a Distancia, si
+          quieres). No puedes comprar Crítico, pero ganas el Truco *Desorientar* (1 acierto), que inflige [[Mareado]].
+        advances:
+          - name: Sangrar por los Ojos
+            level: 2
+            effect: >-
+              Retén 2 dados más: puedes comprar Crítico.
+          - name: Mientras Están Caídos
+            level: 3
+            effect: >-
+              Sangra 1 dado: durante la escena, tú y tus aliados a rango cercano ganáis Mejora +1 acumulable en
+              ataques contra enemigos [[Mareado|Mareados]].
+          - name: Desatar Horrores
+            level: 4
+            effect: >-
+              Sangra 1 dado más: el ataque gana Mejora +2 y dos etiquetas entre Brutal, Sintonía Elemental,
+              Perforante, Hiriente y Destructora.
+      - name: Prestigio
+        compacta: c5-CMP-0865
+        core: c6-ES-05560
+        cost: Retener 3 dados de maldición
+        attunements: Mágica
+        summary: >-
+          Ves a través de un tipo de ilusión mágica, elegido al activarlo: fantasmagorías (Alucinación, Irrealidad),
+          identidades falsas (Aspecto de la Bestia, Muchas Caras), ilusiones mentales (Pesadillas, Sobrecarga) o
+          encubrimientos (Camuflaje, Abrazado por la Oscuridad). Si su lanzador está presente, choque con Mejora +1
+          para ti.
+        advances:
+          - name: Experiencia Enfocada
+            level: 2
+            effect: >-
+              Retén 1 dado más: la Mejora del choque es acumulable.
+          - name: No Puedes Engañarme
+            level: 3
+            effect: >-
+              Retén 1 dado más: la Mejora del choque sube a +2.
+          - name: Ojo de Mago
+            level: 4
+            effect: >-
+              Mientras dure, sangra 2 dados para terminar una ilusión mágica que hayas atravesado con un choque.
+  - name: Espiritualismo
+    lineage: Hechiceros
+    compacta: c5-CMP-0873
+    core: c6-ES-05579
+    spells:
+      - name: Tentación Prohibida
+        compacta: c5-CMP-0875
+        core: c6-ES-05611
+        cost: Sangrar 2 dados de maldición
+        attunements: Emocional, Psíquica, Compartida (Gaki)
+        summary: >-
+          Durante la escena atraes a todos los seres incorpóreos del Área (los Malditos incorpóreos provocan un choque
+          con Empatía), aunque no puedes verlos ni defenderte de sus ataques o su influencia. Todo adversario
+          Incorpóreo, o Maldito incorpóreo que falle el choque, sufre 1 herida y [[Sangrando]] cuando intenta atacarte
+          o influirte. Los Malditos Hambrientos pueden alimentarse de fantasmas y Muertos incorpóreos [[Sangrando]] a
+          rango corto.
+        advances:
+          - name: Guardas
+            level: 2
+            effect: >-
+              Retén 2 dados más: tu Defensa base y tu Integridad suben a 2 contra los afectados por el hechizo.
+          - name: Cebo
+            level: 3
+            effect: >-
+              Retén 2 dados más para que la atención recaiga sobre otro objetivo a rango medio; si es sobrenatural,
+              haz un ataque con Empatía contra su Integridad.
+          - name: Frasco de Almas
+            level: 4
+            effect: >-
+              Mientras dure, retén 2 dados: si una entidad incorpórea te posee, provoca al instante un choque con
+              Empatía; si ganas, queda atrapada en tu cuerpo durante la sesión mientras tú conservas el control
+              (puedes terminar el hechizo antes con una acción simple). Solo una entidad a la vez.
+      - name: Barricada Informe
+        compacta: c5-CMP-0884
+        core: c6-ES-05581
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal
+        summary: >-
+          Durante la escena, nada incorpóreo entra en tu Área sin tu permiso: fantasmas, espectros y Muertos sin
+          cuerpo físico necesitan un choque con Liderazgo para cruzar, y si lo logran sufren +1 a la dificultad en las
+          acciones contra ti.
+        advances:
+          - name: Cuadratura del Círculo
+            level: 1
+            effect: >-
+              Puedes encerrar un área con un diagrama dibujado y apuntar a ella: protege a todos los que estén dentro.
+          - name: Muro Universal
+            level: 3
+            effect: >-
+              Sangra 1 dado más: todos los que están físicamente en el Área ganan 2 puntos de armadura solo contra
+              ataques psíquicos o mágicos y hechizos con sintonía Mágica o Psíquica.
+          - name: Gesto de Protección
+            level: 4
+            effect: >-
+              Sangra 1 dado como acción refleja al ser objetivo de un ataque u otra acción agresiva: una pequeña
+              barricada a rango corto da cobertura pesada contra ataques con sintonía Emocional, Liminal, Mágica o
+              Psíquica, Poderes Temibles y efectos de entidades incorpóreas.
+      - name: Presentar Despido
+        compacta: c5-CMP-0893
+        core: c6-ES-05601
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Psíquica, Compartida (Hambrientos)
+        summary: >-
+          Nombra o describe a una entidad sobrenatural y haz una acción de Liderazgo contra su Integridad. Si falla,
+          un ser inmaterial sale al instante justo fuera del Área y no puede volver en la escena; uno material sufre
+          +2 a la dificultad en todo lo que no le ayude a irse, durante la escena. Termina si tú o tus aliados le
+          impedís irse o lo dañáis. Cada personaje, una vez por sesión.
+        advances:
+          - name: Abjuración Poderosa
+            level: 1
+            effect: >-
+              Sangra 1 dado más: Mejora +1 acumulable a la acción de Liderazgo.
+          - name: ¡Atrás!
+            level: 2
+            effect: >-
+              Si fallas la acción de Liderazgo, sangra 1 dado más para empujar al objetivo un rango de distancia lejos
+              de ti, hasta rango largo.
+          - name: Hora de Cerrar
+            level: 3
+            effect: >-
+              Sangra 1 dado más: Onda Expansiva cuesta 1 acierto menos.
+          - name: Destierro
+            level: 4
+            effect: >-
+              Sangra 2 dados más: Mejora +2 a la acción de Liderazgo; si fallan, los seres inmateriales van al lugar
+              que elijas fuera del Área, y los materiales deben usar cada turno su acción de movimiento para alejarse
+              un rango de distancia de ti.
+      - name: Descarga Psíquica
+        compacta: c5-CMP-0902
+        core: c6-ES-05590
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Muertos)
+        summary: >-
+          Ataque a distancia con Esotérica a rango corto y doble 9; contra objetivos Incorpóreos gana la etiqueta
+          Brutal. Gana el Truco *Desconcertar* (1 acierto), que inflige [[Confundido]].
+        advances:
+          - name: Pulso Mental
+            level: 2
+            effect: >-
+              Sangra 1 dado más para empujar al objetivo un rango de distancia lejos de ti si el ataque tiene éxito.
+          - name: Horrorizar
+            level: 2
+            effect: >-
+              Desconcertar puede infligir [[Aterrorizado]] en su lugar.
+          - name: Magia Asesina
+            level: 3
+            effect: >-
+              Sangra 3 dados: ganas 1 acierto antes de tirar en ataques contra objetivos inmateriales o incorpóreos, o
+              materiales [[Confundido|Confundidos]] o [[Aterrorizado|Aterrorizados]].
+          - name: Conflagración Psíquica
+            level: 4
+            effect: >-
+              Sangra 2 dados más: Onda Expansiva cuesta 0 aciertos, y quien sufra el efecto de estado de Desconcertar
+              sufre además [[Sangrando]], que solo se resuelve cuando se resuelve ese efecto.
+      - name: Tocar Campanas Silenciosas
+        compacta: c5-CMP-0912
+        core: c6-ES-05621
+        cost: Sangrar 1 dado de maldición
+        attunements: Psíquica, Compartida (Proscritos)
+        summary: >-
+          Acción refleja: envías un mensaje simple a todos los sobrenaturales de tu zona (hasta rango extremo) o a uno
+          concreto que conozcas; entienden al instante tu intención, tu deseo y dónde estás. Durante la escena, Mejora
+          +1 en acciones de influencia sobre quien acuda.
+        advances:
+          - name: Nota Oculta
+            level: 1
+            effect: >-
+              Sangra 1 dado para marcar un lugar con un símbolo brillante que solo ven los sobrenaturales; quien lo
+              toca recibe tu mensaje («fisura cercana», «Hambriento peligroso dentro»).
+          - name: Ecos
+            level: 2
+            effect: >-
+              Retén 2 dados más: quienes reciben el mensaje pueden darte una respuesta corta, de unas pocas frases.
+          - name: Llamada de Clarín
+            level: 3
+            effect: >-
+              Sangra 1 dado más: los poderes sobrenaturales usados para acudir o manifestarse donde estás cuestan
+              tantos dados menos como la mitad de tu Entramado (redondeado hacia arriba), hasta 0. Gana la sintonía de
+              Soporte.
+  - name: Telelocalización
+    lineage: Hechiceros
+    compacta: c5-CMP-0920
+    core: c6-ES-05630
+    spells:
+      - name: Bolsillo Extradimensional
+        compacta: c5-CMP-0922
+        core: c6-ES-05632
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Liminal
+        summary: >-
+          Durante la sesión, un objeto a rango corto que se levante con una o dos manos (un libro, una caja mediana)
+          pasa a un espacio extradimensional; si lo tiene otro, haz una acción de Latrocinio contra su Defensa. Lo
+          traes con una acción refleja en tu turno, a rango corto de ti (en tu mano o en un bolsillo, si quieres). Un
+          solo objeto a la vez.
+        advances:
+          - name: Muchas Maravillas Ocultas
+            level: 2
+            effect: >-
+              Puedes guardar tantos objetos como tu Entramado + 1.
+          - name: Bolsa de Contención
+            level: 3
+            effect: >-
+              Sangra 1 dado: hasta el final de la historia, un contenedor (un frasco, un sombrero, una bolsa) funciona
+              como bolsillo extradimensional, guarda cosas más grandes que él y hasta el doble de tu Entramado + 1
+              objetos.
+          - name: Ladrón de Lugares
+            level: 4
+            effect: >-
+              Sangra 1 dado más para guardar objetos grandes que no podrías levantar (estatuas, vehículos, maquinaria
+              industrial), de no más de un rango de distancia; un Área no se puede tomar.
+      - name: Brinco
+        compacta: c5-CMP-0930
+        core: c6-ES-05641
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Compartida (Muertos)
+        summary: >-
+          Acción refleja al ser objetivo de un ataque u otra acción agresiva: cuando se resuelve, te teletransportas
+          hasta dos rangos de distancia lejos del agresor, ignorando el terreno y los efectos de área intermedios.
+        advances:
+          - name: Lejos
+            level: 2
+            effect: >-
+              Hasta tres rangos de distancia.
+          - name: No Puedes Tocar Esto
+            level: 3
+            effect: >-
+              Tras moverte, sangra 1 dado más: Defensa +1 contra ese oponente durante la escena.
+          - name: No, Tú
+            level: 3
+            effect: >-
+              Sangra 1 dado más para teletransportar al atacante en lugar de a ti.
+      - name: Portal
+        compacta: c5-CMP-0938
+        core: c6-ES-05650
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Compartida (Nefilim)
+        summary: >-
+          Abres frente a ti un portal a un lugar a rango largo que veas o que hayas visitado; queda abierto lo justo
+          para que lo cruces (una ronda en una pelea). Solo pasáis tú y lo que llevas encima.
+        advances:
+          - name: Un Camino se Abre
+            level: 2
+            effect: >-
+              Dura tantas rondas como tu Entramado, o cinco minutos fuera de una pelea.
+          - name: La Puerta Abierta
+            level: 3
+            effect: >-
+              Retén 3 dados más para que pasen también las personas que designes al lanzarlo.
+          - name: Pistola de Portales
+            level: 3
+            effect: >-
+              El destino puede estar a rango extremo, y el portal puede abrirse en cualquier punto a rango corto en
+              vez de frente a ti.
+          - name: Camino a Casa
+            level: 4
+            effect: >-
+              Sangra 1 dado más para abrirlo, a cualquier distancia, a un lugar que conozcas bien, como tu casa, tu
+              oficina o un negocio que frecuentes.
+      - name: Telequinesis
+        compacta: c5-CMP-0947
+        core: c6-ES-05660
+        cost: Sangrar 1 dado de maldición
+        attunements: Liminal, Mágica, Compartida (Muertos)
+        summary: >-
+          Durante la escena mueves un objeto a rango largo, de un jarrón a una estatua (no mayor que un cubo de 5
+          metros o un rango cercano), despacio, un rango de distancia por turno como acción refleja; así no sirve para
+          atacar ni para usarlo. Si pesa más de lo que levantarías, acción de Atletismo o Esotérica; si otro lo
+          sostiene, es un ataque con Esotérica o Combate a Distancia.
+        advances:
+          - name: El Brazo de la Mente
+            level: 1
+            effect: >-
+              Atacas cuerpo a cuerpo con el objeto a enemigos a rango cercano de él, con Esotérica en vez de Combate
+              Cuerpo a Cuerpo si quieres; gana la etiqueta Arma Ligera además de las suyas.
+          - name: Finesa Mental
+            level: 1
+            effect: >-
+              Retén 2 dados más para usar el objeto para su función, si no es un arma, con Mejora +1 y dos etiquetas
+              de herramienta.
+          - name: Fuerza de la Mente
+            level: 2
+            effect: >-
+              Sangra 1 dado más para levantar algo enorme, como una estatua monumental o una casa pequeña (si es un
+              Área, desde fuera de ella). Usado como arma con El Brazo de la Mente o Chasquido, gana también Arma
+              Pesada.
+          - name: Campo de Escombros
+            level: 3
+            effect: >-
+              Sangra 1 dado más para mover varios objetos: un segundo objeto que pediría Atletismo, con una acción
+              mixta, o un grupo de objetos pequeños que mueves como una unidad; ocupan un rango de distancia y crean
+              allí el efecto de área Sobrecrecimiento.
+          - name: Chasquido
+            level: 4
+            effect: >-
+              Mientras dure, sangra 1 dado para lanzar el objeto como proyectil: ataque a distancia con Esotérica o
+              Combate a Distancia, doble 9 y las etiquetas Arma Ligera, Largo Alcance, Perforante e Hiriente; con un
+              grupo o un objeto grande, también Destructora, y Destruir Objeto cuesta 0 aciertos.
+      - name: Teletransporte
+        compacta: c5-CMP-0957
+        core: c6-ES-05671
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica
+        summary: >-
+          Te transportas a un lugar que conozcas dentro de un vecindario o un radio de un kilómetro (lo que sea
+          mayor). Si nunca has estado allí, acción de Esotérica a dificultad 0 con una Complicación Moderada; si no la
+          pagas, llegas [[Aturdido]].
+        advances:
+          - name: Amigos de Bolsillo
+            level: 2
+            effect: >-
+              Sangra 1 dado más por cada personaje dispuesto que te acompañe. Gana la sintonía de Soporte.
+          - name: Estirar
+            level: 3
+            effect: >-
+              El destino puede estar en cualquier lugar de la ciudad o el municipio, o hasta a 100 km.
+          - name: Fácil Viene, Fácil se Va
+            level: 3
+            effect: >-
+              Sangra 1 dado más: la Complicación baja a Menor y, si no la pagas, en vez de llegar Aturdido llegas al
+              lugar conocido más cercano al destino.
+  - name: Taumaturgia
+    lineage: Hechiceros
+    compacta: c5-CMP-0965
+    core: c6-ES-05680
+    spells:
+      - name: Bombardeo
+        compacta: c5-CMP-0967
+        core: c6-ES-05701
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Compartida (Camada de Lyka), Ruina
+        summary: >-
+          Ataque a distancia con Esotérica o Combate a Distancia hasta rango medio, con el elemento que elijas. Gana
+          el Truco *Envolver* (1 acierto), que inflige un efecto según el elemento: fuego, [[Ardiendo]]; hielo,
+          [[Inmovilizado]]; tierra, [[Sangrando]]; electricidad, [[Aturdido]]; oscuridad, [[Confundido]]; luz,
+          [[Exposición]]; aire, [[Ralentizado]]; agua, [[Privado]].
+        advances:
+          - name: Catástrofe
+            level: 2
+            effect: >-
+              Sangra 1 dado más para el Truco *Destrucción* (2 aciertos), un efecto de área hasta rango corto del
+              objetivo: fuego, En Llamas; hielo, Temperatura Extrema (frío); tierra, Temblor; electricidad,
+              Sobreestimulante; oscuridad, Oscuridad; luz, Inquietante; aire, Vertiginoso; agua, Inundación.
+          - name: Torque Elemental
+            level: 3
+            effect: >-
+              Sangra 1 dado para cambiar un efecto de área elemental por otro de esta lista: En Llamas, Oscuridad,
+              Temperatura Extrema, Inundación, Sobreestimulante, Temblor o Hundimiento. Si era natural, vuelve al
+              final de la escena.
+          - name: Absorción
+            level: 4
+            effect: >-
+              Sangra 2 dados para terminar un efecto de área (En Llamas, Oscuridad, Temperatura Extrema, Clima
+              Extremo, Inundación, Sobreestimulante, Temblor o Hundimiento) y ganar tantos dados de maldición como su
+              Complicación (Menor 1, Moderada 2, Mayor 3). Si es mágico, provoca un choque con Esotérica; si es
+              natural, vuelve al final de la escena.
+      - name: Alterar Destino
+        compacta: c5-CMP-0977
+        core: c6-ES-05682
+        cost: Sangrar 1 dado de maldición
+        attunements: Emocional, Mágica
+        summary: >-
+          Descubres una motivación o meta inmediata o a corto plazo de un objetivo a rango medio y puedes cambiarla
+          por otra que encaje en la escena o en tus Aspiraciones a corto plazo (un asesino Hambriento puede pasar a
+          cazar a otro Báthorita que quieras perjudicar, pero no al jefe de la Familia Báthory). Contra sobrenaturales
+          u otros Malditos, choque de tu Empatía contra sus Enigmas.
+        advances:
+          - name: El Peón se Mueve
+            level: 2
+            effect: >-
+              Sangra 1 dado más para dictar una acción que el objetivo debe hacer al instante, nunca autolesiva ni
+              mortal.
+          - name: Robo de Previsión
+            level: 3
+            effect: >-
+              Puedes alterar metas o motivaciones a largo plazo, para ajustarlas a la historia o a tus Aspiraciones a
+              largo plazo.
+          - name: Marioneta en una Cuerda
+            level: 4
+            effect: >-
+              Sangra 2 dados más: la nueva motivación o meta puede ser cualquiera, aunque no tenga que ver con la
+              escena.
+      - name: Armadura Elemental
+        compacta: c5-CMP-0986
+        core: c6-ES-05692
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Compartida (Proscritos, Primordiales)
+        summary: >-
+          Elige un elemento y una armadura: gana la etiqueta Resistencia Elemental durante la escena. Las
+          Complicaciones de las formas naturales de ese elemento bajan un nivel (las Menores se ignoran).
+        advances:
+          - name: Absorber Elemento
+            level: 3
+            effect: >-
+              Cada ataque elemental contra la armadura, sea o no de ese elemento, te da 1 dado de maldición.
+          - name: Reflejar Elemento
+            level: 3
+            effect: >-
+              Mientras dure, sangra 1 dado como acción refleja al ser atacado con ese elemento: el atacante sufre
+              también las heridas y los efectos de estado de ese ataque.
+          - name: Envuelto en Furia
+            level: 4
+            effect: >-
+              Retén 5 dados y elige un elemento: eres inmune a él (sus ataques no te afectan, no pueden comprarte
+              Trucos e ignoras sus Complicaciones y efectos de estado), y quien ataque a rango cercano de ti debe
+              superar una Complicación Moderada o sufre 1 daño. Dura la escena o mientras retengas los dados.
+      - name: Conjurar Diablillo
+        compacta: c5-CMP-0994
+        core: c6-ES-05712
+        cost: Sangrar 1 dado de maldición
+        attunements: Elemental, Liminal, Compartida (Proscritos)
+        summary: >-
+          Creas para la escena un pequeño diablillo elemental con la plantilla Espanto (Engaño y Sabotaje en su
+          reserva principal, evasión en la secundaria) y las cualidades y Poderes Temibles que el Guía Narrativo vea
+          adecuados. Actúa por su cuenta, con actitud positiva hacia ti y tus aliados, y según su naturaleza: los de
+          fuego atacan, los de aire empujan cosas, los de tierra pueden curar.
+        advances:
+          - name: Pequeño Amigo
+            level: 1
+            effect: >-
+              Retén 3 dados más para que dure hasta el final de la sesión; si bajas de ese mínimo, se va.
+          - name: Son Legión
+            level: 2
+            effect: >-
+              Sangra 1 dado más por cada diablillo adicional.
+          - name: Diablillo Mayor
+            level: 3
+            effect: >-
+              Sangra 1 dado más para invocar un diablillo con la plantilla Terror; junto con Son Legión, cada
+              diablillo de plantilla Espanto cuesta 2 dados.
+          - name: Aliado Duradero
+            level: 4
+            effect: >-
+              Retén 5 dados más para que dure hasta el final de la historia; si bajas de ese mínimo, se va.
+      - name: Deformación Temporal
+        compacta: c5-CMP-1003
+        core: c6-ES-05722
+        cost: Sangrar 1 dado de maldición
+        attunements: Mágica, Soporte
+        summary: >-
+          Aceleras a un objetivo a rango corto (tú incluido): Mejora +1 acumulable a su siguiente acción y, si es una
+          acción mixta, usa la reserva más alta en vez de la más baja y la Mejora más alta que tenga.
+        advances:
+          - name: Lento
+            level: 1
+            effect: >-
+              Sangra 1 dado: ataque a distancia con Esotérica a rango corto que, en vez de dañar, inflige
+              [[Ralentizado]] hasta el final de tu próximo turno. El hechizo gana la sintonía de Ruina y pierde la de
+              Soporte.
+          - name: Movimiento Orquestal
+            level: 2
+            effect: >-
+              Sangra 1 dado más por cada objetivo adicional.
+          - name: Burbuja de Tiempo
+            level: 3
+            effect: >-
+              Sangra 1 dado más: los efectos y todos sus avances duran hasta el final de la escena.
+          - name: Legión del Tiempo
+            level: 4
+            effect: >-
+              Sangra 3 dados: creas un efecto de área hasta rango medio donde el tiempo pierde sentido durante la
+              escena; lo de dentro es imperceptible desde fuera y sucede en un instante cuando termina. Entrar o salir
+              pide una acción de movimiento con una Complicación Mayor; si no se paga, inflige [[Mareado]] y
+              [[Exposición]].

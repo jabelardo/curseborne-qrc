@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Section **Hechizos** (`hechizos.html`): the Compacta's 95 Fundamental spells (ch. 5, «Prácticas de Linaje») in
+  their 19 Practices, as on the English site: one table per Practice (cost, attunements, effect, page) and one page
+  per spell (`hechizos/<slug>.html`) with its advances, each with the Entramado it requires. The page also explains
+  Practices, casting and how to read a spell. Rituals are left out, as on the English site.
+- Checked against the Core (ch. 6): the same 95 spells, costs, attunements and advances. The differences found were
+  fixed in the books (compacta-v1.5, core-v1.4) and the site follows them: Infundir Terror and Saboteador Social
+  without «Ruina» and Olor a Peligro with «Hambriento» in the Compacta, Voz Arcóntica with «Hambriento» in both, and
+  Grifo de Poder's advance «Lap it Up», now «Relamerse» in both (Jose; it was «A Lengüetazos» in the Compacta and
+  «Disfrutar» in the Core).
+- **Written by Claude** (to review): the summaries and advance effects, and the page texts (introduction, casting,
+  how to read a spell) in `data/spells.yml`.
+
 - Section **Poderes Temibles** (`poderes-temibles.html`): the Compacta's 47 Dread Powers (ch. 6), 17 Acciones and
   30 Reacciones. The English site has 45: this adds Nepente and Morfina. Each row shows the book's Requisito and
   Heridas lines under the name and its Tipo line in a column; Morfina's Tipo is shortened to fit. The page also

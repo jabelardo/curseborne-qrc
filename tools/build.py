@@ -7,6 +7,7 @@ Needs only PyYAML. docs/ is deleted and written from scratch: don't edit it by h
 missing field, book reference, page, or status effect that a [[link]] points to), nothing is written and the problems are listed.
 The data and the visible strings are Spanish; everything else is English.
 """
+import hashlib
 import html
 import json
 import re
@@ -19,6 +20,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'data'
+
+
+def static_version(name):
+    """A short hash of static/<name>, added to its address (style.css?v=…) so browsers fetch it again when it
+    changes instead of keeping the copy GitHub Pages lets them cache for 10 minutes."""
+    return hashlib.sha256((ROOT / 'static' / name).read_bytes()).hexdigest()[:10]
 OUTPUT = ROOT / 'docs'
 STATUS_GROUPS = ['Combate', 'Social', 'General']   # the Core's tags; General = no tag
 GROUP_TITLES = {'General': 'Generales'}
@@ -133,7 +140,7 @@ def layout(title, body, current='', base='', head=''):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{full_title}</title>
-<link rel="stylesheet" href="{base}style.css">{nl + head if head else ""}
+<link rel="stylesheet" href="{base}style.css?v={static_version("style.css")}">{nl + head if head else ""}
 </head>
 <body>
 <header>
@@ -1030,7 +1037,7 @@ def creation():
     data = html.escape(json.dumps({file: [slug(f['name']) for f in fs] for file, fs in families.items()},
                                   ensure_ascii=False), quote=True)
     head = (f'<style>\n{show} {{ display: block; }}\n{hide_fam} {{ display: none; }}\n</style>\n'
-            f'<script src="creacion.js" data-families="{data}"></script>')
+            f'<script src="creacion.js?v={static_version("creacion.js")}" data-families="{data}"></script>')
     files = {'creacion.html': layout('Creación de personaje', body, 'chargen', head=head)}
     # the former per-Lineage pages (online on 2026-12-05) send to the single page
     for lin in lineages:

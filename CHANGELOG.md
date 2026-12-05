@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fresh styles after each change:** pages ask for `style.css` and `creacion.js` with a version tag
+  (`style.css?v=…`, a hash of the file) that changes when the file does, so browsers don't keep showing the previous
+  stylesheet for the 10 minutes GitHub Pages lets them cache it.
+
 - **Linajes:** a row of buttons at the top of `linajes.html` and of each Lineage's page, like the Lineage row of
   «Creación de personaje»: «Todos» goes to `linajes.html`, each Lineage to its page, and the current page's button is
   marked. It sticks under the menu while the page scrolls; on a narrow screen it scrolls sideways and shows the

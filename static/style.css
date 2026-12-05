@@ -84,6 +84,15 @@ table.cards col.c-level { width: 6.4rem; }
 table.cards col.c-spell-cost { width: 5.9rem; }
 table.cards col.c-practices { width: 13rem; }
 table.cards col.c-family-practices { width: 9.5rem; }
+table.cards col.c-attrs { width: 7.4rem; }
+table.cards col.c-role-attrs { width: 13.5rem; }
+.attrs > span:not(.attr-sep) { display: block; }
+.attrs .attr-sep { display: none; }
+table.cards col.c-secret { width: 10rem; }
+ul.motifs { margin: 0; padding-left: 1.1rem; }
+ul.motifs li { margin: 0.2rem 0; }
+ul.tags { columns: 2 18rem; column-gap: 2rem; padding-left: 1.2rem; }
+ul.tags li { break-inside: avoid; margin: 0.15rem 0; }
 .facts { list-style: none; padding-left: 0; }
 .facts li { margin: 0.15rem 0; }
 tr.sub th { padding-left: 1.4rem; }
@@ -142,6 +151,8 @@ footer {
     table.cards td.num[data-label="Pág."]::before { content: "pág. "; font-weight: normal; }
     table.cards td.num[data-label="Coste"], table.cards td.num[data-label="Entramado"] { position: static; text-align: left; }
     table.cards tr.sub { margin-left: 1.2rem; }
+    .attrs > span:not(.attr-sep) { display: inline; }
+    .attrs .attr-sep { display: inline; }
     table.cards tr.sub th { padding-left: 0; }
     .table-wrap { overflow-x: visible; }
 }

@@ -2,8 +2,9 @@
 # (linajes/<file>.html) with its rules, Families and background, as on the English site.
 #
 # Summaries written by Claude from the Spanish text of the Compacta, checked against the Core (ch. 2 and the Family
-# spreads in books/core/familias/). Each Lineage's Senda (Skills, Attributes), Secret Spells, Motives and Torments are
-# left for the «Creación de personaje» section, as on the English site.
+# spreads in books/core/familias/). Each Lineage's Senda (Skills, Attributes), Secret Spells, Motivos and Torments
+# are shown on its «Creación de personaje» page (creacion/<file>.html, built with character_creation.yml), as on the
+# English site; a Lineage gets that page once it has all of them.
 # Top level:
 #   compacta, core  the chapter's opening (the five Lineages)
 #   intro           what Lineages, Families and the Senda Mayor are (index page)
@@ -19,10 +20,13 @@
 #   urge_label      the column with what resolves the Condena of each Major Path (Pulsión, Hambre…)
 #   families_intro  above the Families table
 #   lineage_path    the first row of the table, for the Lineage as Senda Mayor: compacta, core (its «Senda de Linaje»
-#                   and «Condena»), urge, inheritance
+#                   and «Condena»), urge, inheritance; for character creation also skills (the four Path Skills),
+#                   major and minor (Path Attributes as [Mental, Físico, Social]: 10 and 4 points)
 #   families        listed in Spanish alphabetical order: name, who (one short line), compacta, core (the Family's
 #                   heading), urge, inheritance; the Hechiceros' Families also have `practices` (their Practices come
-#                   from the Family), shown in an extra column
+#                   from the Family), shown in an extra column; for character creation also skills, major,
+#                   minor (as in lineage_path), secret_spells (spells in spells.yml) and motifs (its three Motivos)
+#   torments        for character creation: compacta, core (the «Tormentos» heading), list (name, text)
 #   lore            background bullets, each with the page it comes from (`compacta`, else `core`)
 compacta: text:los Malditos jugables se dividen en cinco Linajes
 core: c2-ES-01068
@@ -147,10 +151,13 @@ lineages:
     families_intro: >-
       Las Familias de los Muertos reúnen a quienes comparten una misma pulsión. Con la Familia como Senda Mayor, su
       pulsión dice cómo resuelves la Condena y ganas su Herencia. Las Habilidades y Atributos de Senda, el Hechizo
-      Secreto y los Motivos de cada Familia están en su página del libro.
+      Secreto y los Motivos de cada Familia están en «Creación de personaje».
     lineage_path:
       compacta: c2-CMP-0042
       core: c2-ES-01163
+      skills: [Empatía, Esotérica, Pilotar, Supervivencia]
+      major: [3, 2, 5]
+      minor: [2, 0, 2]
       urge: >-
         Amplificar cualquier emoción hasta un grado negativo, fomentando un vicio o pecado (codicia con un robo, ira
         con un asesinato, lujuria con una seducción…): [[Agonía]], [[Tedio]], [[Temperamento Alterado]],
@@ -163,6 +170,18 @@ lineages:
         who: Muertos injustamente que regresan con sed de venganza e ira justa.
         compacta: c2-CMP-0089
         core: c2-ES-01214
+        skills: [Atletismo, Combate Cuerpo a Cuerpo, Latrocinio, Persuasión]
+        major: [3, 5, 2]
+        minor: [1, 2, 1]
+        secret_spells: [Enfoque Cinético]
+        motifs:
+          - >-
+            Al lanzar un hechizo de ataque, sangra 1 dado de maldición más para aplicar el efecto también a un segundo
+            objetivo del Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Ruina*, sangra 1 dado de maldición más para ganar [[Revitalizado]].
+          - >-
+            Al lanzar Rompehogares, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Rabia.** Fomentar la rabia, el dolor o la violencia contra sí mismas u otros en la escena: [[Agonía]],
           [[Temperamento Alterado]] o el efecto de área *Pasiones Encendidas*.
@@ -173,6 +192,19 @@ lineages:
         who: Protegen a los necesitados; unidos como una iglesia en torno a «Madre».
         compacta: c2-CMP-0157
         core: c2-ES-01248
+        skills: [Atletismo, Ciencia, Liderazgo, Medicina]
+        major: [4, 2, 4]
+        minor: [3, 0, 1]
+        secret_spells: [Simpatía]
+        motifs:
+          - >-
+            Al lanzar un hechizo que te tiene a ti como objetivo, sangra 1 dado de maldición más para aplicar el
+            efecto a alguien del Área con quien tengas un vínculo, en lugar de a ti.
+          - >-
+            Al lanzar un hechizo con sintonía *Soporte*, sangra 1 dado de maldición más para aplicar el efecto también
+            a un segundo objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar Espacio Tranquilo, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Compasión.** Producir protección, desesperación, compasión o un «amor» asfixiante en sí mismos u otros
           en la escena: [[Confundido]], [[Agotado]] o el efecto de área *Código Social*.
@@ -183,6 +215,19 @@ lineages:
         who: Buscadores de emociones fuertes, de fiesta en fiesta.
         compacta: c2-CMP-0106
         core: c2-ES-01281
+        skills: [Artes, Cultura, Medicina, Persuasión]
+        major: [2, 1, 7]
+        minor: [2, 0, 2]
+        secret_spells: [Tomar el Protagonismo]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para aplicar el efecto
+            también a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar un hechizo con sintonía *Soporte* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Al lanzar Fortaleza Mental, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Alegría.** Causar emociones fuertes, alegría, euforia química o pérdida de control a sí mismos u otros
           en la escena: [[Asombrado]], [[Mareado]] o el efecto de área *Sobreestimulante*.
@@ -193,6 +238,19 @@ lineages:
         who: Aterrorizan a los vivos para darles lecciones; una Familia unida y llena de reglas.
         compacta: c2-CMP-0123
         core: c2-ES-01315
+        skills: [Empatía, Latrocinio, Pilotar, Tecnología]
+        major: [6, 1, 3]
+        minor: [2, 2, 0]
+        secret_spells: [Bastión de Penumbra, Pesadillas]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Ruina*, sangra 1 dado de maldición más para aplicar el efecto de área
+            *Terror* al Área.
+          - >-
+            Al lanzar Muñeca Espeluznante, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para infligir
+            [[Aterrorizado]] a un personaje del Área.
         urge: >-
           **Miedo.** Causar miedo, caos, ansiedad o pánico a sí mismos u otros en la escena: [[Inmovilizado]],
           [[Aterrorizado]] o el efecto de área *Terror*.
@@ -203,6 +261,19 @@ lineages:
         who: Castigan a quienes han quedado sin castigo; pena y justicia poética.
         compacta: c2-CMP-0140
         core: c2-ES-01350
+        skills: [Combate a Distancia, Empatía, Esotérica, Persuasión]
+        major: [2, 3, 5]
+        minor: [2, 1, 1]
+        secret_spells: [Irrealidad]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional* como parte de una acción mixta, ganas Mejora +1 acumulable
+            en la acción.
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para descubrir un secreto de
+            alguien del Área que elijas.
+          - >-
+            Al lanzar Terreno Embrujado, cada avance que pide retener dados de maldición pide 1 dado retenido menos.
         urge: >-
           **Pena.** Inculcar culpa, pena, vergüenza o humillación a sí mismas u otros en la escena: [[Abatido]],
           [[Cargado de Culpa]] o el efecto de área *Sobreestimulante*.
@@ -214,6 +285,20 @@ lineages:
         who: Terminan con las vidas que se alargan sin merecerlo; organizados como una empresa.
         compacta: c2-CMP-0174
         core: c2-ES-01384
+        skills: [Combate a Distancia, Combate Cuerpo a Cuerpo, Enigmas, Medicina]
+        major: [4, 5, 1]
+        minor: [0, 2, 2]
+        secret_spells: [Puntería Superna]
+        motifs:
+          - >-
+            Al lanzar un hechizo de ataque, sangra 1 dado de maldición más para infligir al objetivo 1 herida que
+            ignora cualquier etiqueta de armadura.
+          - >-
+            Al lanzar un hechizo con sintonía *Mágica* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Puedes comprar Trucos de Combate Cuerpo a Cuerpo en los hechizos que atacan a distancia, incluido *Puerta
+            de la Muerte*.
         urge: >-
           **Fatalismo.** Fomentar la quietud, el pesimismo, el nihilismo o la fatalidad en sí mismos u otros en la
           escena: [[Tedio]], [[Aturdido]] o el efecto de área *Inquietante*.
@@ -221,6 +306,25 @@ lineages:
           En todos tus ataques de Combate Cuerpo a Cuerpo tienes el Truco *Puerta de la Muerte* (1 acierto): el
           objetivo gana [[Toxina de Acción Lenta]], que solo puede tratarse con magia, y si no paga la Complicación
           se inflige 1 herida cada vez que actúa después.
+    torments:
+      compacta: c2-CMP-0060
+      core: c2-ES-01185
+      list:
+        - name: Anhelo Corpóreo
+          text: >-
+            Te abruma el deseo de poseer a alguien o algo: casi siempre una nueva forma humana, a veces algo más
+            vergonzoso (el perro muerto del vecino, una rata del metro), dejando tu cuerpo insensible en el suelo. Solo
+            puedes poseer un cadáver cercano, salvo con el hechizo Muñeca Espeluznante, y salir así del cuerpo no
+            sangra el dado de maldición habitual.
+        - name: Anhelo de Vida
+          text: >-
+            Te aterra que los vivos te dejen atrás. Al sucumbir, debes hacerte lo más memorable posible para quienes te
+            importan, desde notas de amor abrumadoras en lugares inusuales hasta un embrujo en toda regla.
+        - name: Repetir el Ciclo
+          text: >-
+            Una compulsión te obliga a repetir con una nueva víctima el ciclo que te llevó a la muerte: quien murió en
+            un tiroteo amenaza a alguien con un arma y dispara una salva; quien murió atropellado emborracha a alguien
+            antes de que conduzca o lo empuja al tráfico.
     lore:
       - compacta: text:con asuntos pendientes, y regresan como fantasmas
         text: >-
@@ -387,10 +491,13 @@ lineages:
     families_intro: >-
       Las Familias de los Hambrientos están unidas por maldiciones que las obligan a consumir de formas antinaturales.
       Con la Familia como Senda Mayor, su hambre dice qué consumes para resolver la Condena y ganas su Herencia. Las
-      Habilidades y Atributos de Senda, el Hechizo Secreto y los Motivos de cada Familia están en su página del libro.
+      Habilidades y Atributos de Senda, el Hechizo Secreto y los Motivos de cada Familia están en «Creación de personaje».
     lineage_path:
       compacta: c2-CMP-0229
       core: c2-ES-01557
+      skills: [Combate Cuerpo a Cuerpo, Empatía, Latrocinio, Persuasión]
+      major: [2, 4, 4]
+      minor: [0, 3, 1]
       urge: >-
         Una cantidad excesiva de sangre: tiras como para la sed de sangre, pero tus víctimas ganan [[Herida Agravada]];
         una segunda alimentación del mismo objetivo le inflige [[Herido de Muerte]].
@@ -404,6 +511,18 @@ lineages:
         who: Magos y científicos que beben recuerdos para acumular secretos y saber oculto.
         compacta: c2-CMP-0286
         core: c2-ES-01622
+        skills: [Ciencia, Cultura, Enigmas, Latrocinio]
+        major: [6, 2, 2]
+        minor: [2, 0, 2]
+        secret_spells: [Paisaje de Memoria]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para ganar [[Inspirado]].
+          - >-
+            Al lanzar Abrazado por la Oscuridad, cada avance que pide retener o sangrar dados de maldición pide 1
+            menos.
+          - >-
+            Al lanzar Tabula Rasa, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Recuerdos humanos.** Enigmas + Ingenio o Ciencia + Manipulación contra su Integridad. Truco *Robar
           Recuerdos* (1 acierto): si la víctima está involucrada en una investigación, obtienes una pieza de evidencia
@@ -416,6 +535,19 @@ lineages:
         who: Nobles del lujo, las artes y la pompa que se bañan en la sangre de sus víctimas.
         compacta: c2-CMP-0355
         core: c2-ES-01654
+        skills: [Artes, Combate Cuerpo a Cuerpo, Cultura, Pilotar]
+        major: [4, 2, 4]
+        minor: [1, 2, 1]
+        secret_spells: [Rugido del Depredador]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para que las heridas que
+            inflige tengan la etiqueta *Hiriente*.
+          - >-
+            Al lanzar un hechizo con sintonía *Mágica*, sangra 1 dado de maldición más para aplicar el efecto de área
+            *Inquietante* al Área.
+          - >-
+            Al lanzar Ofrenda de Sangre, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Bañarse en sangre.** Cubrir la mayor parte del cuerpo de sangre humana fresca y sin estropear, que absorbes
           al final de la escena; las víctimas sufren [[Sangrando]]. Ataque melé contra su Defensa o Integridad. Truco
@@ -428,6 +560,19 @@ lineages:
         who: Se alimentan de emociones extremas; una banda de moteros que rechaza la aristocracia.
         compacta: c2-CMP-0303
         core: c2-ES-01689
+        skills: [Combate Cuerpo a Cuerpo, Empatía, Supervivencia, Tecnología]
+        major: [3, 4, 3]
+        minor: [0, 1, 3]
+        secret_spells: [Rompehogares]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para aplicar el efecto
+            también a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para infligir [[Reputación
+            Destruida]] al objetivo.
+          - >-
+            Al lanzar Infundir Terror, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Emociones intensificadas.** El objetivo debe sufrir una emoción fuerte (por un efecto de estado o por estar
           en un efecto de área apropiado). Persuasión + Manipulación contra su Integridad. Truco *Beber Emociones* (1
@@ -439,6 +584,19 @@ lineages:
         who: Nigromantes que devoran fantasmas; un templo regido por el «código mortis».
         compacta: c2-CMP-0320
         core: c2-ES-01723
+        skills: [Esotérica, Medicina, Persuasión, Pilotar]
+        major: [5, 3, 2]
+        minor: [3, 0, 1]
+        secret_spells: [Comulgar, Tentación Prohibida]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            El daño de tus hechizos Elementales tiene siempre la etiqueta *Trascendente*: alcanza a los adversarios
+            incorpóreos.
+          - >-
+            Al lanzar Humores Viles, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Fantasmas.** Tradicionalmente espectros, en rango cercano y que puedas percibir. Esotérica + Resolución
           contra su Defensa o Integridad. Truco *Consumo de Fantasmas* (1 acierto): consumes 1 herida del fantasma, que
@@ -452,6 +610,20 @@ lineages:
         who: La realeza de los Hambrientos; dominan a todos y comen el corazón de quien se les resiste.
         compacta: c2-CMP-0337
         core: c2-ES-01755
+        skills: [Atletismo, Cultura, Liderazgo, Persuasión]
+        major: [2, 2, 6]
+        minor: [0, 2, 2]
+        secret_spells: [Sentidos Compartidos]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, tienes acceso al Truco *Impresión* (1 acierto: el objetivo
+            gana [[Asombrado]]). Si el hechizo no pide tirada, ganas su efecto gratis; si no tiene objetivo (p. ej.,
+            Forma Mutable), tu nueva forma asombra al primer personaje ajeno al Círculo que te vea.
+          - >-
+            Al lanzar Mandato Nefasto, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Corazones humanos.** La víctima ya debe estar muerta, [[Fuera de Combate]], [[Herido de Muerte]] o
           [[Agarrado]]; si lucha, Medicina + Vigor o Destreza contra su Defensa. Truco *Devorador de Corazones* (1
@@ -465,6 +637,19 @@ lineages:
         who: Caníbales que devoran carne al servicio del bien ético; una fe llena de herejías.
         compacta: c2-CMP-0372
         core: c2-ES-01788
+        skills: [Atletismo, Combate a Distancia, Empatía, Supervivencia]
+        major: [2, 5, 3]
+        minor: [0, 2, 2]
+        secret_spells: [Provocación]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para aplicar el efecto de
+            área *Pasiones Encendidas* al Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica* sobre un objetivo, sangra 1 dado de maldición más para
+            infligirle [[Reputación Destruida]].
+          - >-
+            Al lanzar Flujo Vital, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Carne humana.** La víctima ya debe estar muerta, [[Fuera de Combate]], [[Herido de Muerte]] o [[Agarrado]],
           y sufre [[Herida Agravada]]. Combate Cuerpo a Cuerpo + Vigor contra su Defensa. Truco *Devorador de Carne* (1
@@ -477,6 +662,20 @@ lineages:
         who: Infernalistas que beben almas y empuñan las llamas del infierno.
         compacta: c2-CMP-0389
         core: c2-ES-01823
+        skills: [Artes, Combate a Distancia, Combate Cuerpo a Cuerpo, Esotérica]
+        major: [3, 6, 1]
+        minor: [2, 1, 1]
+        secret_spells: [Halo Ardiente]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para aplicar el efecto también
+            a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica*, puedes aplicar la etiqueta *Ígnea*. Si el hechizo no pide
+            tirada, puedes en su lugar sangrar 1 dado de maldición para aplicar el efecto de área *En llamas*,
+            empezando en Menor.
+          - >-
+            Al lanzar Depredador Personal, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Almas humanas.** Contacto físico con un objetivo que no esté desalmado. Esotérica + Ingenio contra su
           Integridad. Truco *Ladrón de Almas* (1 acierto): ganas a la víctima como vínculo de nivel 1 (presa) y ella a ti
@@ -485,6 +684,23 @@ lineages:
           Cuando atacas para proteger a alguien con quien tienes un vínculo positivo, tus ataques ganan la etiqueta
           *Ígnea*. La Complicación que sufres del efecto de área *En llamas* es siempre Menor, sea cual sea su gravedad.
           Tu perdición nunca puede ser el fuego.
+    torments:
+      compacta: c2-CMP-0257
+      core: c2-ES-01584
+      list:
+        - name: Desconexión No Muerta
+          text: >-
+            Al hacer una acción de Empatía o de influencia sobre un personaje hacia el que tu actitud es neutral (0),
+            sufres +1 a la dificultad.
+        - name: Hambre Ilimitada
+          text: >-
+            Al sucumbir, eres más voraz que los demás Hambrientos: al llegar a 0 dados de maldición debes saciar el
+            hambre de tu Senda Mayor y también tu sed de sangre, aunque ya la hayas saciado en esta sesión. Esa sed no
+            se sacia como parte del hambre (por ejemplo, drenando la sangre de un corazón y comiéndolo después).
+        - name: Tomar lo que Es Mío
+          text: >-
+            Todo es tuyo. Al sucumbir, crees que no hay artículo, bien o servicio que no puedas tener: exiges la
+            atención y el servicio de los demás y tomas lo que crees que debería ser tuyo.
     lore:
       - compacta: text:dominar el estado mental
         text: >-
@@ -645,10 +861,13 @@ lineages:
       Las Familias de los Proscritos descienden de un exiliado expulsado de un Afuera, o lo veneran. Con la Familia como
       Senda Mayor, su exilio marca el efecto que sufren los testigos de tu Condena y la penitencia que la resuelve, y
       ganas su Herencia. Las Habilidades y Atributos de Senda, los Hechizos Secretos y los Motivos de cada Familia están
-      en su página del libro.
+      en «Creación de personaje».
     lineage_path:
       compacta: c2-CMP-0432
       core: c2-ES-01958
+      skills: [Artes, Atletismo, Esotérica, Liderazgo]
+      major: [3, 5, 2]
+      minor: [0, 1, 3]
       urge: >-
         Los testigos ganan [[Abatido]]. Actúas para fortalecer los lazos de una comunidad, como convencer a sus miembros
         más ricos de invertir en un proyecto juvenil o pactar la paz entre pandillas en guerra.
@@ -661,6 +880,20 @@ lineages:
         who: Seres divinos hechos para la guerra; una milicia rígida contra las intrusiones del Afuera.
         compacta: c2-CMP-0480
         core: c2-ES-02010
+        skills: [Combate a Distancia, Combate Cuerpo a Cuerpo, Persuasión, Tecnología]
+        major: [1, 7, 2]
+        minor: [1, 3, 0]
+        secret_spells: [Piel Impenetrable]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para aplicar el efecto también
+            a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más y tu siguiente acción
+            defensiva de la escena gana Mejora +2.
+          - >-
+            Al lanzar Corazón a Prueba de Balas, cada avance que pide retener o sangrar dados de maldición pide 1
+            menos.
         urge: >-
           **Humillar a un monstruo.** Los testigos ganan [[Temperamento Alterado]]. Humillas, de la forma que sea, a una
           persona o grupo que somete a otros más débiles; funciona mejor si hay testigos.
@@ -672,6 +905,18 @@ lineages:
         who: Ven en la naturaleza desatada lo más sagrado; crean parques y preservan especies raras.
         compacta: c2-CMP-0514
         core: c2-ES-02043
+        skills: [Ciencia, Combate Cuerpo a Cuerpo, Medicina, Supervivencia]
+        major: [4, 3, 3]
+        minor: [1, 2, 1]
+        secret_spells: [Fotosentidos]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, sangra 1 dado de maldición más para ganar [[Revitalizado]].
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para animar una planta cercana
+            con una Plantilla Espanto; la controla el Guía Narrativo, pero es amistosa contigo.
+          - >-
+            Al lanzar Capa Elemental, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Brindar santuario.** Los testigos ganan [[Confundido]]. Das santuario, en un territorio que controlas, a una
           persona, un grupo de personas o un animal amenazados.
@@ -683,6 +928,19 @@ lineages:
         who: Fáusticos que pactan con quienes son más débiles y cumplen lo acordado a toda costa.
         compacta: c2-CMP-0531
         core: c2-ES-02078
+        skills: [Combate a Distancia, Empatía, Liderazgo, Supervivencia]
+        major: [3, 1, 6]
+        minor: [0, 2, 2]
+        secret_spells: [Cosas Ocultas, Recrecimiento]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, formas un vínculo nuevo con su objetivo; si ya tenías uno,
+            subes o bajas su nivel en 1.
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para aplicar el efecto también
+            a un segundo objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar Trato del Diablo, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Satisfacer gratis una demanda contratada.** Los testigos ganan [[Privado]]. Cumples sin cobrar una demanda
           contratada para una persona o grupo necesitado.
@@ -695,6 +953,18 @@ lineages:
         who: Acaparan riqueza, influencia y estatus para abrirse paso de vuelta a los Afueras.
         compacta: c2-CMP-0548
         core: c2-ES-02111
+        skills: [Artes, Empatía, Latrocinio, Persuasión]
+        major: [1, 2, 7]
+        minor: [0, 0, 4]
+        secret_spells: [Doble de Cuerpo, Transmutación]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, sangra 1 dado de maldición más para infligir [[Mala
+            Suerte]] a un personaje o adversario del Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para ganar [[Revitalizado]].
+          - >-
+            Al lanzar Contrato de Alma, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Sacrificar una riqueza considerable.** Los testigos ganan [[Cargado de Culpa]]. Sacrificas una parte
           importante de tu riqueza, recursos o materiales por una persona o grupo sin vínculo contigo.
@@ -706,6 +976,19 @@ lineages:
         who: Ángeles caídos, maestros de las rutas ocultas a cielos e infiernos; una gran familia.
         compacta: c2-CMP-0565
         core: c2-ES-02149
+        skills: [Atletismo, Cultura, Persuasión, Pilotar]
+        major: [6, 1, 3]
+        minor: [3, 1, 0]
+        secret_spells: [Portal]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para moverte en el acto un
+            rango de distancia en cualquier dirección.
+          - >-
+            Al lanzar un hechizo con sintonía *Física* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Al lanzar Función Ejecutiva, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Revelar secretos.** Los testigos ganan [[Asombrado]]. Revelas un secreto o un crimen oculto a otra persona o
           grupo y te aseguras de que lo entiendan.
@@ -718,6 +1001,21 @@ lineages:
         who: Antiguos humanos que se transformaron en algo «mejor»; estudian tiempo, carne y almas.
         compacta: c2-CMP-0497
         core: c2-ES-02182
+        skills: [Cultura, Enigmas, Medicina, Supervivencia]
+        major: [5, 2, 3]
+        minor: [2, 0, 2]
+        secret_spells: [Envenenar]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para ganar en el acto una
+            pieza de evidencia con 2 etiquetas a tu elección.
+          - >-
+            Al lanzar un hechizo con sintonía *Física*, sangra 1 dado de maldición más para manifestar un aspecto
+            físico de tu estado liminal (alas, ojos de más, garras…) que da Mejora +1 acumulable a las acciones
+            apropiadas durante el resto de la escena.
+          - >-
+            Al lanzar Constructo de Asistencia, cada avance que pide retener o sangrar dados de maldición pide 1
+            menos.
         urge: >-
           **Brindar cuidados.** Los testigos ganan [[Aterrorizado]]. Cuidas de una persona o grupo que sufre un
           padecimiento médico o psicológico.
@@ -726,6 +1024,24 @@ lineages:
           (Mejora +2 acumulable a tareas relacionadas, 2 etiquetas; cuenta como posesión para hechizos y Bazas). Una nueva
           reabsorbe la anterior. Si la pierdes, es polvo al final de la escena, ganas [[Drenado]] y puedes crear otra en
           la siguiente.
+    torments:
+      compacta: c2-CMP-0450
+      core: c2-ES-01981
+      list:
+        - name: Como Moscas a la Mierda
+          text: >-
+            Al ceder, aparece en el Área un adversario con plantilla Escalofrío que elige el Guía Narrativo (un
+            cultista, un gusano parasitario, una bestia cazadora, un diablillo, un venador…). No tiene por qué darse a
+            conocer ni ser amistoso.
+        - name: Demostración de Fuerza
+          text: >-
+            Al ceder, debes resolver tus problemas con los efectos más fuertes que tengas, aunque no sean la
+            herramienta adecuada, y sobre todo si causan daños colaterales o son una exageración. Esos efectos no
+            deben pedir sangrar dados de maldición.
+        - name: Pensamientos Elevados
+          text: >-
+            Al sucumbir, solo piensas en ti: ignoras las obligaciones sociales y tratas a tus amigos y familiares como
+            basura, sobre todo si en ese momento necesitas trabajar con tu familia.
     lore:
       - compacta: text:desterrados de reinos y dimensiones del Afuera
         text: >-
@@ -891,11 +1207,14 @@ lineages:
     families_intro: >-
       Las Familias Primordiales se eligen a un nivel instintivo y unen al futuro Primordial a un animal antes incluso de
       que conozca su maldición. Con la Familia como Senda Mayor, su impulso marca tu Condena y ganas su Herencia. Sus
-      seis cambios de forma salvaje, sus Habilidades y Atributos de Senda, sus Hechizos Secretos y sus Motivos están
-      en el libro.
+      seis cambios de forma salvaje están en el libro; sus Habilidades y Atributos de Senda, sus Hechizos Secretos y
+      sus Motivos, en «Creación de personaje».
     lineage_path:
       compacta: c2-CMP-0616
       core: c2-ES-02380
+      skills: [Atletismo, Ciencia, Combate Cuerpo a Cuerpo, Supervivencia]
+      major: [2, 6, 2]
+      minor: [0, 3, 1]
       urge: >-
         **Destrucción.** Imponer [[Herido de Muerte]] (o reducir sus heridas a 0) a una víctima capaz de contraatacar.
         Forma: criatura proteica cuyo tamaño, forma, elementos, garras y dientes cambian rápidamente.
@@ -908,6 +1227,18 @@ lineages:
         who: Hombres lobo y elementales del trueno que defienden a su gente y su territorio.
         compacta: c2-CMP-0681
         core: c2-ES-02431
+        skills: [Atletismo, Combate Cuerpo a Cuerpo, Empatía, Medicina]
+        major: [2, 5, 3]
+        minor: [0, 3, 1]
+        secret_spells: [Bombardeo]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, puedes comprar el Truco *Onda Expansiva* por 1 acierto.
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, sangra 1 dado de maldición más para que todos tus ataques
+            mundanos tengan la etiqueta Elemental (electricidad) durante el resto de la escena.
+          - >-
+            Al lanzar Rugido del Depredador, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Dominio.** Imponer al menos 1 herida y [[Sangrando]] a una víctima capaz de contraatacar. Forma:
           monstruosidad peluda de enormes mandíbulas, con electricidad crepitando en el pelaje y truenos al moverse.
@@ -918,6 +1249,19 @@ lineages:
         who: Felinos del ácido que buscan la satisfacción en el lujo y en la caída de sus enemigos.
         compacta: c2-CMP-0749
         core: c2-ES-02468
+        skills: [Artes, Cultura, Empatía, Persuasión]
+        major: [2, 2, 6]
+        minor: [1, 1, 2]
+        secret_spells: [Sobrecarga]
+        motifs:
+          - >-
+            Al hacer un ataque modificado por un hechizo, sangra 1 dado de maldición más para infligir [[Asombrado]]
+            al objetivo.
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para infligir [[Abatido]] al
+            objetivo.
+          - >-
+            Al lanzar Lengua de Plata, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Satisfacción.** Imponer al menos 1 herida y [[Pérdida]] a una víctima capaz de contraatacar. Forma: felino
           descomunal y furioso, con ácido goteando de las mandíbulas, el pelaje y las garras.
@@ -929,6 +1273,19 @@ lineages:
         who: Monstruos que experimentaron consigo mismos; académicos de la evolución forzada.
         compacta: c2-CMP-0698
         core: c2-ES-02503
+        skills: [Ciencia, Enigmas, Liderazgo, Pilotar]
+        major: [6, 2, 2]
+        minor: [2, 2, 0]
+        secret_spells: [Humores Viles]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para aplicar el efecto de área
+            *Temblor* al Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, sangra 1 dado de maldición más para que todos tus ataques
+            mundanos tengan la etiqueta *Ígnea* durante el resto de la escena.
+          - >-
+            Al lanzar Irrealidad, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Evolución.** Imponer al menos 1 herida y [[Asombrado]] a una víctima capaz de contraatacar. Forma: mutante
           musculoso y deforme, de extremidades anormales, con el cráneo y los ojos encendidos de fuego prometeico.
@@ -940,6 +1297,19 @@ lineages:
         who: Hombres araña de la oscuridad que acumulan secretos; organizados como un cártel.
         compacta: c2-CMP-0664
         core: c2-ES-02538
+        skills: [Artes, Enigmas, Latrocinio, Tecnología]
+        major: [5, 2, 3]
+        minor: [2, 2, 0]
+        secret_spells: [Camuflaje, Visión Tenebrosa]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Después de lanzar un hechizo con sintonía *Física*, puedes moverte de forma refleja hasta dos rangos de
+            distancia si terminas a cubierto.
+          - >-
+            Al lanzar Cosas Ocultas, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Secretos.** Imponer al menos 1 herida e [[Inmovilizado]] a una víctima capaz de contraatacar. Forma:
           arácnido erizado de cien extremidades y mandíbulas rechinantes, que suelta arañas y esparce oscuridad.
@@ -951,6 +1321,18 @@ lineages:
         who: Sectarios anfibios del Leviatán; acechadores, espías e intermediarios silenciosos.
         compacta: c2-CMP-0732
         core: c2-ES-02573
+        skills: [Atletismo, Combate a Distancia, Esotérica, Latrocinio]
+        major: [4, 2, 4]
+        minor: [3, 0, 1]
+        secret_spells: [Movimiento Fluido]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para aplicar el efecto de área
+            *Inquietante* al Área.
+          - >-
+            Al lanzar un hechizo sobre un enemigo, sangra 1 dado de maldición más para infligirle [[Privado]].
+          - >-
+            Al lanzar Pesadillas, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Miedo.** Imponer al menos 1 herida y [[Aterrorizado]] a una víctima capaz de contraatacar. Forma: criatura
           primitiva, húmeda y con tentáculos, de ojos pesados, boca ancha y dientes de aguja.
@@ -963,6 +1345,19 @@ lineages:
         who: La Familia más antigua, de reptiles y aves; protegen el mundo de las brechas al Afuera.
         compacta: c2-CMP-0715
         core: c2-ES-02608
+        skills: [Empatía, Esotérica, Liderazgo, Supervivencia]
+        major: [4, 4, 2]
+        minor: [1, 0, 3]
+        secret_spells: [Depredador Personal]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para aplicar el efecto de
+            área *Sobreestimulante* al Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica*, sangra 1 dado de maldición más para aplicar el efecto
+            también a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar Fuerza de la Naturaleza, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Legado.** Imponer al menos 1 herida y [[Herida Agravada]] a una víctima capaz de contraatacar. Forma:
           gigante alado y dracónico, con magia liminal radiante filtrándose por las grietas de sus escamas metálicas.
@@ -970,6 +1365,23 @@ lineages:
           Una vez por sesión, como acción simple, robas una maldición a alguien en la escena y ganas dados de maldición
           hasta tu Entramado; si la víctima es sobrenatural, provoca un choque de acción de Esotérica contra su
           Integridad. Además, ganas una Mejora +1 en Combate Cuerpo a Cuerpo dentro de las liminalidades.
+    torments:
+      compacta: c2-CMP-0634
+      core: c2-ES-02402
+      list:
+        - name: Colores de Depredador
+          text: >-
+            Cuando pareces débil (una acción fallida, recibir daño, una Complicación sin resolver o simplemente la
+            interpretación), puedes activarlo: atacas salvajemente, de palabra o de obra, sobre todo a quienes tengas
+            cerca.
+        - name: Furia Elemental
+          text: >-
+            En combate puedes activarlo: te centras en el objetivo más grande y mortal del Área y no ayudas ni tratas
+            con tus aliados, salvo si se interponen, y entonces les das órdenes bruscas o los apartas de un empujón.
+        - name: Proteus Perdura
+          text: >-
+            Puedes dejar que el Guía Narrativo elija tus 2 cambios de Linaje y tus 2 cambios de Familia de la forma
+            salvaje. Puedes cambiar su elección como siempre, sangrando 1 dado de maldición con una acción refleja.
     lore:
       - compacta: text:alterados por maldiciones bestiales
         text: >-
@@ -1117,10 +1529,13 @@ lineages:
       Cada Familia tiene acceso inicial a tres Invocaciones (sus Prácticas, en la tabla). Puedes aprender hechizos de
       cualquier Invocación, pero para los de las que tu Familia no enseña necesitas a alguien que te los enseñe. Con la
       Familia como Senda Mayor, su sacrificio resuelve tu Condena y ganas su Herencia. Las Habilidades y Atributos de
-      Senda, el Hechizo Secreto y los Motivos de cada Familia están en su página del libro.
+      Senda, el Hechizo Secreto y los Motivos de cada Familia están en «Creación de personaje».
     lineage_path:
       compacta: c2-CMP-0784
       core: c2-ES-02759
+      skills: [Artes, Ciencia, Enigmas, Esotérica]
+      major: [7, 1, 2]
+      minor: [3, 1, 0]
       urge: >-
         **Energía, recursos, tiempo.** El sacrificio suele producir [[Privado]], [[Reputación Destruida]], [[Agotado]] o
         [[Ralentizado]], o 1 herida.
@@ -1133,6 +1548,19 @@ lineages:
         who: Aspiran a un conocimiento casi omnisciente de su campo; la información es su moneda.
         compacta: c2-CMP-0854
         core: c2-ES-02838
+        skills: [Cultura, Enigmas, Esotérica, Latrocinio]
+        major: [6, 2, 2]
+        minor: [3, 0, 1]
+        secret_spells: [Tabula Rasa]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica*, sangra 1 dado de maldición más para descubrir un secreto de
+            alguien del Área que elijas.
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, si retienes al menos 2 dados de maldición, localizas la
+            puerta más cercana a una liminalidad.
+          - >-
+            Al lanzar Telequinesis, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Conocimiento, secretos, cordura.** El sacrificio suele producir [[Confundido]], [[Privado]], [[Drenado]] o
           [[Aterrorizado]].
@@ -1145,6 +1573,18 @@ lineages:
         who: Druidas de sacrificios de sangre que manipulan la vida, la muerte y la naturaleza.
         compacta: c2-CMP-0926
         core: c2-ES-02873
+        skills: [Atletismo, Empatía, Medicina, Supervivencia]
+        major: [4, 5, 1]
+        minor: [2, 2, 0]
+        secret_spells: [Ofrenda de Sangre]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Mágica*, puedes subir 1 paso el vínculo de un objetivo contigo.
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica*, sangra 1 dado de maldición más para infligir [[Sangrando]] a
+            tu objetivo.
+          - >-
+            Al lanzar Proliferar, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Muerte, salud, vida.** El sacrificio suele producir [[Sangrando]], [[Privado]] o [[Drenado]], o 1 herida.
         inheritance: >-
@@ -1155,6 +1595,19 @@ lineages:
         who: Rehúyen la jerarquía y la Familia formal; usan la magia para resolver problemas reales.
         compacta: c2-CMP-0944
         core: c2-ES-02911
+        skills: [Combate Cuerpo a Cuerpo, Medicina, Supervivencia, Tecnología]
+        major: [5, 4, 1]
+        minor: [2, 2, 0]
+        secret_spells: [A Través del Tiempo]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Liminal*, sangra 1 dado de maldición más para aplicar el efecto también
+            a otro objetivo del Área con quien tengas un vínculo.
+          - >-
+            Al lanzar un hechizo con sintonía *Psíquica*, sangra 1 dado de maldición más para localizar en el Área un
+            objeto o una persona de quien digas el tipo o el nombre (un arma, unas llaves…).
+          - >-
+            Al lanzar Prestigio, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Arte, creaciones, recuerdos.** El sacrificio suele producir [[Privado]], [[Tedio]] o [[Mala Suerte]].
         inheritance: >-
@@ -1166,6 +1619,19 @@ lineages:
         who: Crean maldiciones a cambio de estatus; una gran Familia de celebridades con dinero y fama.
         compacta: c2-CMP-0908
         core: c2-ES-02950
+        skills: [Artes, Cultura, Liderazgo, Persuasión]
+        major: [2, 2, 6]
+        minor: [2, 0, 2]
+        secret_spells: [Líder de Manada]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para conocer los vínculos de
+            un personaje del Área.
+          - >-
+            Al lanzar un hechizo con sintonía *Mágica*, sangra 1 dado de maldición más para aplicar al Área el efecto
+            de área *Código Social*, con el código que elijas.
+          - >-
+            Al lanzar Alterar Destino, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Anonimato, integridad, respeto.** El sacrificio suele producir [[Abatido]], [[Privado]] o [[Reputación
           Destruida]].
@@ -1178,6 +1644,18 @@ lineages:
         who: Comercian con información sobre personas; rastrean, localizan o traen a quien sea.
         compacta: c2-CMP-0890
         core: c2-ES-02985
+        skills: [Cultura, Empatía, Enigmas, Tecnología]
+        major: [3, 2, 5]
+        minor: [1, 1, 2]
+        secret_spells: [Espacio Tranquilo]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Elemental*, sangra 1 dado de maldición más para infligir [[Favor
+            Inesperado]] a un objetivo del Área, contigo como objetivo del efecto.
+          - >-
+            Al lanzar un hechizo con sintonía *Soporte*, puedes comprar el Truco *Onda Expansiva* por 1 acierto.
+          - >-
+            Al lanzar Drenar Cualidad, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Vínculos, conexiones, confianza.** El sacrificio suele producir [[Privado]], [[Favor Inesperado]] (hacia
           el contacto quemado) o [[Poco Fiable]].
@@ -1190,6 +1668,19 @@ lineages:
         who: Cambiaron su identidad por poder; criminales, mercenarios, gánsteres y asesinos.
         compacta: c2-CMP-0872
         core: c2-ES-03020
+        skills: [Combate a Distancia, Esotérica, Latrocinio, Pilotar]
+        major: [3, 3, 4]
+        minor: [1, 2, 1]
+        secret_spells: [Como Humo]
+        motifs:
+          - >-
+            Al lanzar un hechizo con sintonía *Emocional*, sangra 1 dado de maldición más para infligir
+            [[Inmovilizado]] a un objetivo de la escena.
+          - >-
+            Al lanzar un hechizo con sintonía *Mágica* como parte de una acción mixta, ganas Mejora +1 acumulable en
+            la acción.
+          - >-
+            Al lanzar Transmutación, cada avance que pide retener o sangrar dados de maldición pide 1 menos.
         urge: >-
           **Lesión personal, seguridad, protección.** El sacrificio suele producir [[Agonía]], [[Privado]] o
           [[Aturdido]], o 1 herida.
@@ -1198,6 +1689,23 @@ lineages:
           disfrazado; si alguien ve a través del disfraz con magia, la Ventaja Social +1 se aplica en la acción
           defensiva de choque. Puedes adoptar un disfraz así una vez por sesión, y el anterior se quema.
         practices: [Adquisición, Ilusión, Taumaturgia]
+    torments:
+      compacta: c2-CMP-0801
+      core: c2-ES-02780
+      list:
+        - name: Hibris Desenfrenada
+          text: >-
+            Al sucumbir, te asalta el impulso de intentar lo que no deberías, desde burlarte de seres increíblemente
+            poderosos hasta robar artefactos de valor incalculable a plena vista. El Guía Narrativo puede tentarte con
+            ideas terribles que ahora mismo suenan geniales.
+        - name: La Curiosidad Mata
+          text: >-
+            Al ceder, solo puedes hacer acciones que te hundan en una situación peligrosa para aprender algo nuevo,
+            sin atender a amigos, enemigos ni consecuencias. Conseguirlo tampoco te hará feliz.
+        - name: Ligado a la Maldición
+          text: >-
+            Al sucumbir, ganas [[Mala Suerte]]. Si ya lo tienes, su Complicación sube a Moderada, y si ya es Moderada,
+            a Mayor.
     lore:
       - compacta: text:jugaron con las maldiciones y sobrevivieron
         text: >-

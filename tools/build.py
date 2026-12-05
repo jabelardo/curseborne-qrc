@@ -49,6 +49,7 @@ TRICKS = load('tricks.yml')
 DREAD = load('dread_powers.yml')
 SPELLS = load('spells.yml')
 LINEAGES = load('lineages.yml')
+CREATION = load('character_creation.yml')
 
 
 def page_ref(entry, where):
@@ -355,6 +356,21 @@ def spell_page(s, practice):
     return layout(s['name'], body, 'spells', base)
 
 
+def spell_row(s, base, where, row_id=None, note=''):
+    """A spell's row in a spells table, its name linked to its own page."""
+    id_attr = f' id="{row_id}"' if row_id else ''
+    small = f'<br><small>{note}</small>' if note else ''
+    return (f'<tr{id_attr}><th scope="row"><a href="{base}hechizos/{slug(s["name"])}.html">{html.escape(s["name"])}</a>{small}</th>'
+            f'<td data-label="Coste">{html.escape(short_cost(s["cost"]))}</td>'
+            f'<td data-label="Sintonías">{html.escape(s["attunements"])}</td>'
+            f'<td data-label="Efecto">{render(s["summary"], base, where)}</td>'
+            f'<td class="num" data-label="Pág.">{page_ref(s, where)}</td></tr>')
+
+
+SPELLS_HEAD = '''<colgroup><col class="c-name"><col class="c-spell-cost"><col class="c-att"><col><col class="c-page"></colgroup>
+<thead><tr><th>Hechizo</th><th>Coste</th><th>Sintonías</th><th>Efecto</th><th>Pág.</th></tr></thead>'''
+
+
 def spells():
     for p in SPELLS['practices']:
         for field in ('name', 'lineage', 'compacta', 'spells'):
@@ -385,18 +401,12 @@ def spells():
             if ident in used:
                 errors.append(f'spells.yml: «{s["name"]}» appears twice')
             used.add(ident)
-            where = f'{s["name"]} ({p["name"]})'
-            rows.append(f'<tr id="{ident}"><th scope="row"><a href="hechizos/{ident}.html">{html.escape(s["name"])}</a></th>'
-                        f'<td data-label="Coste">{html.escape(short_cost(s["cost"]))}</td>'
-                        f'<td data-label="Sintonías">{html.escape(s["attunements"])}</td>'
-                        f'<td data-label="Efecto">{render(s["summary"], where=where)}</td>'
-                        f'<td class="num" data-label="Pág.">{page_ref(s, where)}</td></tr>')
+            rows.append(spell_row(s, '', f'{s["name"]} ({p["name"]})', row_id=ident))
             files[f'hechizos/{ident}.html'] = spell_page(s, p)
         parts.append(f'''<h3 id="{slug(p["name"])}">{html.escape(p["name"])} <span class="page">(pág. {page_ref(p, p["name"])})</span></h3>
 <p>Práctica de los {html.escape(p["lineage"])}.</p>
 <div class="table-wrap"><table class="cards">
-<colgroup><col class="c-name"><col class="c-spell-cost"><col class="c-att"><col><col class="c-page"></colgroup>
-<thead><tr><th>Hechizo</th><th>Coste</th><th>Sintonías</th><th>Efecto</th><th>Pág.</th></tr></thead>
+{SPELLS_HEAD}
 <tbody>
 {nl.join(rows)}
 </tbody>
@@ -422,8 +432,12 @@ def lineage_page(lin):
                            for p in lin.get('practices') or [])
     parts = [f'<h2>{html.escape(lin["title"])}</h2>',
              f'<p>{render(lin["shorthand"], base, where)} <span class="page">(pág. {page_ref(lin, where)})</span></p>']
-    if practices:
-        parts.append(f'<ul class="facts"><li><strong>Prácticas:</strong> {practices}</li></ul>')
+    facts = [f'<li><strong>Prácticas:</strong> {practices}</li>'] if practices else []
+    if has_creation(lin):
+        facts.append(f'<li><strong>Creación de personaje:</strong> <a href="{base}creacion/{lin["file"]}.html">las '
+                     f'opciones de los {html.escape(lin["name"])}, paso a paso</a></li>')
+    if facts:
+        parts.append(f'<ul class="facts">{"".join(facts)}</ul>')
     parts.append('<p class="toc"><a href="#reglas">Reglas</a> · <a href="#familias">Familias</a> · '
                  '<a href="#trasfondo">Trasfondo</a></p>')
     parts.append('<h3 id="reglas">Reglas</h3>')
@@ -432,6 +446,20 @@ def lineage_page(lin):
         points = nl.join(f'<li>{render(p, base, w)}</li>' for p in r['points'])
         parts.append(f'<h4 id="{slug(r["title"])}">{html.escape(r["title"])} '
                      f'<span class="page">(pág. {page_ref(r, w)})</span></h4>\n<ul class="rules">\n{points}\n</ul>')
+    parts.append(f'''<h3 id="familias">Familias</h3>
+<p>{render(lin["families_intro"], base, where)}</p>
+{families_table(lin, base)}''')
+    lore = nl.join(f'<li>{render(b["text"], base, where)} <span class="page">(pág. {page_ref(b, f"{where}: lore")})</span></li>'
+                   for b in lin['lore'])
+    parts.append(f'<h3 id="trasfondo">Trasfondo</h3>\n<ul class="lore">\n{lore}\n</ul>')
+    parts.append(f'<p><a href="{base}linajes.html">← Todos los Linajes</a></p>')
+    return layout(lin['title'], nl.join(parts), 'lineages', base)
+
+
+def families_table(lin, base, ids=True):
+    """What resolves the Condena and the Herencia of each Senda Mayor: the Lineage, then its Families."""
+    nl = '\n'
+    where = lin['name']
     with_practices = any(f.get('practices') for f in lin['families'])
     label = html.escape(lin['urge_label'])
 
@@ -443,7 +471,7 @@ def lineage_page(lin):
             cells.append(f'<td data-label="Prácticas">'
                          f'{"<br>".join(practice_link(p, base, w) for p in entry.get("practices") or [])}</td>')
         cells.append(f'<td class="num" data-label="Pág.">{page_ref(entry, w)}</td>')
-        id_attr = f' id="{ident}"' if ident else ''
+        id_attr = f' id="{ident}"' if ident and ids else ''
         return f'<tr{id_attr}>{"".join(cells)}</tr>'
 
     rows = [row('', 'Linaje', 'Si tu Senda Mayor es el Linaje', lin['lineage_path'], f'{where}: lineage_path')]
@@ -451,20 +479,13 @@ def lineage_page(lin):
         rows.append(row(slug(f['name']), html.escape(f['name']), render(f['who'], base, f['name']), f, f['name']))
     practices_col = '<col class="c-family-practices">' if with_practices else ''
     practices_head = '<th>Prácticas</th>' if with_practices else ''
-    parts.append(f'''<h3 id="familias">Familias</h3>
-<p>{render(lin["families_intro"], base, where)}</p>
-<div class="table-wrap"><table class="cards">
+    return f'''<div class="table-wrap"><table class="cards">
 <colgroup><col class="c-name"><col><col>{practices_col}<col class="c-page"></colgroup>
 <thead><tr><th>Familia</th><th>{label}</th><th>Herencia</th>{practices_head}<th>Pág.</th></tr></thead>
 <tbody>
 {nl.join(rows)}
 </tbody>
-</table></div>''')
-    lore = nl.join(f'<li>{render(b["text"], base, where)} <span class="page">(pág. {page_ref(b, f"{where}: lore")})</span></li>'
-                   for b in lin['lore'])
-    parts.append(f'<h3 id="trasfondo">Trasfondo</h3>\n<ul class="lore">\n{lore}\n</ul>')
-    parts.append(f'<p><a href="{base}linajes.html">← Todos los Linajes</a></p>')
-    return layout(lin['title'], nl.join(parts), 'lineages', base)
+</table></div>'''
 
 
 def lineages():
@@ -512,9 +533,335 @@ def lineages():
     return files
 
 
+# --- Character creation ----------------------------------------------------------------------------------------------
+
+ATTRIBUTE_AREAS = ('Mental', 'Físico', 'Social')
+CREATION_INSERTS = ('lineage_path', 'torments', 'families', 'roles', 'contacts', 'edges', 'inheritance', 'spells',
+                    'motifs', 'traits')
+
+
+def has_creation(lin):
+    """Whether a Lineage has all the options its character creation page needs (see lineages.yml)."""
+    path = lin.get('lineage_path') or {}
+    return (CREATION is not None and bool(lin.get('torments')) and all(path.get(k) for k in ('skills', 'major', 'minor'))
+            and all(all(f.get(k) for k in ('skills', 'major', 'minor', 'secret_spells', 'motifs'))
+                    for f in lin.get('families') or []))
+
+
+def spell_index():
+    """Each spell by name, with its Practice."""
+    return {s['name']: (s, p) for p in (SPELLS or {}).get('practices', []) for s in p.get('spells') or []}
+
+
+def attributes_text(values, sep=', '):
+    """[3, 0, 1] -> «Mental 3, Social 1»."""
+    return sep.join(f'{area} {n}' for area, n in zip(ATTRIBUTE_AREAS, values) if n)
+
+
+def attributes_html(values):
+    """Attributes for a narrow table column: one per line, or in a row on phones (see style.css)."""
+    sep = '<span class="attr-sep">, </span>'
+    return f'<span class="attrs">{sep.join(f"<span>{a} {n}</span>" for a, n in zip(ATTRIBUTE_AREAS, values) if n)}</span>'
+
+
+def skills_text(skills):
+    """Skills in Spanish alphabetical order; a choice («X o Y») goes last, as in the book."""
+    return ', '.join(html.escape(s) for s in sorted(skills, key=lambda s: (' o ' in s, sort_key(s))))
+
+
+def check_path(entry, where, points=None, count=4):
+    """A Path's Skills (names known, how many) and Attribute points ([Mental, Físico, Social], and their total)."""
+    known = set(CREATION.get('skills') or [])
+    names = entry.get('skills') or []
+    if len(names) != count:
+        errors.append(f'{where}: {len(names)} Path Skills (must be {count})')
+    for name in names:
+        for part in name.split(' o '):
+            if part not in known:
+                errors.append(f'{where}: «{part}» is not a Skill in character_creation.yml')
+    for key, total in (points or {}).items():
+        values = entry.get(key) or []
+        if len(values) != 3 or not all(isinstance(v, int) for v in values) or sum(values) != total:
+            errors.append(f'{where}: «{key}» must be three numbers [Mental, Físico, Social] adding up to {total}')
+
+
+def check_creation():
+    for field in ('compacta', 'intro', 'skills', 'steps', 'roles', 'own_role', 'contacts', 'contact_tags', 'edge_groups',
+                  'traits'):
+        if not CREATION.get(field):
+            errors.append(f'character_creation.yml: no «{field}»')
+    for st in CREATION.get('steps') or []:
+        for field in ('id', 'title', 'compacta', 'points'):
+            if not st.get(field):
+                errors.append(f'character_creation.yml: step «{st.get("title", "?")}» has no «{field}»')
+        for ins in st.get('insert') or []:
+            if ins not in CREATION_INSERTS:
+                errors.append(f'character_creation.yml: step «{st.get("title", "?")}» inserts «{ins}» (one of {", ".join(CREATION_INSERTS)})')
+        for pt in st.get('points') or []:
+            if isinstance(pt, dict) and (not pt.get('text') or not (pt.get('compacta') or pt.get('core'))):
+                errors.append(f'character_creation.yml: step «{st.get("title", "?")}» has a point without text or reference')
+    for r in CREATION.get('roles') or []:
+        for field in ('name', 'who', 'compacta', 'skills', 'attributes'):
+            if not r.get(field):
+                errors.append(f'character_creation.yml: role «{r.get("name", "?")}» has no «{field}»')
+        check_path(r, f'character_creation.yml: role «{r.get("name", "?")}»', {'attributes': 4}, count=3)
+    for g in CREATION.get('edge_groups') or []:
+        for field in ('id', 'title', 'compacta', 'intro', 'edges'):
+            if not g.get(field):
+                errors.append(f'character_creation.yml: group «{g.get("title", "?")}» has no «{field}»')
+        for e in g.get('edges') or []:
+            for field in ('name', 'cost', 'compacta', 'effect'):
+                if not e.get(field):
+                    errors.append(f'character_creation.yml: Baza «{e.get("name", "?")}» has no «{field}»')
+    for t in CREATION.get('traits') or []:
+        for field in ('label', 'text', 'compacta'):
+            if not t.get(field):
+                errors.append(f'character_creation.yml: trait «{t.get("label", "?")}» has no «{field}»')
+    spells_by_name = spell_index()
+    for lin in LINEAGES['lineages']:
+        if not has_creation(lin):
+            continue
+        n = lin['name']
+        check_path(lin['lineage_path'], f'lineages.yml: «{n}», lineage_path', {'major': 10, 'minor': 4})
+        tor = lin['torments']
+        if not tor.get('compacta') or not tor.get('list') or not all(t.get('name') and t.get('text') for t in tor['list']):
+            errors.append(f'lineages.yml: «{n}», torments need compacta and a list of name and text')
+        for f in lin['families']:
+            w = f'lineages.yml: «{n}», family «{f["name"]}»'
+            check_path(f, w, {'major': 10, 'minor': 4})
+            if len(f['motifs']) != 3:
+                errors.append(f'{w}: {len(f["motifs"])} motifs (must be 3)')
+            for sp in f['secret_spells']:
+                if sp not in spells_by_name:
+                    errors.append(f'{w}: secret spell «{sp}» is not in spells.yml')
+
+
+def point_item(pt, base, where):
+    if isinstance(pt, str):
+        return f'<li>{render(pt, base, where)}</li>'
+    return f'<li>{render(pt["text"], base, where)} <span class="page">(pág. {page_ref(pt, where)})</span></li>'
+
+
+def creation_inserts(lin, base):
+    """The HTML of each insert for one Lineage's page."""
+    nl = '\n'
+    where = lin['name']
+    path = lin['lineage_path']
+    spells_by_name = spell_index()
+
+    def lineage_path():
+        return (f'<h4 id="senda-de-linaje">Senda de Linaje de los {html.escape(lin["name"])} '
+                f'<span class="page">(pág. {page_ref(path, f"{where}: lineage_path")})</span></h4>\n<ul class="facts">'
+                f'<li><strong>Habilidades de Senda:</strong> {skills_text(path["skills"])} (elige tres)</li>'
+                f'<li><strong>Atributos de Senda Mayor:</strong> {attributes_text(path["major"])}</li>'
+                f'<li><strong>Atributos de Senda Menor:</strong> {attributes_text(path["minor"])}</li></ul>')
+
+    def torments():
+        tor = lin['torments']
+        w = f'{where}: torments'
+        rows = nl.join(f'<tr><th scope="row">{html.escape(t["name"])}</th><td>{render(t["text"], base, w)}</td></tr>'
+                       for t in sorted(tor['list'], key=lambda t: sort_key(t['name'])))
+        return f'''<h4 id="tormentos">Tormentos de Linaje <span class="page">(pág. {page_ref(tor, w)})</span></h4>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col></colgroup>
+<thead><tr><th>Tormento</th><th>Qué te empuja a hacer</th></tr></thead>
+<tbody>
+{rows}
+</tbody>
+</table></div>'''
+
+    def families():
+        rows = []
+        for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
+            w = f['name']
+            secret = '<br>'.join(f'<a href="{base}hechizos/{slug(sp)}.html">{html.escape(sp)}</a>' for sp in f['secret_spells'])
+            rows.append(f'<tr id="{slug(f["name"])}"><th scope="row">{html.escape(f["name"])}</th>'
+                        f'<td data-label="Habilidades">{skills_text(f["skills"])}</td>'
+                        f'<td data-label="Atributos (Senda Mayor)">{attributes_html(f["major"])}</td>'
+                        f'<td data-label="Atributos (Senda Menor)">{attributes_html(f["minor"])}</td>'
+                        f'<td data-label="Hechizos secretos">{secret}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(f, w)}</td></tr>')
+        return f'''<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col class="c-attrs"><col class="c-attrs"><col class="c-secret"><col class="c-page"></colgroup>
+<thead><tr><th>Familia</th><th>Habilidades de Senda (elige tres)</th><th>Atributos (Senda Mayor)</th><th>Atributos (Senda Menor)</th><th>Hechizos secretos</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>'''
+
+    def roles():
+        rows = []
+        for r in sorted(CREATION['roles'], key=lambda r: sort_key(r['name'])):
+            w = f'role {r["name"]}'
+            rows.append(f'<tr id="{slug(r["name"])}"><th scope="row">{html.escape(r["name"])}<br><small>{render(r["who"], base, w)}</small></th>'
+                        f'<td data-label="Habilidades">{skills_text(r["skills"])}</td>'
+                        f'<td data-label="Atributos">{attributes_text(r["attributes"])}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(r, w)}</td></tr>')
+        own = CREATION['own_role']
+        return f'''<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col class="c-role-attrs"><col class="c-page"></colgroup>
+<thead><tr><th>Rol</th><th>Habilidades de Senda</th><th>Atributos de Senda</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>
+<p>{render(own["text"], base, "own_role")} <span class="page">(pág. {page_ref(own, "own_role")})</span></p>'''
+
+    def contacts():
+        tags = nl.join(f'<li><em>{html.escape(t["name"])}</em>: {render(t["text"], base, "contact_tags")}</li>'
+                       for t in sorted(CREATION['contact_tags'], key=lambda t: sort_key(t['name'])))
+        page = page_ref(CREATION['contacts'], 'contacts')
+        return (f'<h4 id="etiquetas-de-contacto">Etiquetas de contacto sugeridas <span class="page">(pág. {page})</span></h4>\n'
+                f'<ul class="tags">\n{tags}\n</ul>')
+
+    def edges():
+        out = []
+        for g in CREATION['edge_groups']:
+            rows = []
+            for e in sorted(g['edges'], key=lambda e: sort_key(e['name'])):
+                w = f'Baza {e["name"]}'
+                req = f'<br><small>Requisito: {render(e["requires"], base, w)}</small>' if e.get('requires') else ''
+                rows.append(f'<tr id="{slug(e["name"])}"><th scope="row">{html.escape(e["name"])}{req}</th>'
+                            f'<td class="num" data-label="Puntos">{html.escape(str(e["cost"]))}</td>'
+                            f'<td data-label="Efecto">{render(e["effect"], base, w)}</td>'
+                            f'<td class="num" data-label="Pág.">{page_ref(e, w)}</td></tr>')
+            out.append(f'''<h4 id="{g["id"]}">{html.escape(g["title"])} <span class="page">(pág. {page_ref(g, g["title"])})</span></h4>
+<p>{render(g["intro"], base, g["title"])}</p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col class="c-cost"><col><col class="c-page"></colgroup>
+<thead><tr><th>Baza</th><th>Puntos</th><th>Efecto</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+        return nl.join(out)
+
+    def inheritance():
+        return f'<h4 id="herencia-y-condena">Herencia y Condena de cada Senda Mayor</h4>\n{families_table(lin, base, ids=False)}'
+
+    def spells():
+        out = []
+        # Hechiceros: each Family teaches three of the Lineage's Practices (Invocaciones)
+        teachers = {}
+        for f in lin['families']:
+            for pr in f.get('practices', []):
+                teachers.setdefault(pr, []).append(f['name'])
+        for p in lin['practices']:
+            practice = next((x for x in SPELLS['practices'] if x['name'] == p['name']), None)
+            if practice is None:
+                continue   # lineages() reports it
+            rows = nl.join(spell_row(s, base, f'{s["name"]} ({practice["name"]})')
+                           for s in sorted(practice['spells'], key=lambda s: sort_key(s['name'])))
+            taught = ''
+            names = sorted(teachers.get(p['name'], []), key=sort_key)
+            if names:
+                listed = ', '.join(names[:-1]) + ' y ' + names[-1] if len(names) > 1 else names[0]
+                taught = f'\n<p><small>Familias que la enseñan: {html.escape(listed)}.</small></p>'
+            out.append(f'''<h4 id="{slug(p["name"])}">Hechizos: {practice_link(p["name"], base, where)} <span class="page">(pág. {page_ref(practice, p["name"])})</span></h4>{taught}
+<div class="table-wrap"><table class="cards">
+{SPELLS_HEAD}
+<tbody>
+{rows}
+</tbody>
+</table></div>''')
+        secret = {}
+        for f in lin['families']:
+            for sp in f['secret_spells']:
+                secret.setdefault(sp, []).append(f['name'])
+        rows = []
+        for sp in sorted(secret, key=sort_key):
+            if sp in spells_by_name:
+                s, practice = spells_by_name[sp]
+                rows.append(spell_row(s, base, f'{sp} (secret spell)',
+                                      note=html.escape(', '.join(sorted(secret[sp], key=sort_key)))))
+        out.append(f'''<h4 id="hechizos-secretos">Hechizos secretos de las Familias</h4>
+<div class="table-wrap"><table class="cards">
+{SPELLS_HEAD}
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+        return nl.join(out)
+
+    def motifs():
+        rows = []
+        for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
+            w = f'{f["name"]}: motifs'
+            items = ''.join(f'<li>{render(m, base, w)}</li>' for m in f['motifs'])
+            rows.append(f'<tr><th scope="row">{html.escape(f["name"])}</th>'
+                        f'<td data-label="Motivos"><ul class="motifs">{items}</ul></td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(f, w)}</td></tr>')
+        return f'''<h4 id="motivos">Motivos</h4>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col class="c-page"></colgroup>
+<thead><tr><th>Familia</th><th>Motivos (elige uno)</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>'''
+
+    def traits():
+        items = nl.join(f'<li><strong>{html.escape(t["label"])}:</strong> {render(t["text"], base, t["label"])} '
+                        f'<span class="page">(pág. {page_ref(t, "trait " + t["label"])})</span></li>'
+                        for t in CREATION['traits'])
+        return f'<h4 id="rasgos-iniciales">Rasgos iniciales</h4>\n<ul class="facts">\n{items}\n</ul>'
+
+    return {'lineage_path': lineage_path, 'torments': torments, 'families': families, 'roles': roles,
+            'contacts': contacts, 'edges': edges, 'inheritance': inheritance, 'spells': spells, 'motifs': motifs,
+            'traits': traits}
+
+
+def creation_page(lin):
+    """creacion/<file>.html: the steps of character creation with one Lineage's options."""
+    nl = '\n'
+    base = '../'
+    where = lin['name']
+    title = f'Creación de personaje: {lin["title"][0].lower()}{lin["title"][1:]}'
+    inserts = creation_inserts(lin, base)
+    steps = CREATION['steps']
+    toc = ' · '.join(f'<a href="#{st["id"]}">{n}. {html.escape(st["title"])}</a>' for n, st in enumerate(steps, 1))
+    parts = [f'<h2>{html.escape(title)}</h2>',
+             f'<p>{render(CREATION["intro"], base, "creation intro")} '
+             f'<span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>',
+             f'<ul class="facts"><li><strong>Linaje:</strong> <a href="{base}linajes/{lin["file"]}.html">'
+             f'{html.escape(lin["title"])}</a>: reglas, Familias y trasfondo</li></ul>',
+             f'<p class="toc">{toc}</p>']
+    for n, st in enumerate(steps, 1):
+        w = f'{where}: step {st["title"]}'
+        points = nl.join(point_item(pt, base, w) for pt in st['points'])
+        parts.append(f'<h3 id="{st["id"]}">{n}. {html.escape(st["title"])} <span class="page">(pág. {page_ref(st, w)})</span></h3>\n'
+                     f'<ul class="rules">\n{points}\n</ul>')
+        parts.extend(inserts[ins]() for ins in st.get('insert') or [])
+    parts.append(f'<p><a href="{base}creacion.html">← Creación de personaje</a> · '
+                 f'<a href="{base}linajes/{lin["file"]}.html">{html.escape(lin["title"])}</a></p>')
+    return layout(title, nl.join(parts), 'chargen', base)
+
+
+def creation():
+    check_creation()
+    nl = '\n'
+    files, items = {}, []
+    for lin in LINEAGES['lineages']:
+        if has_creation(lin):
+            items.append(f'<li><a href="creacion/{lin["file"]}.html">{html.escape(lin["title"])}</a>: '
+                         f'{render(lin["shorthand"], where=lin["name"])}</li>')
+            files[f'creacion/{lin["file"]}.html'] = creation_page(lin)
+        else:
+            items.append(f'<li><span class="pending">{html.escape(lin["title"])}</span> <small>(en preparación)</small></li>')
+    body = f'''<h2>Creación de personaje</h2>
+<p>{render(CREATION["intro"], where="character_creation.yml")} <span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>
+<p>Elige tu Linaje para ver sus opciones en cada paso.</p>
+<ul class="link-list">
+{nl.join(items)}
+</ul>'''
+    files['creacion.html'] = layout('Creación de personaje', body, 'chargen')
+    return files
+
+
 # Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
 BUILDERS = {
     'lineages': (lambda: LINEAGES, lineages),
+    'chargen': (lambda: CREATION, creation),
     'status_effects': (lambda: STATUS, status_effects),
     'tricks': (lambda: TRICKS, tricks),
     'dread_powers': (lambda: DREAD, dread_powers),

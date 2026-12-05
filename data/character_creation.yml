@@ -1,0 +1,565 @@
+# Character creation (Edición Compacta, ch. 3 «Creación de personajes»): an index page (creacion.html) and one page
+# per Lineage (creacion/<file>.html) that walks through the steps with that Lineage's options, as on the English site.
+# The steps are the seven groups of the Compacta's summary page; the Lineage's own options (Senda de Linaje and de
+# Familia, Tormentos, Hechizos Secretos, Motivos) are in lineages.yml, and a Lineage gets its page once they are there.
+#
+# Summaries written by Claude from the Spanish text of the Compacta, checked against the Core (ch. 5). A point that
+# only the Core has carries only a `core` reference (its page shows as «LR»).
+# Top level:
+#   compacta, core  the chapter's opening
+#   intro           what the steps are about (index page and the top of every Lineage page)
+#   skills          the 16 Skills: the Skill names in roles and lineages.yml must be among them
+#   steps           in the book's order: id, title, compacta, core (the step on the summary page, or its section),
+#                   points, insert
+#     points        bullets: a string, or {text, compacta, core} for a point with its own page
+#     insert        what follows the bullets, in order: lineage_path, torments, families, roles, contacts, edges,
+#                   inheritance, spells, motifs, traits
+#   roles           name, who (a few words), compacta, core, skills (three), attributes [Mental, Físico, Social]
+#   own_role        the box «Crear tu propia Senda de Rol»: compacta, core, text
+#   contacts        where the suggested contact tags are: compacta, core
+#   contact_tags    the suggested contact tags: name, text
+#   edge_groups     id, title, compacta, core, intro, edges; each edge: name, cost («1», «1 a 3»), requires,
+#                   compacta, core, effect
+#   traits          the starting traits: label, text, compacta, core
+compacta: text:Cada jugador crea un personaje Maldito como punto de entrada
+core: text:Cada jugador crea un personaje Maldito como punto de entrada
+intro: >-
+  Tu personaje tiene tres Sendas: su Linaje, una de las Familias de ese Linaje y un Rol (su profesión). El Linaje o
+  la Familia es tu Senda Mayor y la otra es una Senda Menor; el Rol siempre es Menor. Cada Senda da puntos de
+  Habilidad y de Atributo, y la Senda Mayor da más, además de su Herencia y tu Condena.
+skills: [Artes, Atletismo, Ciencia, Combate a Distancia, Combate Cuerpo a Cuerpo, Cultura, Empatía, Enigmas, Esotérica,
+         Latrocinio, Liderazgo, Medicina, Persuasión, Pilotar, Supervivencia, Tecnología]
+steps:
+  - id: concepto
+    title: Concepto
+    compacta: text:Escribe una descripción de una línea de tu personaje
+    core: c5-ES-04262
+    points:
+      - Describe a tu personaje en una línea y ponle nombre.
+      - Cuéntaselo al resto de jugadores para que vuestros personajes se complementen.
+      - text: >-
+          Piensa en tus amigos y enemigos, tus intereses y miedos, cómo te ganas la vida, si tienes un lugar seguro
+          adonde ir, qué quieres ahora y en el futuro, qué piensas de tu Familia y si controlas tu maldición o es ella
+          la que te controla a ti.
+        compacta: text:¿Quiénes son mis amigos?
+        core: text:¿Quiénes son mis amigos?
+  - id: linaje
+    title: Linaje
+    compacta: text:Elige una Senda de Linaje entre Muerto
+    core: c5-ES-04276
+    points:
+      - >-
+        Decide si tu Linaje es tu Senda Mayor o una Senda Menor. Tu Familia será la otra: si el Linaje es Mayor, la
+        Familia es Menor, y al revés.
+      - Pon todos los Atributos en 1.
+      - >-
+        Elige tres de las cuatro Habilidades de Senda del Linaje y reparte entre ellas 6 puntos si es tu Senda Mayor
+        o 3 si es Menor.
+      - text: Con la Senda Mayor, cada una de esas tres Habilidades recibe al menos 1 punto.
+        core: text:Cada Habilidad debe tener al menos un punto asignado@c5-ES-04276
+      - >-
+        Reparte los puntos de Atributo de la Senda (10 si es Mayor, 4 si es Menor) como indica para cada ámbito: con
+        «Mental 3», repartes 3 puntos entre los tres Atributos Mentales como quieras.
+      - Elige un tormento de Linaje de la tabla, o inventa otro con la aprobación del Guía Narrativo.
+      - text: >-
+          Tú decides cuándo sucumbes a un tormento, aunque el Guía Narrativo puede tentarte. Al ceder ganas 1 dado de
+          maldición o 1 Ímpetu para el Círculo, y cada pregunta del Guía Narrativo que respondas («¿Cómo te hace
+          sentir esto?», «¿Quieres volver a hacerlo?»…) da Mejora +1 acumulable a la acción, hasta +3.
+        compacta: c3-CMP-0162
+        core: c5-ES-04293
+      - text: >-
+          **Opción:** al ceder a tu tormento de Linaje, en lugar de esa Mejora puedes ganar dados de maldición
+          temporales iguales a tu Entramado para el resto de la escena, o iguales al doble de tu Entramado; estos,
+          si no los has sangrado al final de la escena, eliminan todos tus dados de maldición y te hacen sucumbir a
+          tu Condena.
+        compacta: text:OPCIÓN DE TORMENTO DE LINAJE
+        core: text:temporales equivalentes al doble de su Entramado
+    insert: [lineage_path, torments]
+  - id: familia
+    title: Familia
+    compacta: text:Elige una Senda de Familia para tu personaje
+    core: c5-ES-04332
+    points:
+      - Elige una de las Familias de tu Linaje. Será tu Senda Mayor si el Linaje es Menor, y al revés.
+      - >-
+        Elige tres de sus cuatro Habilidades de Senda y reparte entre ellas 6 puntos si es tu Senda Mayor o 3 si es
+        Menor.
+      - text: Con la Senda Mayor, cada una de esas tres Habilidades recibe al menos 1 punto.
+        core: text:en función de las fortalezas de su familia
+      - Reparte sus puntos de Atributo (10 si es Mayor, 4 si es Menor) como indica para cada ámbito.
+      - Tu Familia te da acceso a sus hechizos secretos y a sus Motivos (paso 6).
+    insert: [families]
+  - id: rol
+    title: Rol
+    compacta: c3-CMP-0021
+    core: c5-ES-04350
+    points:
+      - Elige una Senda de Rol, la profesión o razón de ser de tu personaje. El Rol siempre es una Senda Menor.
+      - Reparte 3 puntos entre sus tres Habilidades de Senda y 4 puntos de Atributo como indica para cada ámbito.
+      - text: >-
+          A diferencia de las otras Sendas, puedes repartir esos 3 puntos de Habilidad como quieras, incluso dejar
+          alguna sin ninguno.
+        core: c5-ES-04350
+    insert: [roles]
+  - id: intereses
+    title: Intereses personales
+    compacta: text:Asigna 4 puntos de Habilidad de intereses personales
+    core: c5-ES-04433
+    points:
+      - Reparte 4 puntos de Habilidad entre las Habilidades que quieras, sean o no de tus Sendas.
+      - text: >-
+          **Contactos:** reparte 5 puntos entre 3 a 5 contactos, de 1 a 3 puntos cada uno, con al menos un contacto
+          de cada una de tus Sendas. Cada punto da al contacto una etiqueta: lo que puede hacer por ti. Tu intensidad
+          de vínculo con cada contacto empieza en 1.
+        compacta: c3-CMP-0128
+        core: c5-ES-04439
+      - text: >-
+          **Aspiraciones:** elige 2 a corto plazo (se logran en una sesión) y 1 a largo plazo (requiere una historia y
+          funciona mejor si se relaciona con una de tus Sendas). Mejor activas («voy a…») que defensivas. Cumplirlas
+          da experiencia.
+        compacta: c3-CMP-0152
+        core: c5-ES-04582
+      - text: >-
+          **Tormento personal:** inventa uno, ligado a tu personaje a nivel mortal, que te tiente y al que a veces
+          cedas, como «ceder a mi deseo de violencia» o «llamar la atención en momentos inapropiados».
+        compacta: c3-CMP-0162
+        core: c5-ES-04293
+      - text: >-
+          **Bazas:** reparte 5 puntos entre Bazas cuyos requisitos cumplas. Cada Baza cuesta los puntos que indica;
+          las de «1 a 3» se compran al nivel que elijas.
+        compacta: c3-CMP-0183
+        core: c5-ES-04460
+    insert: [contacts, edges]
+  - id: especiales
+    title: Habilidades especiales
+    compacta: text:Toma la Herencia de Senda Mayor asociada
+    core: c5-ES-04456
+    points:
+      - Toma la Herencia de tu Senda Mayor, la del Linaje o la de tu Familia.
+      - >-
+        Anota la Condena de tu Senda Mayor: la pulsión (o el hambre, el impulso…) que la resuelve cambia según tu
+        Senda Mayor sea el Linaje o una Familia.
+      - Elige tres hechizos entre los de las Prácticas de tu Linaje y los hechizos secretos de tu Familia.
+      - text: Los demás hechizos con sintonía *Compartida* se aprenden después de crear el personaje.
+        core: c5-ES-04456
+      - Elige uno de los Motivos de tu Familia, que modifican cómo lanzas ciertos hechizos.
+      - Anota tus rasgos iniciales.
+    insert: [inheritance, spells, motifs, traits]
+  - id: vinculos
+    title: Vínculos del Círculo
+    compacta: text:Forja un vínculo
+    core: c5-ES-04578
+    points:
+      - text: >-
+          Forja un vínculo de intensidad 2 con otro personaje jugador y de intensidad 1 con todos los demás. Los
+          vínculos pueden ser positivos o negativos.
+        compacta: c3-CMP-0299
+        core: c5-ES-04578
+      - Con la aprobación del Guía Narrativo, puedes empezar con vínculos con personajes del Guía Narrativo.
+      - text: >-
+          Acordad entre todos una Aspiración de Círculo, normalmente a largo plazo. Podéis anotarla más adelante, en
+          cualquier momento de la partida.
+        compacta: c3-CMP-0152
+        core: c5-ES-04582
+      - >-
+        Es el momento de hacer pequeños ajustes en Habilidades, Atributos o habilidades especiales para que el Círculo
+        quede equilibrado y sus personajes se complementen.
+roles:
+  - name: Académico
+    who: Has dedicado tu vida a estudiar una o varias materias.
+    compacta: c3-CMP-0023
+    core: c5-ES-04356
+    skills: [Cultura, Esotérica, Liderazgo]
+    attributes: [3, 0, 1]
+  - name: Activista
+    who: Luchas por una causa, por medios legales o ilegales.
+    compacta: c3-CMP-0028
+    core: c5-ES-04361
+    skills: [Latrocinio, Liderazgo, Supervivencia]
+    attributes: [1, 1, 2]
+  - name: Cazador
+    who: Te ganas la vida cazando monstruos.
+    compacta: c3-CMP-0103
+    core: c5-ES-04366
+    skills: [Combate a Distancia, Esotérica, Supervivencia]
+    attributes: [2, 2, 0]
+  - name: Creativo
+    who: Creas algo, o actúas, bailas o haces música.
+    compacta: c3-CMP-0038
+    core: c5-ES-04371
+    skills: [Artes, Cultura, Tecnología]
+    attributes: [2, 1, 1]
+  - name: Cuidador
+    who: Cuidas de los demás, por un sueldo o sin él.
+    compacta: c3-CMP-0033
+    core: c5-ES-04376
+    skills: [Atletismo, Empatía, Medicina]
+    attributes: [2, 1, 1]
+  - name: Delincuente
+    who: Vives al otro lado de la ley.
+    compacta: c3-CMP-0043
+    core: c5-ES-04381
+    skills: [Combate Cuerpo a Cuerpo, Latrocinio, Pilotar]
+    attributes: [1, 2, 1]
+  - name: Ejecutivo
+    who: El mundo corporativo y la sala de juntas son tu terreno.
+    compacta: c3-CMP-0088
+    core: c5-ES-04391
+    skills: [Enigmas, Liderazgo, Persuasión]
+    attributes: [2, 0, 2]
+  - name: Ejecutor
+    who: Tu trabajo es la violencia.
+    compacta: c3-CMP-0048
+    core: c5-ES-04386
+    skills: [Enigmas, Persuasión, Combate Cuerpo a Cuerpo o Combate a Distancia]
+    attributes: [1, 2, 1]
+  - name: Estudiante
+    who: Sigues en el instituto o la universidad.
+    compacta: c3-CMP-0123
+    core: c5-ES-04396
+    skills: [Artes, Ciencia, Tecnología]
+    attributes: [2, 1, 1]
+  - name: Influencer
+    who: Tienes una audiencia que sigue tu personalidad y tus opiniones.
+    compacta: c3-CMP-0108
+    core: c5-ES-04401
+    skills: [Cultura, Persuasión, Tecnología]
+    attributes: [1, 0, 3]
+  - name: Investigador
+    who: Encuentras cosas o personas y resuelves misterios.
+    compacta: c3-CMP-0113
+    core: c5-ES-04406
+    skills: [Empatía, Enigmas, Pilotar]
+    attributes: [2, 1, 1]
+  - name: Luchador
+    who: Un guerrero de corazón que ama la batalla.
+    compacta: c3-CMP-0093
+    core: c5-ES-04411
+    skills: [Atletismo, Combate a Distancia, Combate Cuerpo a Cuerpo]
+    attributes: [1, 3, 0]
+  - name: Ocultista
+    who: Ofreces tus servicios de magia real a quien pueda pagarlos.
+    compacta: c3-CMP-0118
+    core: c5-ES-04416
+    skills: [Atletismo, Esotérica, Medicina]
+    attributes: [2, 1, 1]
+  - name: Sanador
+    who: Te dedicas a la medicina.
+    compacta: c3-CMP-0098
+    core: c5-ES-04421
+    skills: [Ciencia, Medicina, Supervivencia]
+    attributes: [2, 2, 0]
+own_role:
+  compacta: text:CREAR TU PROPIA SENDA DE ROL
+  core: text:Cuatro Puntos en Atributos de Senda
+  text: >-
+    **Tu propia Senda de Rol:** con tu Guía Narrativo puedes crear otra, con tres Habilidades de Senda (las que más
+    usaría alguien con ese Rol) y cuatro puntos de Atributo repartidos entre los ámbitos, con como mucho un ámbito a
+    cero.
+contacts:
+  compacta: text:Usa esta lista de etiquetas de contacto sugeridas
+  core: c5-ES-04439
+contact_tags:
+  - { name: Adinerado, text: 'te presta una gran suma, pero espera que se la devuelvas' }
+  - { name: Archivo, text: tiene acceso a conocimientos antiguos y esotéricos }
+  - { name: Comerciante ilícito, text: tiene acceso a un mercado ilegal }
+  - { name: Fantasmal, text: 'un espectro u otro espíritu que sabe de la no-muerte' }
+  - { name: Influyente, text: te hace entrar en lugares exclusivos }
+  - { name: Informante, text: te proporciona información }
+  - { name: Investigador, text: encuentra pruebas }
+  - { name: Liminal, text: existe fuera del mundo mundano y conoce los Afueras }
+  - { name: Mentor, text: actúa como portavoz del Guía Narrativo en la escena }
+  - { name: Peligroso, text: propenso a la violencia }
+  - { name: Rival, text: te ayuda en lo que sea para echártelo en cara después }
+  - { name: Sanador, text: da primeros auxilios o medicinas }
+  - { name: Seguridad, text: te da refugio cuando lo necesitas }
+  - { name: Sigiloso, text: entra y sale de los sitios sin ser visto }
+  - { name: Sobrenatural, text: encuentra información oculta y trata con objetos extraños }
+edge_groups:
+  - id: bazas-accion
+    title: Bazas de Acción
+    compacta: c3-CMP-0187
+    core: c5-ES-04464
+    intro: Para el combate, la curación y las persecuciones.
+    edges:
+      - name: Defensa Ágil
+        cost: '2'
+        requires: Atletismo 2
+        compacta: c3-CMP-0201
+        core: c5-ES-04466
+        effect: >-
+          En una acción de Iniciativa tienes el Truco *Defensa Ágil* (1-3 aciertos): Mejora igual a los aciertos
+          gastados en tu primera acción Defensiva de la ronda.
+      - name: El Rápido y el Muerto
+        cost: '1'
+        requires: Combate Cuerpo a Cuerpo 3
+        compacta: c3-CMP-0205
+        core: c5-ES-04470
+        effect: En las acciones mixtas con Combate Cuerpo a Cuerpo usas la reserva más alta en lugar de la más baja.
+      - name: Emboscador
+        cost: '1'
+        compacta: c3-CMP-0189
+        core: c5-ES-04473
+        effect: >-
+          En una acción de Iniciativa tienes el Truco *Esperar* (2 aciertos): en la primera ronda, si aún no has
+          actuado, interrumpes la acción de otro personaje para actuar antes que él, sabiendo ya lo que planea.
+      - name: Manos al Volante
+        cost: '2'
+        requires: Pilotar 2
+        compacta: c3-CMP-0195
+        core: c5-ES-04476
+        effect: >-
+          Controlando un vehículo (no solo los que tienen volante), tus acciones de Pilotar para controlarlo son
+          siempre reflejas, sea cual sea el peligro. Si gastas toda tu acción en Pilotar, ganas Mejora +1.
+      - name: Médico de Campo
+        cost: '2'
+        requires: Medicina 3
+        compacta: c3-CMP-0192
+        core: c5-ES-04479
+        effect: >-
+          Cuando un aliado recibe daño, gasta 1 Ímpetu para moverte de forma refleja un rango hacia él; al llegar, le
+          das primeros auxilios como acción simple que se resuelve al final de la ronda, no como parte de una acción
+          mixta.
+      - name: Movimiento Táctico
+        cost: '1'
+        compacta: c3-CMP-0198
+        core: c5-ES-04482
+        effect: >-
+          En una acción de Iniciativa tienes el Truco *Avanzar* (1 acierto): muévete de rango medio a corto, o de
+          corto a cercano, respecto a tu enemigo.
+      - name: Rebote
+        cost: '2'
+        requires: Combate a Distancia 3
+        compacta: c3-CMP-0208
+        core: c5-ES-04485
+        effect: >-
+          Tras fallar un ataque de Combate a Distancia, gasta 1 Ímpetu para aplicar sus aciertos a otro objetivo con
+          Mejora +1, o para repetir la tirada contra un objetivo nuevo (si falla, no puedes volver a usar Rebote). El
+          objetivo puede ser un objeto de la escena, como una cerradura o una cámara.
+  - id: bazas-influencia
+    title: Bazas de Influencia
+    compacta: c3-CMP-0211
+    core: c5-ES-04488
+    intro: Para las escenas de influencia y las acciones sociales.
+    edges:
+      - name: Anonimato
+        cost: 1 a 3
+        compacta: c3-CMP-0213
+        core: c5-ES-04490
+        effect: >-
+          Tu identidad es secreta: rastrearte o identificarte tiene +1, +2 o +3 a la dificultad. Con 1, el antagonista
+          que deba usar su reserva de Desesperación para ello falla; con 2, necesita un Poder Temible para cazar
+          objetivos; con 3, algún rastreo sobrenatural. **Desventaja:** incompatible con Fama; con 2 o 3, sufres esa
+          dificultad en tus tiradas de Intriga que requieran tener una identidad.
+      - name: Fama
+        cost: 1 a 3
+        compacta: c3-CMP-0219
+        core: c5-ES-04496
+        effect: >-
+          Eres conocido. Con 1, en tu ciudad o en un nicho: Mejora +1 a las acciones de Influencia con quien sabe quién
+          eres. Con 2, en un área mucho mayor: Mejora +2 con tus fans o usando tu fama. Con 3, en todo el mundo: Mejora
+          +1 con cualquiera si usas tu fama, +3 con tus fans. **Desventaja:** incompatible con Anonimato; con 2 o 3,
+          pasar desapercibido te da una Complicación igual a tu puntuación.
+      - name: Favor
+        cost: 1 a 3
+        compacta: c3-CMP-0225
+        core: c5-ES-04502
+        effect: >-
+          Alguien importante te debe algo grande: al cobrarlo, cada punto cuenta como 1 Ímpetu gastado en una edición
+          dramática acorde con el favor. Con 1 no arriesga su reputación ni sufre daño por ti; con 2 se pone en
+          riesgo; con 3 (un anciano de la Familia, una celebridad) arriesga todo menos su vida. Cobrado, la deuda se
+          salda; puede convertirse en un contacto o un aliado.
+      - name: Notoriedad
+        cost: 1 a 3
+        compacta: c3-CMP-0231
+        core: c5-ES-04508
+        effect: >-
+          Hiciste algo audaz, ilegal o subversivo: Mejora +1, +2 o +3 al aprovecharlo en una acción social relevante
+          (con 2 puede atraer atención no deseada; con 3, tener consecuencias legales). **Desventaja:** si en una
+          escena de Intriga tu reputación ofende o incomoda al objetivo, sufres una Complicación igual a tu
+          puntuación; si no la pagas, te hace caso, pero desconfía de ti.
+      - name: Recursos
+        cost: 1 a 3
+        compacta: c3-CMP-0237
+        core: c5-ES-04514
+        effect: >-
+          Tienes dinero, materiales, equipo o información: Mejora +1 (con 1) o +2 (con 2) acumulable al aprovecharlos
+          en una acción de influencia relevante. Con 3, cada artículo, herramienta, arma o armadura nueva puede llevar
+          una etiqueta más o Mejora +1 adicional (máximo +4).
+  - id: bazas-investigacion
+    title: Bazas de Investigación
+    compacta: c3-CMP-0242
+    core: c5-ES-04519
+    intro: Para las investigaciones y los proyectos a largo plazo.
+    edges:
+      - name: Es una Característica
+        cost: 1 a 3
+        compacta: c3-CMP-0246
+        core: c5-ES-04521
+        effect: >-
+          Usando herramientas, vehículos o equipo con fallos o defectos, las Complicaciones que causan son Mejora en
+          su lugar, hasta tu puntuación.
+      - name: Lectura Rápida
+        cost: '1'
+        compacta: c3-CMP-0251
+        core: c5-ES-04523
+        effect: >-
+          La primera vez que encuentras a un personaje del Guía Narrativo en una escena, haces una pregunta sobre un
+          pequeño detalle mundano (cómo toma el café, su estado de ánimo…) que el Guía Narrativo responde con
+          sinceridad. Cada Ímpetu que gastes, una pregunta más.
+      - name: Muy Leído
+        cost: '1'
+        requires: Cultura o Enigmas 2
+        compacta: c3-CMP-0253
+        core: c5-ES-04525
+        effect: Al investigar una escena con Cultura o Enigmas, ganas automáticamente una pieza extra de evidencia.
+      - name: Salto Lógico
+        cost: '1'
+        requires: Intelecto 2
+        compacta: c3-CMP-0248
+        core: c5-ES-04528
+        effect: >-
+          En una acción de investigación intelectual con éxito, gasta 1 Ímpetu para obtener una pista en lugar de
+          evidencia.
+      - name: Silencio Determinado
+        cost: '1'
+        compacta: c3-CMP-0244
+        core: c5-ES-04531
+        effect: Una vez por escena, cuando una acción de influencia falla contra tu Integridad, ganas 1 Ímpetu.
+  - id: bazas-sobrenaturales
+    title: Bazas Sobrenaturales
+    compacta: c3-CMP-0256
+    core: c5-ES-04533
+    intro: Lugares protegidos por la magia, objetos mágicos y capacidades especiales.
+    edges:
+      - name: Atractivo
+        cost: '2'
+        requires: Linaje Hambriento
+        compacta: c3-CMP-0258
+        core: c5-ES-04535
+        effect: >-
+          Algo en ti (una voz agradable, feromonas, un esquema de marketing multinivel) atrae a tus presas: al usarlo
+          para atraerlas, su Defensa e Integridad bajan 1, hasta 0 en los personajes mundanos.
+      - name: Bendición del Arconte
+        cost: '3'
+        requires: Linaje Proscrito
+        compacta: c3-CMP-0264
+        core: c5-ES-04538
+        effect: >-
+          Elige acción, influencia o investigación: al ganar dados de maldición con una acción de esa área, ganas uno
+          más. Además, puedes retener un dado más que tu tolerancia.
+      - name: Cuartel General Inusualmente Seguro
+        cost: 1 a 3
+        compacta: c3-CMP-0296
+        core: c5-ES-04541
+        effect: >-
+          Una base oculta y protegida que cubre las necesidades especiales del Círculo (sin luz solar, tierra de
+          tumba…) y guarda objetos o personas. Cada punto da +1 a la dificultad de descubrirla o entrar; el Círculo
+          puede juntar hasta 5 puntos. Puede tener trampas que atacan con el doble de la puntuación más uno
+          (detectarlas: Latrocinio + Ingenio contra la puntuación).
+      - name: Fisura
+        cost: '2'
+        compacta: c3-CMP-0291
+        core: c5-fisura
+        effect: >-
+          Posees o regentas un establecimiento que es una fisura: una vez por escena, al entrar en ella tu Círculo y
+          tú ganáis 1 dado de maldición, y mientras estáis allí puedes redistribuir como quieras los dados de
+          maldición del grupo.
+      - name: Furia Interminable
+        cost: '2'
+        requires: Linaje Primordial
+        compacta: c3-CMP-0273
+        core: c5-ES-04544
+        effect: >-
+          Sangra dados de maldición, 1 por 1, para reducir en tantos puntos la dificultad de una acción o la gravedad
+          de una Complicación; no más dados que tu tolerancia, ni por debajo de dificultad 1.
+      - name: La Suerte del Diablo
+        cost: '2'
+        requires: Linaje Proscrito
+        compacta: c3-CMP-0267
+        core: c5-ES-04547
+        effect: >-
+          Una vez por escena, sangra 1 dado de maldición para volver a tirar todos los dados sin acierto de una acción
+          fallida.
+      - name: Ladrón de Conocimiento
+        cost: '2'
+        requires: Linaje Hechicero
+        compacta: c3-CMP-0293
+        core: c5-ES-04550
+        effect: Obtén acceso a una Práctica de Hechicero que tu Familia no tenga, como si fuera una de las tuyas.
+      - name: Lanzamiento de Hechizos Flexible
+        cost: '3'
+        requires: Linaje Hechicero
+        compacta: c3-CMP-0279
+        core: c5-ES-04553
+        effect: >-
+          Elige una sintonía (*Elemental*, *Mágica*, *Física*, *Psíquica* o *Soporte*): puedes aplicarla a todos tus
+          hechizos, tenga sentido o no. Si un hechizo ya la tiene, ganas Mejora +1 a las acciones apropiadas con él.
+      - name: 'Legado: Equipo, Reliquia o Artefacto'
+        cost: 1 a 3
+        compacta: c3-CMP-0285
+        core: c5-ES-04556
+        effect: >-
+          Un objeto de poder sobrenatural: Equipo (objetos útiles; casi siempre 1), Reliquia (armas y vehículos;
+          cualquier puntuación) o Artefacto (enfoca y altera las maldiciones; siempre 3). Los Legados están en el
+          capítulo 4.
+      - name: Paladar Expandido
+        cost: '3'
+        requires: Linaje Hambriento
+        compacta: c3-CMP-0276
+        core: c5-ES-04563
+        effect: >-
+          Elige un nuevo tipo de comida preferida o el hambre de tu Familia: al comerla ganas 2 dados de maldición en
+          lugar de 1.
+      - name: Refugio
+        cost: '2'
+        requires: Linaje Muerto
+        compacta: c3-CMP-0282
+        core: c5-ES-04566
+        effect: >-
+          Una persona o un lugar al que siempre puedes volver a salvo. Un lugar modesto (una habitación, un sótano):
+          los demás necesitan una acción para entrar, con dificultad igual a la mitad de tu Entramado (hacia arriba).
+          Una persona: ganas una casilla extra de vínculo, en cualquier nivel, con ella.
+      - name: Sifón Emocional
+        cost: '3'
+        requires: Linaje Muerto
+        compacta: c3-CMP-0270
+        core: c5-ES-04569
+        effect: >-
+          Al evocar una emoción en alguien con quien tienes un vínculo para ganar dados de maldición, puedes reducir
+          esa intensidad de vínculo para ganar tantos dados extra como su intensidad inicial. No se recupera hasta la
+          próxima sesión.
+      - name: Trato con Animales
+        cost: 1 a 3
+        requires: Linaje Primordial
+        compacta: c3-CMP-0261
+        core: c5-ES-04572
+        effect: >-
+          Eres el señor de un tipo de animal (una manada, una bandada…), que actúa como un contacto con tantos puntos y
+          etiquetas como tu puntuación, y con la etiqueta *Recuperador*: te consigue una pieza de evidencia al final
+          de cada escena en que lo uses.
+traits:
+  - label: Defensa
+    text: '1: la dificultad base de los ataques contra ti.'
+    compacta: B-CMP-0135
+    core: c5-ES-04433
+  - label: Integridad
+    text: '1: la dificultad base de las acciones de influencia contra ti.'
+    compacta: text:inicial de un personaje contra una acción de
+    core: c5-ES-04433
+  - label: Entramado
+    text: 1, que te permite retener hasta 5 dados de maldición.
+    compacta: c5-CMP-0067
+    core: c6-ES-04687
+  - label: Dados de maldición
+    text: Empiezas con 1 (y vuelves a 1 al comienzo de cada historia).
+    compacta: B-CMP-0459
+    core: c6-ES-04640
+  - label: Heridas
+    text: 7 casillas de herida, repartidas por Niveles de Herida (Ensangrentado 2, Lesionado 2, Lacerado 2 y Moribundo 1).
+    compacta: B-CMP-0182
+    core: c4-ES-03861
+  - label: Iniciativa
+    text: La reserva más alta entre Atletismo + Ingenio y Empatía + Destreza.
+    compacta: B-CMP-0036
+    core: c4-ES-03666

@@ -2,6 +2,44 @@
 
 ## Unreleased
 
+- Section **Creación de personaje** (`creacion.html`), first the Muertos as the pilot (approved by Jose), then the
+  other four Lineages: the index lists the five Lineages, and each Lineage gets a page (`creacion/<file>.html`) that
+  walks through the steps with its options, as on the English site. The steps are the seven groups of the Compacta's summary page (Concepto, Linaje, Familia, Rol,
+  Intereses personales, Habilidades especiales, Vínculos del Círculo), not the English site's eleven. Each page has:
+  - the Senda de Linaje (Path Skills and Attributes for Mayor and Menor) and the Lineage's Torments;
+  - a table of the Families: Path Skills, Attributes for Mayor and Menor, and secret spells;
+  - the 14 Roles, the suggested contact tags and the Bazas, in their four groups;
+  - the Herencia and Condena of each Senda Mayor (the Lineage page's table), the spells of the Lineage's Practices
+    and the Families' secret spells (from `spells.yml`), the Motivos of each Family;
+  - the starting traits: Defensa, Integridad, Entramado, curse dice, Heridas and Iniciativa.
+  The Lineage page links to it. The builder checks Skill names and Attribute totals (10 Mayor, 4 Menor and Rol).
+  On the Hechiceros' page each Invocación says which Families teach it.
+- Checked against the Core (ch. 5, ch. 2 and the Family pages). The site follows the Compacta where they differ:
+  - **Contact tags:** the Compacta suggests 15; the Core 11 (no Fantasmal, Liminal, Rival or Sanador).
+  - **Legado:** an Equipo is «casi siempre» 1 and an Artefacto always 3 in the Compacta (as the English Compact);
+    in the Core an Equipo can be 1 or 2 and an Artefacto is «casi siempre» 3.
+  - **Sombras:** the Motivo for Terreno Embrujado lowers only the dice held (Compacta, as the English Compact); in the
+    Core it lowers held or bled dice, like the other Families' spell Motivos.
+  - **Tormento de Linaje:** the Compacta gives the temporary curse dice as an option (a box); the Core as the rule.
+  - **Desconexión No Muerta** (Hambrientos' Torment): in the Compacta (as in the English Compact) it is +1 to the
+    difficulty of Empatía or influence actions on a character toward whom you are neutral (0); in the Core (as in the
+    English Core) it works when you succumb, and makes you cold, dismissive and rude, mostly with mortals who look
+    to you for empathy. The other Torments, the Senda de Linaje of every Lineage and every Family's Skills,
+    Attributes and secret spells are the same in both books (checked with a script); Ascetas' and Liberados' Motivos
+    differ only in wording (the Core lists more examples for the Liberados).
+  - The Compacta's family lines «Pulsión de Familia: …» are not in the Core (already noted for Linajes).
+  - Three Core-only details are on the pages with their «LR» page: with the Senda Mayor each of its three Skills gets
+    at least 1 point; the Role's 3 Skill points can go anywhere among its Skills, even 0 in one; other spells with
+    the *Compartida* attunement are learnt after creation.
+- **Heridas** are the 7 boxes (dots) of the sheet, not the levels (Jose): the starting traits give the 7 boxes and how
+  the levels split them, without a level count, so the Core's step 5 («3 Niveles de Herida compuestos por 7 heridas»)
+  needs no change.
+- **Written by Claude** (to review): every text in `data/character_creation.yml` (introduction, steps, Roles'
+  descriptions, contact tags, Bazas, starting traits), the five Lineages' Torments and Motivos in
+  `data/lineages.yml`, and the line «Familias que la enseñan: …» on the Hechiceros' page. Each Lineage's
+  «families_intro» now points to «Creación de personaje» instead of the book (the Primordiales' wild-form shifts
+  are still in the book: they are chosen on entering wild form, not at creation).
+
 - Section **Linajes** (`linajes.html`): the five Lineages of the Compacta's ch. 2, as on the English site. The index
   has one row per Lineage: what they are, their Condena and their Practices, linked to `hechizos.html`. Each Lineage
   has its own page (`linajes/<file>.html`) with three parts:

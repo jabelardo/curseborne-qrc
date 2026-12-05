@@ -356,9 +356,10 @@ def spell_page(s, practice):
     return layout(s['name'], body, 'spells', base)
 
 
-def spell_row(s, base, where, row_id=None, note=''):
-    """A spell's row in a spells table, its name linked to its own page."""
+def spell_row(s, base, where, row_id=None, note='', attrs=''):
+    """A spell's row in a spells table, its name linked to its own page. attrs: more attributes for the <tr>."""
     id_attr = f' id="{row_id}"' if row_id else ''
+    id_attr += attrs
     small = f'<br><small>{note}</small>' if note else ''
     return (f'<tr{id_attr}><th scope="row"><a href="{base}hechizos/{slug(s["name"])}.html">{html.escape(s["name"])}</a>{small}</th>'
             f'<td data-label="Coste">{html.escape(short_cost(s["cost"]))}</td>'
@@ -456,14 +457,20 @@ def lineage_page(lin):
     return layout(lin['title'], nl.join(parts), 'lineages', base)
 
 
-def families_table(lin, base, ids=True):
-    """What resolves the Condena and the Herencia of each Senda Mayor: the Lineage, then its Families."""
+def fam_attrs(*families):
+    """The attributes that tag an element with its Families for the Family picker of creacion.html."""
+    return f' class="fam" data-fam="{" ".join(slug(f["name"]) for f in families)}"'
+
+
+def families_table(lin, base, ids=True, fam=False):
+    """What resolves the Condena and the Herencia of each Senda Mayor: the Lineage, then its Families. fam: tag the
+    Family rows for the Family picker (creacion.html)."""
     nl = '\n'
     where = lin['name']
     with_practices = any(f.get('practices') for f in lin['families'])
     label = html.escape(lin['urge_label'])
 
-    def row(ident, name, note, entry, w):
+    def row(ident, name, note, entry, w, extra=''):
         cells = [f'<th scope="row">{name}<br><small>{note}</small></th>',
                  f'<td data-label="{label}">{render(entry["urge"], base, w)}</td>',
                  f'<td data-label="Herencia">{render(entry["inheritance"], base, w)}</td>']
@@ -472,11 +479,12 @@ def families_table(lin, base, ids=True):
                          f'{"<br>".join(practice_link(p, base, w) for p in entry.get("practices") or [])}</td>')
         cells.append(f'<td class="num" data-label="Pág.">{page_ref(entry, w)}</td>')
         id_attr = f' id="{ident}"' if ident and ids else ''
-        return f'<tr{id_attr}>{"".join(cells)}</tr>'
+        return f'<tr{id_attr}{extra}>{"".join(cells)}</tr>'
 
     rows = [row('', 'Linaje', 'Si tu Senda Mayor es el Linaje', lin['lineage_path'], f'{where}: lineage_path')]
     for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
-        rows.append(row(slug(f['name']), html.escape(f['name']), render(f['who'], base, f['name']), f, f['name']))
+        rows.append(row(slug(f['name']), html.escape(f['name']), render(f['who'], base, f['name']), f, f['name'],
+                        fam_attrs(f) if fam else ''))
     practices_col = '<col class="c-family-practices">' if with_practices else ''
     practices_head = '<th>Prácticas</th>' if with_practices else ''
     return f'''<div class="table-wrap"><table class="cards">
@@ -745,7 +753,7 @@ def creation_inserts(lin, base):
         for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
             w = f['name']
             secret = '<br>'.join(f'<a href="{base}hechizos/{slug(sp)}.html">{html.escape(sp)}</a>' for sp in f['secret_spells'])
-            rows.append(f'<tr id="{slug(f["name"])}"><th scope="row">{html.escape(f["name"])}</th>'
+            rows.append(f'<tr id="{slug(f["name"])}"{fam_attrs(f)}><th scope="row">{html.escape(f["name"])}</th>'
                         f'<td data-label="Habilidades">{skills_text(f["skills"])}</td>'
                         f'<td data-label="Atributos (Senda Mayor)">{attributes_html(f["major"])}</td>'
                         f'<td data-label="Atributos (Senda Menor)">{attributes_html(f["minor"])}</td>'
@@ -807,7 +815,7 @@ def creation_inserts(lin, base):
         return nl.join(out)
 
     def inheritance():
-        return f'<h4 id="herencia-y-condena">Herencia y Condena de cada Senda Mayor</h4>\n{families_table(lin, base, ids=False)}'
+        return f'<h4 id="herencia-y-condena">Herencia y Condena de cada Senda Mayor</h4>\n{families_table(lin, base, ids=False, fam=True)}'
 
     def spells():
         out = []
@@ -815,7 +823,7 @@ def creation_inserts(lin, base):
         teachers = {}
         for f in lin['families']:
             for pr in f.get('practices', []):
-                teachers.setdefault(pr, []).append(f['name'])
+                teachers.setdefault(pr, []).append(f)
         for p in lin['practices']:
             practice = next((x for x in SPELLS['practices'] if x['name'] == p['name']), None)
             if practice is None:
@@ -823,27 +831,31 @@ def creation_inserts(lin, base):
             rows = nl.join(spell_row(s, base, f'{s["name"]} ({practice["name"]})')
                            for s in sorted(practice['spells'], key=lambda s: sort_key(s['name'])))
             taught = ''
-            names = sorted(teachers.get(p['name'], []), key=sort_key)
+            taught_by = sorted(teachers.get(p['name'], []), key=lambda f: sort_key(f['name']))
+            names = [f['name'] for f in taught_by]
             if names:
                 listed = ', '.join(names[:-1]) + ' y ' + names[-1] if len(names) > 1 else names[0]
                 taught = f'\n<p><small>Familias que la enseñan: {html.escape(listed)}.</small></p>'
-            out.append(f'''<h4 id="{slug(p["name"])}">Hechizos: {practice_link(p["name"], base, where)} <span class="page">(pág. {page_ref(practice, p["name"])})</span></h4>{taught}
+            block = f'''<h4 id="{slug(p["name"])}">Hechizos: {practice_link(p["name"], base, where)} <span class="page">(pág. {page_ref(practice, p["name"])})</span></h4>{taught}
 <div class="table-wrap"><table class="cards">
 {SPELLS_HEAD}
 <tbody>
 {rows}
 </tbody>
-</table></div>''')
+</table></div>'''
+            # an Invocación only some Families teach goes with them in the Family picker
+            out.append(f'<div{fam_attrs(*taught_by)}>\n{block}\n</div>' if taught_by else block)
         secret = {}
         for f in lin['families']:
             for sp in f['secret_spells']:
-                secret.setdefault(sp, []).append(f['name'])
+                secret.setdefault(sp, []).append(f)
         rows = []
         for sp in sorted(secret, key=sort_key):
             if sp in spells_by_name:
                 s, practice = spells_by_name[sp]
-                rows.append(spell_row(s, base, f'{sp} (secret spell)',
-                                      note=html.escape(', '.join(sorted(secret[sp], key=sort_key)))))
+                fams = sorted(secret[sp], key=lambda f: sort_key(f['name']))
+                rows.append(spell_row(s, base, f'{sp} (secret spell)', attrs=fam_attrs(*fams),
+                                      note=html.escape(', '.join(f['name'] for f in fams))))
         out.append(f'''<h4 id="hechizos-secretos">Hechizos secretos de las Familias</h4>
 <div class="table-wrap"><table class="cards">
 {SPELLS_HEAD}
@@ -858,7 +870,7 @@ def creation_inserts(lin, base):
         for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
             w = f'{f["name"]}: motifs'
             items = ''.join(f'<li>{render(m, base, w)}</li>' for m in f['motifs'])
-            rows.append(f'<tr><th scope="row">{html.escape(f["name"])}</th>'
+            rows.append(f'<tr{fam_attrs(f)}><th scope="row">{html.escape(f["name"])}</th>'
                         f'<td data-label="Motivos"><ul class="motifs">{items}</ul></td>'
                         f'<td class="num" data-label="Pág.">{page_ref(f, w)}</td></tr>')
         return f'''<h4 id="motivos">Motivos</h4>
@@ -891,7 +903,8 @@ ID_ATTR = re.compile(r'(?<![\w-])id="([^"]+)"')
 
 def creation():
     """creacion.html: the steps of character creation with every Lineage's options; static/creacion.js shows the
-    chosen Lineage's (?linaje=<file>). Without JavaScript all are shown, each under its Lineage's name."""
+    chosen Lineage's (?linaje=<file>) and, if a Family is chosen too (&familia=<slug>), only that Family's rows
+    (elements with class fam and data-fam). Without JavaScript all are shown, each under its Lineage's name."""
     check_creation()
     nl = '\n'
     lineages = [lin for lin in LINEAGES['lineages'] if has_creation(lin)]
@@ -913,6 +926,21 @@ def creation():
 
     picker = ''.join(f'<a href="?linaje={lin["file"]}" data-lin-choice="{lin["file"]}">{html.escape(lin["name"])}</a>'
                      for lin in lineages)
+    families = {lin['file']: sorted(lin['families'], key=lambda f: sort_key(f['name'])) for lin in lineages}
+    all_slugs = [slug(f['name']) for fs in families.values() for f in fs]
+    for dup in sorted({x for x in all_slugs if all_slugs.count(x) > 1}):
+        errors.append(f'lineages.yml: two Families share the address name «{dup}» (the Family picker needs it unique)')
+    fam_picker = nl.join(
+        f'<div class="lin" data-lin="{file}"><div class="fam-row"><span>Familia:</span>'
+        f'<a href="?linaje={file}" data-fam-choice="">Todas</a>'
+        + ''.join(f'<a href="?linaje={file}&amp;familia={slug(f["name"])}" data-fam-choice="{slug(f["name"])}">'
+                  f'{html.escape(f["name"])}</a>' for f in fs)
+        + '</div></div>' for file, fs in families.items())
+    fam_cards = nl.join(
+        f'<div class="fam-card" data-fam="{slug(f["name"])}"><p><a href="linajes/{file}.html#{slug(f["name"])}">'
+        f'{html.escape(f["name"])}</a>: {render(f["who"], where=f["name"])} '
+        f'<span class="page">(pág. {page_ref(f, f["name"])})</span></p></div>'
+        for file, fs in families.items() for f in fs)
     intros = nl.join(f'<div class="lin" data-lin="{lin["file"]}"><p><a href="linajes/{lin["file"]}.html">'
                      f'{html.escape(lin["title"])}</a>: {render(lin["shorthand"], where=lin["name"])}</p></div>'
                      for lin in lineages)
@@ -921,8 +949,10 @@ def creation():
              f'<p>{render(CREATION["intro"], where="character_creation.yml")} '
              f'<span class="page">(pág. {page_ref(CREATION, "character_creation.yml")})</span></p>',
              '<p>Elige tu Linaje para ver sus opciones en cada paso.</p>',
-             f'<div class="lin-picker" id="elige" role="group" aria-label="Linaje"><span>Linaje:</span>{picker}</div>',
+             f'<div class="pickers" id="elige">\n<div class="lin-picker" role="group" aria-label="Linaje"><span>Linaje:</span>'
+             f'{picker}</div>\n<div class="fam-picker" role="group" aria-label="Familia">\n{fam_picker}\n</div>\n</div>',
              f'<div class="lin-intro">\n{intros}\n</div>',
+             f'<div class="fam-intro">\n{fam_cards}\n</div>',
              '<h3 id="pasos">Los pasos</h3>',
              flowchart_html()]
     for n, st in enumerate(CREATION['steps'], 1):
@@ -942,10 +972,13 @@ def creation():
     ids = set(ID_ATTR.findall(body))
     for target in sorted(flowchart_targets() - ids):
         errors.append(f'character_creation.yml: the flowchart links to «#{target}», not an id on creacion.html')
-    files_attr = ' '.join(lin['file'] for lin in lineages)
     show = ',\n'.join(f'html[data-lin="{lin["file"]}"] .lin[data-lin="{lin["file"]}"]' for lin in lineages)
-    head = (f'<style>\n{show} {{ display: block; }}\n</style>\n'
-            f'<script src="creacion.js" data-lineages="{files_attr}"></script>')
+    hide_fam = ',\n'.join(f'html[data-fam="{x}"] .fam:not([data-fam~="{x}"])' for x in all_slugs)
+    show_card = ',\n'.join(f'html[data-fam="{x}"] .fam-card[data-fam="{x}"]' for x in all_slugs)
+    data = html.escape(json.dumps({file: [slug(f['name']) for f in fs] for file, fs in families.items()},
+                                  ensure_ascii=False), quote=True)
+    head = (f'<style>\n{show},\n{show_card} {{ display: block; }}\n{hide_fam} {{ display: none; }}\n</style>\n'
+            f'<script src="creacion.js" data-families="{data}"></script>')
     files = {'creacion.html': layout('Creación de personaje', body, 'chargen', head=head)}
     # the former per-Lineage pages (online on 2026-12-05) send to the single page
     for lin in lineages:

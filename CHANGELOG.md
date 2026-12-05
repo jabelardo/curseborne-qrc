@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Creación de personaje:** a second row of buttons under the Lineage picker lists the chosen Lineage's Families,
+  plus «Todas». Choosing a Family leaves only its rows in the Familias, Herencia y Condena (with the Lineage's row,
+  since either can be the Senda Mayor) and Motivos tables, only its secret spells and, for the Hechiceros, only its
+  three Invocaciones; the Family's one-line description shows under the Lineage's, linked to its row on the Lineage
+  page. The choice is in the address (`creacion.html?linaje=muertos&familia=furias`); each Lineage remembers its last
+  Family, and a Family of another Lineage in the address is ignored. On phones each row scrolls sideways to show the
+  chosen button. The builder refuses two Families with the same address name.
+- **Written by Claude** (to review): the label «Familia:» and the button «Todas».
+
 - **Creación de personaje** is now one page (`creacion.html`) instead of five that repeated the same steps, Roles,
   contact tags, Bazas and starting traits: a Lineage picker (sticky at the top) shows that Lineage's options in each
   step (Senda de Linaje, Tormentos, Familias, Herencia y Condena, Hechizos, Motivos). The choice is in the address

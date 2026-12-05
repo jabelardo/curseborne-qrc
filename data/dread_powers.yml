@@ -1,0 +1,459 @@
+# Dread Powers (Edición Compacta, ch. 6, «Poderes Temibles»).
+#
+# Summaries written by Claude from the Spanish text of the Compacta, using its terms, checked against the Core (ch. 8),
+# which says the same for every power both books have. The Compacta adds two powers the Core and the English site
+# don't have: Nepente (an action) and Morfina (a reaction).
+# Top level:
+#   compacta    the section's heading; `core` everywhere is the same thing in the Core (shown only if the Compacta
+#               lacks it)
+#   intro       what Dread Powers are and how reactions and uses work
+#   fields      what the Requisito and Heridas lines under each name mean
+#   curse_dice  {compacta, text}: the box «Poderes Temibles como dados de maldición»
+#   groups      in the book's order
+# Fields of each group:
+#   id          page address of the group (poderes-temibles.html#id), Spanish
+#   title       as in the book
+#   compacta    the group's heading
+#   intro       one or two lines: when these powers are used
+#   powers      listed in Spanish alphabetical order on the page; data order doesn't matter
+# Fields of each power:
+#   name        as in the book
+#   compacta    the power's heading (label in cap6.typ)
+#   core        the power's heading in the Core (label in cap8.typ); none for Nepente and Morfina
+#   requires    optional: the book's «Requisito» line (templates or a quality), without the full stop
+#   injuries    optional: the book's «Heridas» line (Mitad, 1)
+#   type        the book's «Tipo» line; Morfina's is shortened to fit the column
+#   effect      what it does, in one to three sentences
+compacta: c6-CMP-0272
+core: c8-ES-06595
+intro: >-
+  Los Poderes Temibles son efectos que el adversario decide activar. Unos son acciones que hace en su turno; otros
+  son reacciones, que se representan como una Complicación en una acción contra el adversario: si el personaje no la
+  paga, el poder se manifiesta. La pague o no, ese uso del poder se consume; si la acción falla, el poder no se
+  manifiesta ni se consume. Cada poder tiene un número de usos por escena, que se reponen al comienzo de la
+  siguiente. Los efectos de estado y de área que imponen se resuelven como indica cada efecto, y terminan también si
+  el adversario abandona la escena o si esta termina.
+fields: >-
+  **Requisito:** las plantillas que pueden tener el poder; si falta, cualquier plantilla. **Heridas:** el poder solo
+  se activa con las heridas del adversario a la *Mitad* o menos (redondeando hacia abajo) o con *1* (su última
+  herida).
+curse_dice:
+  compacta: "text:equivalente a tener 4 dados de maldición"
+  core: "text:equivalente a tener cuatro dados de maldición"
+  text: >-
+    Contra un adversario, los hechizos que usan o manipulan dados de maldición cuentan sus usos de Poderes Temibles
+    como dados de maldición; si se sangra o se roba uno, el Guía Narrativo elige qué poder pierde un uso.
+
+groups:
+  - id: acciones
+    title: Acciones
+    compacta: c6-CMP-0283
+    core: c8-ES-06608
+    intro: Son acciones que el adversario puede hacer en su turno.
+    powers:
+      - name: Canibalizar
+        compacta: c6-CMP-0287
+        core: c8-ES-06619
+        requires: Espanto o superior
+        type: Acción Simple
+        effect: >-
+          Si inflige 1 daño cuerpo a cuerpo, roba uno de los hechizos del personaje (a elección del Guía Narrativo),
+          que este no puede usar hasta que el adversario lo use, muera o termine la escena. Lo usa una vez con su
+          reserva principal, sin retener ni sangrar dados de maldición; cada nuevo uso puede robar un hechizo
+          distinto.
+      - name: Consumir
+        compacta: c6-CMP-0291
+        core: c8-ES-06627
+        type: Acción Refleja
+        effect: >-
+          Tras un ataque cuerpo a cuerpo exitoso, recupera 1 herida; si eso lo pondría por encima de su máximo, gana
+          Mejora +1 en todas sus acciones durante la escena (acumulable hasta +3). Terror o superior: también con
+          ataques a distancia. Pesadilla: la primera vez que lo usa contra un objetivo en la escena, gana Ventaja de
+          Poder +1.
+      - name: La Marca del Diablo
+        compacta: c6-CMP-0296
+        core: c8-ES-06646
+        requires: Espanto, Terror, Pesadilla
+        type: Acción Refleja
+        effect: >-
+          En vez de infligir el daño de un golpe exitoso, marca al objetivo: todos los adversarios ganan Mejora +1
+          para rastrearlo y atacarlo, hasta que se usa o hasta el final de la escena (Espanto) o de la historia
+          (Terror, Pesadilla). Hasta tres veces sobre el mismo objetivo (máximo +3); los adversarios sienten cuándo
+          está cerca. No se combina con Combustible para el Fuego del mismo adversario.
+      - name: Teletransportación Elemental
+        compacta: c6-CMP-0300
+        core: c8-ES-06667
+        requires: Espanto, Terror, Pesadilla
+        type: Acción de Movimiento
+        effect: >-
+          Pasa de una instancia de su elemento (fuego, hielo…) a rango cercano a otra dentro de rango largo. Si el
+          elemento cubre el área, como en una cueva helada o una tormenta eléctrica, puede moverse a cualquier
+          distancia.
+      - name: Enredar
+        compacta: c6-CMP-0304
+        core: c8-ES-06632
+        requires: Espanto o superior
+        type: Acción Simple
+        effect: Aplica el efecto de área *Sobrecrecimiento* centrado en sí mismo, hasta rango medio.
+      - name: Combustible para el Fuego
+        compacta: c6-CMP-0308
+        core: c8-ES-06623
+        requires: Espanto, Terror, Pesadilla
+        type: Acción Refleja
+        effect: >-
+          En vez de infligir el daño de un golpe exitoso, roba un mechón de cabello, una uña o piel: gana Mejora +3
+          en su siguiente acción contra ese personaje, hasta que la usa o hasta el final de la escena (Espanto) o de
+          la historia (Terror, Pesadilla). No puede volver a aplicarlo al mismo objetivo hasta usar la Mejora, ni
+          combinarlo con La Marca del Diablo.
+      - name: Salto de Iniciativa
+        compacta: c6-CMP-0312
+        core: c8-ES-06657
+        requires: Espanto o superior
+        injuries: Mitad
+        type: Acción Simple
+        effect: >-
+          Interrumpe la iniciativa y actúa de inmediato; después pasa la iniciativa al personaje que iba a actuar en
+          ese turno.
+      - name: Invertir Gravedad
+        compacta: c6-CMP-0317
+        core: c8-ES-06642
+        requires: Terror o superior
+        type: Acción Simple
+        effect: >-
+          Terror: todos los objetivos del Área sufren [[Ralentizado]]. Pesadilla y Espacio Destrozado: eso, o el
+          efecto de área *Demolido*, con 1 daño por ronda a cada objetivo hasta que se resuelva.
+      - name: Materializar
+        compacta: c6-CMP-0321
+        core: c8-ES-06650
+        requires: "*Incorpóreo*"
+        type: Acción Simple
+        effect: >-
+          Toma forma física el resto de la escena: puede afectar físicamente a otros seres sin usar Poderes Temibles,
+          pero pierde su inmunidad al daño mundano.
+      - name: Fusionarse
+        compacta: c6-CMP-0325
+        core: c8-ES-06636
+        type: Acción Simple
+        effect: >-
+          Se fusiona con otra criatura que consienta (no se combina con ninguna otra acción). Nace una criatura nueva,
+          con una plantilla por encima de su parte más fuerte (hasta Pesadilla), todas sus heridas y todas las
+          cualidades y Poderes Temibles de ambas partes.
+      - name: Nepente
+        compacta: c6-CMP-0328
+        requires: Terror, Pesadilla
+        type: Acción Simple
+        effect: >-
+          Inflige 1 herida y [[Drenado]] a un objetivo que consienta a rango cercano y le quita [[Agonía]],
+          [[Agotado]] y [[Cargado de Culpa]]. Luego el objetivo hace una acción de Integridad (dificultad 4) o sufre
+          [[Fuera de Combate]]: a los personajes del Guía Narrativo les dura hasta que el adversario es destruido; a
+          los Malditos jugadores, hasta que ellos o alguien de su Círculo sangra 1 dado de maldición. Sin
+          consentimiento, la dificultad es 2.
+      - name: Adicto a las Pociones
+        compacta: c6-CMP-0332
+        core: c8-ES-06610
+        requires: Escalofrío, Espanto, Terror, Pesadilla
+        type: Acción Simple
+        effect: >-
+          Entra en escena con 1 (Escalofrío), 2 (Espanto), 3 (Terror) o 4 (Pesadilla) pociones. Tomar una es una
+          acción refleja que emula un hechizo de Maldito, con su reserva principal y sin dados de maldición, una vez
+          por poción. Si el adversario es un Maldito, pueden incluir avances hasta el nivel de su plantilla
+          (Escalofrío 1, Espanto 2…).
+      - name: Titiritero
+        compacta: c6-CMP-0338
+        core: c8-ES-06671
+        requires: Espanto, Terror, Pesadilla
+        type: Acción Simple
+        effect: >-
+          Se mete en un objeto inanimado o un cadáver y lo maneja como a un títere; parece de verdad lo que ocupa, y
+          discernir su naturaleza tiene +1 a la dificultad. Necesita *Incorpóreo* para ocupar algo más pequeño que él.
+      - name: Cambiaformas
+        compacta: c6-CMP-0343
+        core: c8-ES-06615
+        type: Acción Simple
+        effect: >-
+          Se transforma de forma perfecta en otra criatura o persona de su tamaño o menor; quien tenga motivos para
+          dudar puede descubrirlo con Empatía contra su Integridad. Conserva reservas, cualidades y Poderes Temibles
+          (el Guía Narrativo puede añadir cualidades); volver a su forma es una acción refleja que no gasta un uso.
+      - name: Habilidad Compartida
+        compacta: c6-CMP-0347
+        core: c8-ES-06639
+        type: Acción Simple
+        effect: >-
+          Extiende una de sus cualidades a un compañero dispuesto (rara vez, a alguien neutral u hostil). Un
+          Escalofrío pierde esa cualidad el resto de la escena; un Espanto o superior la conserva.
+      - name: Telequinesis
+        compacta: c6-CMP-0350
+        core: c8-ES-06662
+        requires: Espanto o superior
+        type: Acción Simple
+        effect: >-
+          Mueve objetos y objetivos con la mente hasta un rango máximo (de cercano a medio, elegido al tomar el poder),
+          y puede usar reservas mentales en vez de físicas. Si el Guía Narrativo lo permite, ataca a distancia: no
+          inflige heridas y solo puede comprar el Truco *Establecer Agarre*, pero el agarre continúa hasta que la
+          criatura logra el control.
+      - name: Pisotear
+        compacta: c6-CMP-0355
+        core: c8-ES-06654
+        type: Acción Simple
+        effect: >-
+          Al *Arremeter*, puede comprar el Truco *Onda expansiva* por 1 acierto, y puede hacerlo aunque empiece a rango
+          corto o cercano.
+
+  - id: reacciones
+    title: Reacciones
+    compacta: c6-CMP-0358
+    core: c8-ES-06676
+    intro: >-
+      Se activan cuando un personaje hace contra el adversario el tipo de acción indicado, como una Complicación en
+      esa acción: Menor para Escalofríos y Espantos, Moderada para Terrores y Espacios Destrozados, Mayor para
+      Pesadillas.
+    powers:
+      - name: Alterar Ambiente
+        compacta: c6-CMP-0360
+        core: c8-ES-06681
+        requires: Pesadilla, Espacio Destrozado
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Aplica a toda la zona un efecto de área: *En Llamas*, *Oscuridad*, *Demolido*, *Temperatura Extrema*,
+          *Clima Extremo*, *Inundación*, *Sobrecrecimiento*, *Temblor*, *Hundimiento* o *Sumergida*. Los usos
+          siguientes se acumulan, pero los efectos opuestos pueden anularse.
+      - name: Ajuste de Actitud
+        compacta: c6-CMP-0365
+        core: c8-ES-06678
+        type: Complicación (Influencia)
+        effect: >-
+          Invierte la actitud de un personaje del Guía Narrativo hacia el protagonista (de positiva a negativa o al
+          revés) hasta el final de la escena, salvo que el Maldito haga algo que justifique la nueva actitud.
+      - name: Destierro
+        compacta: c6-CMP-0368
+        core: c8-ES-06698
+        requires: Espanto o superior
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          Obliga a un personaje de un Linaje concreto a alejarse: un rango (Espanto), hasta dos (Terror) o hasta tres
+          (Pesadilla, Espacio Destrozado). El personaje elige la dirección y puede volver después. Se puede tener
+          varias veces, para Linajes distintos.
+      - name: Doblar Mentes
+        compacta: c6-CMP-0372
+        core: c8-ES-06707
+        requires: Espanto o superior
+        type: Complicación (Cualquier Influencia)
+        effect: >-
+          Implanta una orden que, si el objetivo acepta la influencia, cumple en su siguiente turno (Mejora +3 a su
+          Integridad contra órdenes suicidas). Si el jugador la ignora, el adversario gana Mejora +2 en su siguiente
+          acción contra él. Pesadilla y Espacio Destrozado: impone una Aspiración malvada (da experiencia al
+          cumplirse); un Espacio Destrozado alcanza hasta rango medio.
+      - name: Fetiche de Amarre
+        compacta: c6-CMP-0378
+        core: c8-ES-06727
+        requires: Espanto o superior
+        type: Complicación (Cualquier Influencia)
+        effect: >-
+          Ata a un objetivo a rango corto a un fetiche dentro de ese rango: debe quedarse a rango corto de él y no
+          puede dañar directamente al adversario (sí comunicarse, atacar a otros o usar habilidades de Maldito).
+          Termina cuando el adversario quiere, si queda con 1 herida o menos, si otro efecto aleja al objetivo (como
+          Destierro) o si se destruye el fetiche.
+      - name: Reprensión Defensiva
+        compacta: c6-CMP-0384
+        core: c8-ES-06789
+        requires: Espanto, Terror, Pesadilla
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          El atacante no vuelve a atacarlo en la escena, salvo que pague una Complicación (Menor para Espantos,
+          Moderada para Terrores, Mayor para Pesadillas) o que el adversario lo ataque primero. Si la paga, el poder
+          ya no puede usarse contra él en la escena.
+      - name: Aumento Desesperado
+        compacta: c6-CMP-0388
+        core: c8-ES-06691
+        type: Complicación (Cualquier Influencia)
+        effect: >-
+          Cuando el Maldito intenta humillarlo o manipularlo, el adversario puede usar, en una acción posterior, su
+          reserva principal en vez de su reserva de desesperación.
+      - name: Golpe Devastador
+        compacta: c6-CMP-0391
+        core: c8-ES-06741
+        requires: Terror o superior
+        injuries: Mitad
+        type: Complicación (Melé)
+        effect: >-
+          El personaje sufre de inmediato [[Fuera de Combate]] (secuestrado, sepultado bajo escombros…); otro
+          personaje puede resolverlo ayudándolo.
+      - name: Devorar
+        compacta: c6-CMP-0396
+        core: c8-ES-06702
+        requires: Espanto o superior
+        type: Complicación (Melé)
+        effect: >-
+          Engulle entero al objetivo, que solo puede intentar escapar con Atletismo contra dificultad 1 (Espanto), 2
+          (Terror) o 3 (Pesadilla, Espacio Destrozado); si falla, sufre 1 daño. Cada herida que sufre el adversario
+          en el mismo turno baja la dificultad en 1 (mínimo 1). Por lo general solo devora criaturas más pequeñas.
+      - name: Desintegración
+        compacta: c6-CMP-0401
+        core: c8-ES-06694
+        injuries: "1"
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Se deshace en innumerables componentes (motas de energía, un enjambre…) e intenta huir; cuenta como
+          *Incorpóreo* para ser visto, perseguido y dañado. Si algún componente escapa, vuelve a la vida más adelante,
+          cuando el Guía Narrativo decida.
+      - name: Mirada Aterradora
+        compacta: c6-CMP-0405
+        core: c8-ES-06774
+        requires: Espanto o superior
+        type: Complicación (Influencia)
+        effect: >-
+          El objetivo sufre [[Asombrado]] o [[Inmovilizado]] y no puede apartar la mirada. Queda libre si el
+          adversario hace una acción mixta, se aleja más allá de rango corto, recibe daño o pierde el contacto visual;
+          no tiene efecto si el objetivo no puede verlo. Terror, Pesadilla y Espacio Destrozado: cualquiera de
+          [[Asombrado]], [[Agotado]], [[Inmovilizado]] o [[Aturdido]].
+      - name: Forma Elusiva
+        compacta: c6-CMP-0411
+        core: c8-ES-06733
+        requires: Espanto o superior
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Se vuelve líquido o gas y cuenta como *Incorpóreo* para ataques y movimiento; vuelve a su forma con una
+          acción simple. Una fuente de daño elegida al tomar el poder (un elemento, una etiqueta) sí lo daña, y
+          cuando el daño supera su Defensa vuelve a ser sólido.
+      - name: Exorcismo
+        compacta: c6-CMP-0415
+        core: c8-ES-06723
+        requires: Espanto o superior
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          Obliga a una entidad que posee a un anfitrión a rango corto a abandonarlo: en su siguiente turno (Espanto,
+          Terror) o de inmediato (Pesadilla, Espacio Destrozado). Sale a rango cercano del anfitrión, no puede volver
+          a él en la escena y sufre [[Mareado]] esa ronda.
+      - name: Muerte Explosiva
+        compacta: c6-CMP-0419
+        core: c8-ES-06780
+        injuries: "1"
+        type: Complicación (Cualquier Ataque) o Acción Simple
+        effect: >-
+          Explota de inmediato e inflige 1 daño, con la etiqueta *Perforante*, a todos los personajes a rango cercano.
+          Antes de quedar con 1 herida, puede hacerlo como acción simple, y baja a 0.
+      - name: Hipnotizar
+        compacta: c6-CMP-0424
+        core: c8-ES-06749
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          El personaje sufre uno de estos efectos, elegido al hipnotizarlo: [[Tedio]], [[Temperamento Alterado]],
+          [[Cargado de Culpa]] o [[Pastillas para Dormir]].
+      - name: Ilusiones
+        compacta: c6-CMP-0427
+        core: c8-ES-06752
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Sus ilusiones le dan Ventaja de Durabilidad +1 contra ataques; atravesar una requiere Empatía o Esotérica
+          contra su Integridad. En un campo de batalla, cada ilusión tiene los rasgos de su creador y la mitad de sus
+          heridas (redondeando hacia arriba), y puede atacar físicamente.
+      - name: Erupción Infecciosa
+        compacta: c6-CMP-0430
+        core: c8-ES-06717
+        requires: Espanto, Terror, Pesadilla
+        injuries: "1"
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Muere despedazándose: todos los personajes hasta rango corto tienen +2 a la dificultad para resistir la
+          infección (cualidad *Propagar Infección*) y, si fallan, empiezan su Infección en el nivel 2. Puede
+          activarse con Desintegración, y entonces sobrevive si alguno de sus componentes lo hace.
+      - name: Imprecar
+        compacta: c6-CMP-0436
+        core: c8-ES-06762
+        requires: Espanto o superior
+        type: Complicación (Cualquier Acción)
+        effect: Maldice al protagonista por su acción más reciente, que sufre [[Mala Suerte]].
+      - name: Salto
+        compacta: c6-CMP-0440
+        core: c8-ES-06797
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          Se mueve dos rangos de distancia de un solo impulso; tras un ataque a distancia, puede usarlo para acercarse
+          a su atacante.
+      - name: Morfina
+        compacta: c6-CMP-0443
+        requires: Terror, Pesadilla
+        type: Complicación (cualquier acción con Agonía, Agotado o Cargado de Culpa)
+        effect: >-
+          Cuando el adversario está a rango medio y un personaje no paga la Complicación de [[Agonía]], [[Agotado]] o
+          [[Cargado de Culpa]], recupera usos de Poderes Temibles según su severidad: 1 (Menor), 2 (Moderada) o 3
+          (Mayor).
+      - name: Impulso Obsesivo
+        compacta: c6-CMP-0447
+        core: c8-ES-06758
+        requires: Espanto o superior
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          El objetivo sufre a la vez [[Inmovilizado]] y [[Confundido]], aunque puede moverse y actuar dentro del
+          patrón que le impone el adversario: repite la misma acción cada turno hasta superar ambos efectos.
+      - name: Posesión
+        compacta: c6-CMP-0451
+        core: c8-ES-06785
+        type: Complicación (Melé)
+        effect: >-
+          Habita el cuerpo del atacante y elige su siguiente acción (Terror: las dos siguientes; Pesadilla: las tres
+          siguientes), con la mayor reserva entre la del anfitrión y la suya. El personaje puede resistirse como ante
+          cualquier influencia, lo que da al adversario Mejora +2 en su siguiente acción contra él. Otros PGN pueden
+          quedar poseídos para siempre, si el Guía Narrativo quiere.
+      - name: Halar
+        compacta: c6-CMP-0455
+        core: c8-ES-06746
+        type: Complicación (Cualquier Acción)
+        effect: Arrastra al atacante dos rangos de distancia hacia sí.
+      - name: Leer Mentes
+        compacta: c6-CMP-0458
+        core: c8-ES-06766
+        type: Complicación (Influencia)
+        effect: >-
+          Descubre algo importante del personaje: una Aspiración a corto plazo, su peor miedo, el nombre de su patrón
+          o el de un ser querido.
+      - name: Generar
+        compacta: c6-CMP-0461
+        core: c8-ES-06737
+        requires: Espanto o superior
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          Hace aparecer tantos Escalofríos como personajes jugadores haya en la escena, por medios mágicos o físicos
+          (larvas, guardias que acuden a una alarma); el Guía Narrativo elige sus cualidades.
+      - name: Llevarse el Espíritu
+        compacta: c6-CMP-0465
+        core: c8-ES-06769
+        requires: Terror, Pesadilla
+        injuries: Mitad
+        type: Complicación (Agarre)
+        effect: >-
+          Abre un portal a cualquier lugar (a menudo su guarida), que sigue abierto el resto de la escena, y arrastra a
+          la víctima: los dos salen del Área y cuentan como [[Fuera de Combate]] hasta que alguien los sigue o
+          vuelven.
+      - name: Impulso Destructor
+        compacta: c6-CMP-0470
+        core: c8-ES-06755
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Daña un objeto del equipo del oponente, que no se puede usar hasta repararlo con una acción de Artes,
+          Ciencia o Tecnología.
+      - name: Aullido Terrible
+        compacta: c6-CMP-0473
+        core: c8-ES-06686
+        requires: Espanto o superior
+        type: Complicación (Influencia)
+        effect: >-
+          El objetivo sufre [[Aterrorizado]]: no queda inmovilizado, sino obligado a huir. Terror, Pesadilla y
+          Espacio Destrozado: puede infligir [[Mareado]] o [[Aterrorizado]].
+      - name: Reversión Temporal
+        compacta: c6-CMP-0478
+        core: c8-ES-06793
+        requires: Pesadilla, Espacio Destrozado
+        type: Complicación (Cualquier Acción)
+        effect: >-
+          Rebobina el tiempo al inicio de la ronda: todos vuelven a la posición de entonces y quien ya actuó puede
+          elegir otras acciones; solo el adversario recuerda con claridad lo ocurrido. Una vez por ronda por
+          adversario.
+      - name: Embestida Impía
+        compacta: c6-CMP-0482
+        core: c8-ES-06713
+        requires: Espanto o superior
+        type: Complicación (Cualquier Ataque)
+        effect: >-
+          Lanza un ataque a distancia con dos etiquetas a elegir entre *Brutal*, *Dolorosa*, *Aturdidora* e
+          *Hiriente*.

@@ -18,7 +18,7 @@
 <a href="estados.html">Efectos de estado</a>
 <a href="trucos.html" aria-current="page">Trucos</a>
 <span class="pending" title="En preparación">Hechizos</span>
-<span class="pending" title="En preparación">Poderes Temibles</span>
+<a href="poderes-temibles.html">Poderes Temibles</a>
 </nav>
 <main>
 <h2>Trucos</h2>
@@ -31,9 +31,9 @@
 <colgroup><col class="c-name"><col class="c-cost"><col><col class="c-page"></colgroup>
 <thead><tr><th>Truco</th><th>Coste</th><th>Efecto</th><th>Pág.</th></tr></thead>
 <tbody>
-<tr id="asistir"><th scope="row">Asistir</th><td class="num" data-label="Coste">2</td><td data-label="Efecto">Tu acción exitosa se extiende a un aliado, que supera la dificultad de esa misma acción sin aciertos adicionales.</td><td class="num" data-label="Pág.">262</td></tr>
-<tr id="complicar"><th scope="row">Complicar</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Crea una Complicación al objetivo: Menor (1 acierto), Moderada (2) o Mayor (3). Si no la paga, obtienes un beneficio, como infligirle daño adicional, derribarlo, conseguir información personal sobre él o descubrir un secreto.</td><td class="num" data-label="Pág.">262</td></tr>
-<tr id="onda-expansiva"><th scope="row">Onda expansiva</th><td class="num" data-label="Coste">2</td><td data-label="Efecto">Aplica el efecto de tu acción a otro objetivo; si su dificultad es mayor, cubre la diferencia con aciertos. Se puede comprar varias veces en la misma acción.</td><td class="num" data-label="Pág.">263</td></tr>
+<tr id="asistir"><th scope="row">Asistir</th><td class="num" data-label="Coste">2</td><td data-label="Efecto">Tu acción exitosa se extiende a un aliado, que supera la dificultad de esa misma acción sin aciertos adicionales. El aliado debe estar dispuesto a hacer la misma acción y no haber actuado aún en la ronda.</td><td class="num" data-label="Pág.">262</td></tr>
+<tr id="complicar"><th scope="row">Complicar</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Crea una Complicación al objetivo: Menor (1 acierto), Moderada (2) o Mayor (3). Si no la paga, obtienes una ventaja sobre él, como infligirle daño, derribarlo, conseguir información personal suya o descubrir un secreto.</td><td class="num" data-label="Pág.">262</td></tr>
+<tr id="onda-expansiva"><th scope="row">Onda expansiva</th><td class="num" data-label="Coste">2</td><td data-label="Efecto">Aplica el efecto completo de tu acción, con los Trucos que hayas comprado, a otro objetivo; si su dificultad es mayor, cubre la diferencia con aciertos. Se puede comprar varias veces en la misma acción.</td><td class="num" data-label="Pág.">263</td></tr>
 <tr id="reforzar"><th scope="row">Reforzar</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Añade a la reserva tanto Ímpetu como aciertos gastes.</td><td class="num" data-label="Pág.">262</td></tr>
 </tbody>
 </table></div>
@@ -61,7 +61,7 @@
 <tr id="avanzar"><th scope="row">Avanzar<br><small>Requiere: Baza Movimiento Táctico</small></th><td class="num" data-label="Coste">1</td><td data-label="Efecto">En una acción de Iniciativa, pasas de rango medio a corto, o de corto a cercano, respecto a tu enemigo.</td><td class="num" data-label="Pág.">263</td></tr>
 <tr id="critico"><th scope="row">Crítico</th><td class="num" data-label="Coste">3</td><td data-label="Efecto">Inflige una herida adicional.</td><td class="num" data-label="Pág.">263</td></tr>
 <tr id="defensa-agil"><th scope="row">Defensa Ágil<br><small>Requiere: Baza Defensa Ágil</small></th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">En una acción de Iniciativa, Mejora igual a los aciertos gastados en tu primera acción Defensiva de esta ronda.</td><td class="num" data-label="Pág.">263</td></tr>
-<tr id="distraccion"><th scope="row">Distracción</th><td class="num" data-label="Coste">1</td><td data-label="Efecto">El objetivo sufre +1 a la dificultad en sus ataques de Combate a Distancia y Atletismo hasta el final de tu siguiente turno.</td><td class="num" data-label="Pág.">263</td></tr>
+<tr id="distraccion"><th scope="row">Distracción</th><td class="num" data-label="Coste">1</td><td data-label="Efecto">El objetivo sufre +1 a la dificultad en todos sus ataques hasta el final de tu siguiente turno. Un enemigo solo puede sufrir una Distracción por ronda.</td><td class="num" data-label="Pág.">263</td></tr>
 <tr id="esperar"><th scope="row">Esperar<br><small>Requiere: Baza Emboscador</small></th><td class="num" data-label="Coste">2</td><td data-label="Efecto">En la primera ronda de acción de protagonismo, interrumpes la acción de cualquier personaje para actuar antes que él, sabiendo ya lo que planea. Solo si aún no has actuado en la ronda.</td><td class="num" data-label="Pág.">263</td></tr>
 <tr id="finta"><th scope="row">Finta</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Mejora +1 por acierto al próximo ataque contra ese oponente, tuyo o del aliado que designes al comprar el Truco.</td><td class="num" data-label="Pág.">263</td></tr>
 </tbody>
@@ -148,7 +148,7 @@
 <tbody>
 <tr id="cambiar-actitud-integridad"><th scope="row">Cambiar Actitud</th><td class="num" data-label="Coste">2</td><td data-label="Efecto">La actitud de quien te influye hacia ti sube o baja un nivel; lo decide el jugador defensor.</td><td class="num" data-label="Pág.">265</td></tr>
 <tr id="intenciones-crueles"><th scope="row">Intenciones Crueles</th><td class="num" data-label="Coste">3</td><td data-label="Efecto">Logras una acción de influencia sobre quien te influye, sin aciertos adicionales.</td><td class="num" data-label="Pág.">265</td></tr>
-<tr id="resistir"><th scope="row">Resistir</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Cada acierto aumenta la dificultad para influir en tu personaje.</td><td class="num" data-label="Pág.">265</td></tr>
+<tr id="resistir"><th scope="row">Resistir</th><td class="num" data-label="Coste">1–3</td><td data-label="Efecto">Cada acierto añade +1 a la Integridad social de tu personaje, lo que dificulta influir en él.</td><td class="num" data-label="Pág.">265</td></tr>
 </tbody>
 </table></div>
 <h3 id="dados-de-maldicion">Trucos de Dados de Maldición</h3>

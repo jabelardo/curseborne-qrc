@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+- Section **Poderes Temibles** (`poderes-temibles.html`): the Compacta's 47 Dread Powers (ch. 6), 17 Acciones and
+  30 Reacciones. The English site has 45: this adds Nepente and Morfina. Each row shows the book's Requisito and
+  Heridas lines under the name and its Tipo line in a column; Morfina's Tipo is shortened to fit. The page also
+  explains the fields and summarises the box «Poderes Temibles como dados de maldición». Checked against the Core
+  (ch. 8): same rules for the 45 powers both books have; every entry carries its Core reference too.
+- **Written by Claude** (to review): the effects, page and group introductions, field explanation and box summary
+  in `data/dread_powers.yml`.
+- The Core is always checked as a secondary source (Jose, `AGENTS.md` rule 3). **Trucos** checked against it: every
+  Trick the Core has now carries its Core reference (66 of 72 entries; the Core lacks the weapon tags of Romper
+  Hueso, Electrocutar, Fragmentar, Ensartar, Confundir and Tambalear). The Core agrees with the Compacta's ch. 4
+  where the appendix shortens a rule, so Asistir, Onda expansiva, Complicar, Resistir and Distracción take the
+  missing details from it. Distracción applies to all the target's attacks, as in ch. 4 and the Core (Jose: the
+  English Compact's appendix limit to ranged and Atletismo attacks is an erratum; fixed in compacta-v1.4).
+- **Aullido Terrible** follows the corrected books (compacta-v1.4, core-v1.3): Terrors, Nightmares and Shattered
+  Spaces inflict Mareado *or* Aterrorizado, as in the English, not both.
+- **Written by Claude** (to review): the changed summaries of Asistir, Complicar, Onda expansiva, Distracción and
+  Resistir in `data/tricks.yml`.
+
 - Section **Trucos** (`trucos.html`): the 69 Tricks of the Compacta's appendix «Trucos» in its 12 groups (the
   English site has 8: this adds Etiquetas de Armas, Dados de Maldición, Hechizos and Adversarios, and the
   appendix's Baluarte, Avanzar, Esperar, Defensa Ágil and Aflojar el Golpe), plus three Compacta Tricks the appendix

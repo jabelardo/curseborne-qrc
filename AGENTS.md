@@ -21,18 +21,23 @@ which is in `original/` (git-ignored: **never commit or publish it**).
    translate its wording.
 2. **References go to the Edición Compacta in preference to the Core** (Jose, 2026-12-05), never to the English
    books. Give each entry a `compacta` reference (a label such as `A-CMP-xxxx`, or `text:phrase@label`) when the
-   Compacta has the rule, and a `core` one (`cN-ES-xxxxx`) when the Compacta lacks it (the status effects carry both);
-   the page shown is the Compacta's, or the Core's marked «LR». Compacta-only entries (e.g. the status effects Hueso
+   Compacta has the rule, and a `core` one (`cN-ES-xxxxx`) whenever the Core has it (rule 3); the page shown is the
+   Compacta's, or the Core's marked «LR» when the Compacta lacks the rule. Compacta-only entries (e.g. the status effects Hueso
    Roto and Empalado) are included. Run `tools/pages.py` after adding references.
-3. **Random Liminality is left out** for now (its tables only exist on the English site's server).
-4. Every summary is text written by Claude: list new or changed ones in `CHANGELOG.md` so Jose can review them.
-5. Lists keep Spanish alphabetical order. Exception: a Trick with `under` (the grapple Tricks) follows the Trick
+3. **Always check the Core as a secondary source** (Jose, 2026-12-05). Summarise from the Compacta, then read the
+   same entry in the Core: give it a `core` reference too when the Core has it, and report to Jose where the two books
+   differ (a rule, a number, a missing entry) instead of choosing silently. Wording-only differences («1 punto de
+   daño», «+1 de dificultad») follow the Compacta and the glossary.
+4. **Random Liminality is left out** for now (its tables only exist on the English site's server).
+5. Every summary is text written by Claude: list new or changed ones in `CHANGELOG.md` so Jose can review them.
+6. Lists keep Spanish alphabetical order. Exception: a Trick with `under` (the grapple Tricks) follows the Trick
    it depends on.
-6. `docs/` is generated: edit `data/`, `static/` or `tools/`, then run `python3 tools/build.py`.
-7. Don't create the GitHub repository (Jose does it) and commit or push only when he asks.
+7. `docs/` is generated: edit `data/`, `static/` or `tools/`, then run `python3 tools/build.py`.
+8. Don't create the GitHub repository (Jose does it) and commit or push only when he asks.
 
 ## Adding a section
 
-Follow the English site's section, find each entry in the Core ES `.typ` (its heading labels give the `compacta` and `core` references), write
-`data/<section>.yml`, add a builder to `BUILDERS` in `build.py`, run `pages.py` and `build.py`, and look
-at the pages (desktop and phone width) before saying it's done. Pilot first, approved by Jose, then the rest.
+Follow the English site's section, find each entry in the Compacta's `.typ` and then in the Core's (their heading
+labels give the `compacta` and `core` references), write `data/<section>.yml`, add a builder to `BUILDERS` in
+`build.py`, run `pages.py` and `build.py`, and look at the pages (desktop and phone width) before saying it's done.
+Pilot first, approved by Jose, then the rest.

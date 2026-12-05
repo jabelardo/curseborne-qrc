@@ -46,6 +46,7 @@ PAGES = json.loads((DATA / 'pages.json').read_text(encoding='utf-8'))
 STATUS = load('status_effects.yml')
 STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
 TRICKS = load('tricks.yml')
+DREAD = load('dread_powers.yml')
 
 
 def page_ref(entry, where):
@@ -267,10 +268,57 @@ def tricks():
     return {'trucos.html': layout('Trucos', nl.join(parts), 'tricks')}
 
 
+def dread_powers():
+    for g in DREAD['groups']:
+        for field in ('id', 'title', 'compacta', 'intro', 'powers'):
+            if not g.get(field):
+                errors.append(f'dread_powers.yml: group «{g.get("title", "?")}» has no «{field}»')
+        for p in g.get('powers') or []:
+            for field in ('name', 'compacta', 'type', 'effect'):
+                if not p.get(field):
+                    errors.append(f'dread_powers.yml: «{p.get("name", "?")}» has no «{field}»')
+    nl = '\n'
+    curse = DREAD['curse_dice']
+    toc = ' · '.join(f'<a href="#{g["id"]}">{html.escape(g["title"])}</a>' for g in DREAD['groups'])
+    parts = ['<h2>Poderes Temibles</h2>',
+             f'<p>{render(DREAD["intro"], where="dread_powers.yml")} '
+             f'<span class="page">(pág. {page_ref(DREAD, "dread_powers.yml")})</span></p>',
+             f'<p>{render(DREAD["fields"], where="dread_powers.yml")}</p>',
+             f'<p><strong>Poderes Temibles como dados de maldición:</strong> {render(curse["text"], where="dread_powers.yml")} '
+             f'<span class="page">(pág. {page_ref(curse, "dread_powers.yml curse_dice")})</span></p>',
+             f'<p class="toc">{toc}</p>']
+    used = set()
+    for g in DREAD['groups']:
+        rows = []
+        for p in sorted(g['powers'], key=lambda p: sort_key(p['name'])):
+            ident = slug(p['name'])
+            if ident in used:
+                errors.append(f'dread_powers.yml: «{p["name"]}» appears twice')
+            used.add(ident)
+            where = f'{p["name"]} ({g["title"]})'
+            notes = ''.join(f'<br><small>{label}: {render(str(p[key]), where=where)}</small>'
+                            for key, label in (('requires', 'Requisito'), ('injuries', 'Heridas')) if p.get(key))
+            rows.append(f'<tr id="{ident}"><th scope="row">{html.escape(p["name"])}{notes}</th>'
+                        f'<td data-label="Tipo">{render(p["type"], where=where)}</td>'
+                        f'<td data-label="Efecto">{render(p["effect"], where=where)}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(p, where)}</td></tr>')
+        parts.append(f'''<h3 id="{g["id"]}">{html.escape(g["title"])} <span class="page">(pág. {page_ref(g, g["title"])})</span></h3>
+<p>{render(g["intro"], where=g["title"])}</p>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col class="c-type"><col><col class="c-page"></colgroup>
+<thead><tr><th>Poder</th><th>Tipo</th><th>Efecto</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    return {'poderes-temibles.html': layout('Poderes Temibles', nl.join(parts), 'dread_powers')}
+
+
 # Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
 BUILDERS = {
     'status_effects': (lambda: STATUS, status_effects),
     'tricks': (lambda: TRICKS, tricks),
+    'dread_powers': (lambda: DREAD, dread_powers),
 }
 
 

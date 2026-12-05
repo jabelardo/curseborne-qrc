@@ -408,8 +408,7 @@ def spells():
              f'<p class="toc">{toc}</p>']
     files, used = {}, set()
     for lin, ps in groups:
-        parts.append(f'<h3 id="{lin["file"]}">{html.escape(lin["title"])}</h3>\n'
-                     f'<p>Prácticas de <a href="linajes/{lin["file"]}.html">{html.escape(lin["title"][0].lower() + lin["title"][1:])}</a>.</p>')
+        parts.append(f'<h3 id="{lin["file"]}">Prácticas de {html.escape(lin["title"][0].lower() + lin["title"][1:])}</h3>')
         for p in ps:
             rows = []
             for s in sorted(p['spells'], key=lambda s: sort_key(s['name'])):

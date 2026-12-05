@@ -9,8 +9,8 @@
   links are one line per Lineage with its Practices. The Practices keep their addresses (`hechizos.html#caos`), and
   each Lineage has one too (`hechizos.html#proscritos`). The builder refuses a Practice whose Lineage is not in
   `lineages.yml`.
-- **Written by Claude** (to review): «Prácticas de los Muertos.» (and of each Lineage), linked to the Lineage's page,
-  in place of the line «Práctica de los …» that was under each Practice.
+  The line «Práctica de los …» under each Practice is gone (the Lineage heading says it).
+- **Written by Claude** (to review): the Lineage headings on Hechizos, «Prácticas de los Muertos» and so on.
 
 - **Creación de personaje:** the picker area is two separate parts: the Lineage buttons with the Lineage's
   description under them, then the Family buttons with the Family descriptions under them. With «Todas» every

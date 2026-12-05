@@ -58,6 +58,9 @@ h4 { font-size: 1.2rem; }
 .page { color: var(--muted); white-space: nowrap; }
 h3 .page { font-size: 0.7em; font-weight: normal; }
 h4 .page { font-size: 0.8em; font-weight: normal; }
+h5 { color: var(--accent); font-size: 1.05rem; line-height: 1.25; margin: 1.2rem 0 0.6rem; }
+h5 .page { font-size: 0.85em; font-weight: normal; }
+h4.part { border-left: 3px solid var(--accent-2); padding-left: 0.6rem; margin-top: 1.8rem; }
 
 .link-list { padding-left: 1.2rem; }
 .link-list li { margin: 0.3rem 0; }
@@ -295,6 +298,6 @@ footer {
 @media print {
     body { background: #fff; color: #000; }
     header, nav, tbody tr:nth-child(even), thead th { background: none; }
-    a, h2, h3, h4, header h1 a { color: #000; }
+    a, h2, h3, h4, h5, header h1 a { color: #000; }
     .status .tip { display: none !important; }
 }

@@ -544,8 +544,8 @@ def lineages():
 # --- Character creation ----------------------------------------------------------------------------------------------
 
 ATTRIBUTE_AREAS = ('Mental', 'Físico', 'Social')
-CREATION_INSERTS = ('lineage_path', 'torments', 'families', 'roles', 'contacts', 'edges', 'inheritance', 'spells',
-                    'motifs', 'traits')
+CREATION_INSERTS = ('lineage_path_major', 'lineage_path_minor', 'torments', 'families_major', 'families_minor', 'roles',
+                    'contacts', 'edges', 'inheritance', 'spells', 'motifs', 'traits')
 
 
 def has_creation(lin):
@@ -602,12 +602,17 @@ def check_creation():
         for field in ('id', 'title', 'compacta', 'points'):
             if not st.get(field):
                 errors.append(f'character_creation.yml: step «{st.get("title", "?")}» has no «{field}»')
-        for ins in st.get('insert') or []:
-            if ins not in CREATION_INSERTS:
-                errors.append(f'character_creation.yml: step «{st.get("title", "?")}» inserts «{ins}» (one of {", ".join(CREATION_INSERTS)})')
-        for pt in st.get('points') or []:
-            if isinstance(pt, dict) and (not pt.get('text') or not (pt.get('compacta') or pt.get('core'))):
-                errors.append(f'character_creation.yml: step «{st.get("title", "?")}» has a point without text or reference')
+        for part in st.get('parts') or []:
+            for field in ('id', 'title', 'points'):
+                if not part.get(field):
+                    errors.append(f'character_creation.yml: a part of step «{st.get("title", "?")}» has no «{field}»')
+        for entry in [st, *(st.get('parts') or [])]:
+            for ins in entry.get('insert') or []:
+                if ins not in CREATION_INSERTS:
+                    errors.append(f'character_creation.yml: «{entry.get("title", "?")}» inserts «{ins}» (one of {", ".join(CREATION_INSERTS)})')
+            for pt in entry.get('points') or []:
+                if isinstance(pt, dict) and (not pt.get('text') or not (pt.get('compacta') or pt.get('core'))):
+                    errors.append(f'character_creation.yml: «{entry.get("title", "?")}» has a point without text or reference')
     for r in CREATION.get('roles') or []:
         for field in ('name', 'who', 'compacta', 'skills', 'attributes'):
             if not r.get(field):
@@ -674,7 +679,7 @@ def flowchart_targets():
     """The page ids the flowchart links to: the steps and the «to» of the note items."""
     fc = CREATION['flowchart']
     boxes = [fc['start'], *fc['rest'], *(b for br in fc['branches'] for b in br['boxes'])]
-    return {b['step'] for b in boxes} | {it['to'] for b in boxes for it in b['note'] if isinstance(it, dict)}
+    return {b.get('to') or b['step'] for b in boxes} | {it['to'] for b in boxes for it in b['note'] if isinstance(it, dict)}
 
 
 def flowchart_html():
@@ -691,7 +696,7 @@ def flowchart_html():
 
     def box(b):
         n, title = number[b['step']]
-        return (f'<div class="flow-box"><strong><a href="#{b["step"]}">{n}. {html.escape(b.get("label") or title)}</a></strong>'
+        return (f'<div class="flow-box"><strong><a href="#{b.get("to") or b["step"]}">{n}. {html.escape(b.get("label") or title)}</a></strong>'
                 f'<small>{" · ".join(item(it) for it in b["note"])}</small></div>')
 
     arrow = '<div class="flow-arrow" aria-hidden="true"></div>'
@@ -727,12 +732,12 @@ def creation_inserts(lin, base):
     path = lin['lineage_path']
     spells_by_name = spell_index()
 
-    def lineage_path():
+    def lineage_path(which):
+        key, label = ('major', 'Mayor') if which == 'major' else ('minor', 'Menor')
         return (f'<h4 id="senda-de-linaje">Senda de Linaje de los {html.escape(lin["name"])} '
                 f'<span class="page">(pág. {page_ref(path, f"{where}: lineage_path")})</span></h4>\n<ul class="facts">'
                 f'<li><strong>Habilidades de Senda:</strong> {skills_text(path["skills"])} (elige tres)</li>'
-                f'<li><strong>Atributos de Senda Mayor:</strong> {attributes_text(path["major"])}</li>'
-                f'<li><strong>Atributos de Senda Menor:</strong> {attributes_text(path["minor"])}</li></ul>')
+                f'<li><strong>Atributos de Senda {label}:</strong> {attributes_text(path[key])}</li></ul>')
 
     def torments():
         tor = lin['torments']
@@ -748,20 +753,20 @@ def creation_inserts(lin, base):
 </tbody>
 </table></div>'''
 
-    def families():
+    def families(which):
+        key, label = ('major', 'Senda Mayor') if which == 'major' else ('minor', 'Senda Menor')
         rows = []
         for f in sorted(lin['families'], key=lambda f: sort_key(f['name'])):
             w = f['name']
             secret = '<br>'.join(f'<a href="{base}hechizos/{slug(sp)}.html">{html.escape(sp)}</a>' for sp in f['secret_spells'])
             rows.append(f'<tr id="{slug(f["name"])}"{fam_attrs(f)}><th scope="row">{html.escape(f["name"])}</th>'
                         f'<td data-label="Habilidades">{skills_text(f["skills"])}</td>'
-                        f'<td data-label="Atributos (Senda Mayor)">{attributes_html(f["major"])}</td>'
-                        f'<td data-label="Atributos (Senda Menor)">{attributes_html(f["minor"])}</td>'
+                        f'<td data-label="Atributos ({label})">{attributes_html(f[key])}</td>'
                         f'<td data-label="Hechizos secretos">{secret}</td>'
                         f'<td class="num" data-label="Pág.">{page_ref(f, w)}</td></tr>')
         return f'''<div class="table-wrap"><table class="cards">
-<colgroup><col class="c-name"><col><col class="c-attrs"><col class="c-attrs"><col class="c-secret"><col class="c-page"></colgroup>
-<thead><tr><th>Familia</th><th>Habilidades de Senda (elige tres)</th><th>Atributos (Senda Mayor)</th><th>Atributos (Senda Menor)</th><th>Hechizos secretos</th><th>Pág.</th></tr></thead>
+<colgroup><col class="c-name"><col><col class="c-attrs"><col class="c-secret"><col class="c-page"></colgroup>
+<thead><tr><th>Familia</th><th>Habilidades de Senda (elige tres)</th><th>Atributos ({label})</th><th>Hechizos secretos</th><th>Pág.</th></tr></thead>
 <tbody>
 {nl.join(rows)}
 </tbody>
@@ -888,14 +893,17 @@ def creation_inserts(lin, base):
                         for t in CREATION['traits'])
         return f'<h4 id="rasgos-iniciales">Rasgos iniciales</h4>\n<ul class="facts">\n{items}\n</ul>'
 
-    return {'lineage_path': lineage_path, 'torments': torments, 'families': families, 'roles': roles,
+    return {'lineage_path_major': lambda: lineage_path('major'), 'lineage_path_minor': lambda: lineage_path('minor'),
+            'families_major': lambda: families('major'), 'families_minor': lambda: families('minor'),
+            'torments': torments, 'roles': roles,
             'contacts': contacts, 'edges': edges, 'inheritance': inheritance, 'spells': spells, 'motifs': motifs,
             'traits': traits}
 
 
 # Inserts that change with the Lineage: the id of the section that holds one block per Lineage. The common inserts
 # that have no id of their own get a wrapper section (roles, bazas), so the flowchart can link to them.
-LINEAGE_INSERTS = {'lineage_path': 'senda-de-linaje', 'torments': 'tormentos', 'families': 'familias',
+LINEAGE_INSERTS = {'lineage_path_major': 'senda-de-linaje-mayor', 'lineage_path_minor': 'senda-de-linaje-menor',
+                   'torments': 'tormentos', 'families_major': 'familias-mayor', 'families_minor': 'familias-menor',
                    'inheritance': 'herencia-y-condena', 'spells': 'hechizos', 'motifs': 'motivos'}
 COMMON_WRAPPERS = {'roles': 'roles', 'edges': 'bazas'}
 ID_ATTR = re.compile(r'(?<![\w-])id="([^"]+)"')
@@ -919,7 +927,8 @@ def creation():
         blocks = []
         for lin in lineages:
             f = lin['file']
-            inner = ID_ATTR.sub(lambda m: f'id="{f}-{m.group(1)}"', inserts[f][ins]())
+            # the links go to the section; ids inside a block would repeat (one block per Lineage, Mayor and Menor)
+            inner = re.sub(r' (?<![\w-])id="[^"]+"', '', inserts[f][ins]())
             blocks.append(f'<div class="lin" data-lin="{f}">\n<p class="lin-label">{html.escape(lin["title"])}</p>\n'
                           f'{inner}\n</div>')
         return f'<section id="{LINEAGE_INSERTS[ins]}" class="per-lineage">\n{none}\n{nl.join(blocks)}\n</section>'
@@ -955,18 +964,27 @@ def creation():
              f'<div class="fam-intro">\n{fam_cards}\n</div>',
              '<h3 id="pasos">Los pasos</h3>',
              flowchart_html()]
+    def insert_html(ins):
+        if ins in LINEAGE_INSERTS:
+            return per_lineage(ins)
+        if ins in COMMON_WRAPPERS:
+            return f'<section id="{COMMON_WRAPPERS[ins]}">\n{common[ins]()}\n</section>'
+        return common[ins]()
+
     for n, st in enumerate(CREATION['steps'], 1):
         w = f'step {st["title"]}'
         points = nl.join(point_item(pt, '', w) for pt in st['points'])
         parts.append(f'<h3 id="{st["id"]}">{n}. {html.escape(st["title"])} <span class="page">(pág. {page_ref(st, w)})</span></h3>\n'
                      f'<ul class="rules">\n{points}\n</ul>')
-        for ins in st.get('insert') or []:
-            if ins in LINEAGE_INSERTS:
-                parts.append(per_lineage(ins))
-            elif ins in COMMON_WRAPPERS:
-                parts.append(f'<section id="{COMMON_WRAPPERS[ins]}">\n{common[ins]()}\n</section>')
-            else:
-                parts.append(common[ins]())
+        parts.extend(insert_html(ins) for ins in st.get('insert') or [])
+        for part in st.get('parts') or []:
+            pw = f'part {part["title"]}'
+            page = f' <span class="page">(pág. {page_ref(part, pw)})</span>' if part.get('compacta') or part.get('core') else ''
+            points = nl.join(point_item(pt, '', pw) for pt in part['points'])
+            parts.append(f'<h4 class="part" id="{part["id"]}">{html.escape(part["title"])}{page}</h4>\n'
+                         f'<ul class="rules">\n{points}\n</ul>')
+            # the inserts' own headings go one level down under a part's
+            parts.extend(re.sub(r'<(/?)h4\b', r'<\1h5', insert_html(ins)) for ins in part.get('insert') or [])
     parts.append('</div>')
     body = nl.join(parts)
     ids = set(ID_ATTR.findall(body))

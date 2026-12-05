@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Creación de personaje:** steps 2 and 3 are split by Senda. «2. Linaje» keeps what applies either way (decide which
+  Path is the Senda Mayor, Attributes at 1), then «Linaje: Senda Mayor» (6 Skill points, at least 1 in each, 10
+  Attribute points, the Lineage's Mayor Attributes), «Linaje: Senda Menor» (3 and 4, its Menor Attributes) and
+  «Tormento de Linaje» (the same either way). «3. Familia» likewise: «Familia: Senda Mayor» and «Familia: Senda
+  Menor», each with a Families table showing only its own Attributes column. The chart's branch boxes link to these
+  sections, and their notes to the split tables. The steps' data gain `parts`.
+- **Written by Claude** (to review): the split points in `data/character_creation.yml` (from the former ones) and the
+  new lines «La Herencia y la Condena del Linaje son las tuyas (paso 6).» and «… de la Familia …».
+
 - **Creación de personaje:** a second row of buttons under the Lineage picker lists the chosen Lineage's Families,
   plus «Todas». Choosing a Family leaves only its rows in the Familias, Herencia y Condena (with the Lineage's row,
   since either can be the Senda Mayor) and Motivos tables, only its secret spells and, for the Hechiceros, only its

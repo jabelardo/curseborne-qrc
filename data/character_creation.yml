@@ -12,8 +12,10 @@
 #   steps           in the book's order: id, title, compacta, core (the step on the summary page, or its section),
 #                   points, insert
 #     points        bullets: a string, or {text, compacta, core} for a point with its own page
-#     insert        what follows the bullets, in order: lineage_path, torments, families, roles, contacts, edges,
-#                   inheritance, spells, motifs, traits
+#     insert        what follows the bullets, in order: lineage_path_major, lineage_path_minor, torments,
+#                   families_major, families_minor, roles, contacts, edges, inheritance, spells, motifs, traits
+#     parts         sub-sections after the step's own points (Linaje and Familia as Senda Mayor or Menor): id,
+#                   title, points, insert, and optionally compacta, core
 #   roles           name, who (a few words), compacta, core, skills (three), attributes [Mental, Físico, Social]
 #   own_role        the box «Crear tu propia Senda de Rol»: compacta, core, text
 #   contacts        where the suggested contact tags are: compacta, core
@@ -25,8 +27,8 @@
 #     start, rest   boxes for a whole step: step (a step id: the box shows its number and title and links to the
 #                   step), note: its items, a string or {text, to} (to: an id on the page, e.g. tormentos)
 #     question      the fork: which Path is the Senda Mayor
-#     branches      the two columns: answer (the label on its arrow), boxes (step, label in place of the step's
-#                   title, note)
+#     branches      the two columns: answer (the label on its arrow), boxes (step, to: the id it links to in place
+#                   of the step's, label in place of the step's title, note)
 compacta: text:Cada jugador crea un personaje Maldito como punto de entrada
 core: text:Cada jugador crea un personaje Maldito como punto de entrada
 intro: >-
@@ -58,43 +60,65 @@ steps:
         Decide si tu Linaje es tu Senda Mayor o una Senda Menor. Tu Familia será la otra: si el Linaje es Mayor, la
         Familia es Menor, y al revés.
       - Pon todos los Atributos en 1.
-      - >-
-        Elige tres de las cuatro Habilidades de Senda del Linaje y reparte entre ellas 6 puntos si es tu Senda Mayor
-        o 3 si es Menor.
-      - text: Con la Senda Mayor, cada una de esas tres Habilidades recibe al menos 1 punto.
-        core: text:Cada Habilidad debe tener al menos un punto asignado@c5-ES-04276
-      - >-
-        Reparte los puntos de Atributo de la Senda (10 si es Mayor, 4 si es Menor) como indica para cada ámbito: con
-        «Mental 3», repartes 3 puntos entre los tres Atributos Mentales como quieras.
-      - Elige un tormento de Linaje de la tabla, o inventa otro con la aprobación del Guía Narrativo.
-      - text: >-
-          Tú decides cuándo sucumbes a un tormento, aunque el Guía Narrativo puede tentarte. Al ceder ganas 1 dado de
-          maldición o 1 Ímpetu para el Círculo, y cada pregunta del Guía Narrativo que respondas («¿Cómo te hace
-          sentir esto?», «¿Quieres volver a hacerlo?»…) da Mejora +1 acumulable a la acción, hasta +3.
-        compacta: c3-CMP-0162
-        core: c5-ES-04293
-      - text: >-
-          **Opción:** al ceder a tu tormento de Linaje, en lugar de esa Mejora puedes ganar dados de maldición
-          temporales iguales a tu Entramado para el resto de la escena, o iguales al doble de tu Entramado; estos,
-          si no los has sangrado al final de la escena, eliminan todos tus dados de maldición y te hacen sucumbir a
-          tu Condena.
-        compacta: text:OPCIÓN DE TORMENTO DE LINAJE
-        core: text:temporales equivalentes al doble de su Entramado
-    insert: [lineage_path, torments]
+    parts:
+      - id: linaje-mayor
+        title: 'Linaje: Senda Mayor'
+        points:
+          - Elige tres de las cuatro Habilidades de Senda del Linaje y reparte entre ellas 6 puntos.
+          - text: Cada una de esas tres Habilidades recibe al menos 1 punto.
+            core: text:Cada Habilidad debe tener al menos un punto asignado@c5-ES-04276
+          - >-
+            Reparte los 10 puntos de Atributo de la Senda como indica para cada ámbito: con «Mental 3», repartes 3
+            puntos entre los tres Atributos Mentales como quieras.
+          - La Herencia y la Condena del Linaje son las tuyas (paso 6).
+        insert: [lineage_path_major]
+      - id: linaje-menor
+        title: 'Linaje: Senda Menor'
+        points:
+          - Elige tres de las cuatro Habilidades de Senda del Linaje y reparte entre ellas 3 puntos.
+          - Reparte los 4 puntos de Atributo de la Senda como indica para cada ámbito.
+        insert: [lineage_path_minor]
+      - id: tormento-de-linaje
+        title: Tormento de Linaje
+        points:
+          - Elige un tormento de Linaje de la tabla, o inventa otro con la aprobación del Guía Narrativo.
+          - text: >-
+              Tú decides cuándo sucumbes a un tormento, aunque el Guía Narrativo puede tentarte. Al ceder ganas 1 dado
+              de maldición o 1 Ímpetu para el Círculo, y cada pregunta del Guía Narrativo que respondas («¿Cómo te hace
+              sentir esto?», «¿Quieres volver a hacerlo?»…) da Mejora +1 acumulable a la acción, hasta +3.
+            compacta: c3-CMP-0162
+            core: c5-ES-04293
+          - text: >-
+              **Opción:** al ceder a tu tormento de Linaje, en lugar de esa Mejora puedes ganar dados de maldición
+              temporales iguales a tu Entramado para el resto de la escena, o iguales al doble de tu Entramado; estos,
+              si no los has sangrado al final de la escena, eliminan todos tus dados de maldición y te hacen sucumbir a
+              tu Condena.
+            compacta: text:OPCIÓN DE TORMENTO DE LINAJE
+            core: text:temporales equivalentes al doble de su Entramado
+        insert: [torments]
   - id: familia
     title: Familia
     compacta: text:Elige una Senda de Familia para tu personaje
     core: c5-ES-04332
     points:
       - Elige una de las Familias de tu Linaje. Será tu Senda Mayor si el Linaje es Menor, y al revés.
-      - >-
-        Elige tres de sus cuatro Habilidades de Senda y reparte entre ellas 6 puntos si es tu Senda Mayor o 3 si es
-        Menor.
-      - text: Con la Senda Mayor, cada una de esas tres Habilidades recibe al menos 1 punto.
-        core: text:en función de las fortalezas de su familia
-      - Reparte sus puntos de Atributo (10 si es Mayor, 4 si es Menor) como indica para cada ámbito.
       - Tu Familia te da acceso a sus hechizos secretos y a sus Motivos (paso 6).
-    insert: [families]
+    parts:
+      - id: familia-mayor
+        title: 'Familia: Senda Mayor'
+        points:
+          - Elige tres de sus cuatro Habilidades de Senda y reparte entre ellas 6 puntos.
+          - text: Cada una de esas tres Habilidades recibe al menos 1 punto.
+            core: text:en función de las fortalezas de su familia
+          - Reparte sus 10 puntos de Atributo como indica para cada ámbito.
+          - La Herencia y la Condena de la Familia son las tuyas (paso 6).
+        insert: [families_major]
+      - id: familia-menor
+        title: 'Familia: Senda Menor'
+        points:
+          - Elige tres de sus cuatro Habilidades de Senda y reparte entre ellas 3 puntos.
+          - Reparte sus 4 puntos de Atributo como indica para cada ámbito.
+        insert: [families_minor]
   - id: rol
     title: Rol
     compacta: c3-CMP-0021
@@ -578,29 +602,33 @@ flowchart:
     - answer: El Linaje
       boxes:
         - step: linaje
+          to: linaje-mayor
           label: 'Linaje: Senda Mayor'
           note:
-            - {text: 6 puntos en 3 Habilidades, to: senda-de-linaje}
-            - {text: 10 puntos de Atributo, to: senda-de-linaje}
-            - {text: tormento de Linaje, to: tormentos}
+            - {text: 6 puntos en 3 Habilidades, to: senda-de-linaje-mayor}
+            - {text: 10 puntos de Atributo, to: senda-de-linaje-mayor}
+            - {text: tormento de Linaje, to: tormento-de-linaje}
         - step: familia
+          to: familia-menor
           label: 'Familia: Senda Menor'
           note:
-            - {text: 3 puntos en 3 Habilidades, to: familias}
-            - {text: 4 puntos de Atributo, to: familias}
+            - {text: 3 puntos en 3 Habilidades, to: familias-menor}
+            - {text: 4 puntos de Atributo, to: familias-menor}
     - answer: La Familia
       boxes:
         - step: linaje
+          to: linaje-menor
           label: 'Linaje: Senda Menor'
           note:
-            - {text: 3 puntos en 3 Habilidades, to: senda-de-linaje}
-            - {text: 4 puntos de Atributo, to: senda-de-linaje}
-            - {text: tormento de Linaje, to: tormentos}
+            - {text: 3 puntos en 3 Habilidades, to: senda-de-linaje-menor}
+            - {text: 4 puntos de Atributo, to: senda-de-linaje-menor}
+            - {text: tormento de Linaje, to: tormento-de-linaje}
         - step: familia
+          to: familia-mayor
           label: 'Familia: Senda Mayor'
           note:
-            - {text: 6 puntos en 3 Habilidades, to: familias}
-            - {text: 10 puntos de Atributo, to: familias}
+            - {text: 6 puntos en 3 Habilidades, to: familias-mayor}
+            - {text: 10 puntos de Atributo, to: familias-mayor}
   rest:
     - step: rol
       note:

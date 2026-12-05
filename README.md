@@ -16,7 +16,7 @@ the *Edición Compacta* when it has the rule; otherwise to the Core rulebook (*L
 | `data/status_effects.yml` | Status effects. |
 | `data/tricks.yml` | Tricks, by group (from the Compacta's appendix «Trucos»). |
 | `data/dread_powers.yml` | Dread Powers: Acciones and Reacciones (Compacta, ch. 6). |
-| `data/spells.yml` | Spells by Practice, with their advances (Compacta, ch. 5). Each spell also gets its own page, `hechizos/<slug>.html`. |
+| `data/spells.yml` | Spells by Practice, with their advances (Compacta, ch. 5). `hechizos.html` groups the Practices by Lineage, in `lineages.yml` order. Each spell also gets its own page, `hechizos/<slug>.html`. |
 | `data/lineages.yml` | The five Lineages (Compacta, ch. 2): the index `linajes.html` and one page per Lineage, `linajes/<file>.html`, with its rules, Families and background, plus each Lineage's character creation options (Path Skills and Attributes, Torments, secret spells, Motivos). |
 | `data/character_creation.yml` | Character creation (Compacta, ch. 3): the steps (Linaje and Familia split by Senda Mayor and Menor), Roles, contact tags, Bazas, starting traits and the chart of the steps. Builds `creacion.html`: the chart and the steps with the options of every Lineage whose options are in `lineages.yml`; `static/creacion.js` shows the chosen one and, if a Family is chosen too, only that Family's rows (`creacion.html?linaje=<file>&familia=<slug>`). `creacion/<file>.html` only redirect there (the former per-Lineage pages). |
 | `data/pages.json` | The page of each book reference (`compacta`, `core`). Written by `tools/pages.py`. |

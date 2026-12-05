@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Efectos de estado:** quick links under the intro to the three tables (Combate · Social · Generales), like the
+  ones on Trucos.
+- **Hechizos:** the Practices are grouped by Lineage, in the order of the Linajes page (Muertos, Hambrientos,
+  Proscritos, Primordiales, Hechiceros), each Lineage's Practices in alphabetical order under its heading. The quick
+  links are one line per Lineage with its Practices. The Practices keep their addresses (`hechizos.html#caos`), and
+  each Lineage has one too (`hechizos.html#proscritos`). The builder refuses a Practice whose Lineage is not in
+  `lineages.yml`.
+- **Written by Claude** (to review): «Prácticas de los Muertos.» (and of each Lineage), linked to the Lineage's page,
+  in place of the line «Práctica de los …» that was under each Practice.
+
 - **Creación de personaje:** the picker area is two separate parts: the Lineage buttons with the Lineage's
   description under them, then the Family buttons with the Family descriptions under them. With «Todas» every
   Family of the chosen Lineage is described, one line each; choosing a Family leaves only its line. Each row of

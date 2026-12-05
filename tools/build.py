@@ -184,8 +184,11 @@ def status_effects():
             if t not in STATUS_GROUPS:
                 errors.append(f'status_effects.yml: «{e["name"]}» has type «{t}» (must be one of {", ".join(STATUS_GROUPS)})')
     page = page_ref(STATUS, 'status_effects.yml')
+    titles = {group: GROUP_TITLES.get(group, group) for group in STATUS_GROUPS}
+    toc = ' · '.join(f'<a href="#{slug(t)}">{html.escape(t)}</a>' for t in titles.values())
     parts = ['<h2>Efectos de estado</h2>',
-             f'<p>{render(STATUS["intro"], where="status_effects.yml")} <span class="page">(pág. {page})</span></p>']
+             f'<p>{render(STATUS["intro"], where="status_effects.yml")} <span class="page">(pág. {page})</span></p>',
+             f'<p class="toc">{toc}</p>']
     with_id = set()
     nl = '\n'
     for group in STATUS_GROUPS:
@@ -200,7 +203,7 @@ def status_effects():
                         f'<td data-label="Qué hace">{render(e["summary"], where=e["name"])}</td>'
                         f'<td data-label="Resolución">{render(e["resolution"], where=e["name"])}</td>'
                         f'<td class="num" data-label="Pág.">{page_ref(e, e["name"])}</td></tr>')
-        parts.append(f'''<h3>{GROUP_TITLES.get(group, group)}</h3>
+        parts.append(f'''<h3 id="{slug(titles[group])}">{html.escape(titles[group])}</h3>
 <div class="table-wrap"><table class="cards">
 <colgroup><col class="c-name"><col><col><col class="c-page"></colgroup>
 <thead><tr><th>Efecto</th><th>Qué hace</th><th>Resolución</th><th>Pág.</th></tr></thead>
@@ -386,8 +389,17 @@ def spells():
                     if not a.get(field):
                         errors.append(f'spells.yml: «{s.get("name", "?")}», advance «{a.get("name", "?")}» has no «{field}»')
     nl = '\n'
-    practices = sorted(SPELLS['practices'], key=lambda p: sort_key(p['name']))
-    toc = ' · '.join(f'<a href="#{slug(p["name"])}">{html.escape(p["name"])}</a>' for p in practices)
+    lineages = (LINEAGES or {}).get('lineages', [])
+    known = {lin['name'] for lin in lineages}
+    for p in SPELLS['practices']:
+        if p.get('lineage') not in known:
+            errors.append(f'spells.yml: practice «{p.get("name", "?")}» has lineage «{p.get("lineage")}», not a Lineage in lineages.yml')
+    groups = [(lin, sorted((p for p in SPELLS['practices'] if p.get('lineage') == lin['name']), key=lambda p: sort_key(p['name'])))
+              for lin in lineages]
+    groups = [(lin, ps) for lin, ps in groups if ps]
+    toc = '<br>\n'.join(f'<a href="#{lin["file"]}">{html.escape(lin["name"])}</a>: '
+                        + ' · '.join(f'<a href="#{slug(p["name"])}">{html.escape(p["name"])}</a>' for p in ps)
+                        for lin, ps in groups)
     casting, fields = SPELLS['casting'], SPELLS['fields']
     parts = ['<h2>Hechizos</h2>',
              f'<p>{render(SPELLS["intro"], where="spells.yml")} <span class="page">(pág. {page_ref(SPELLS, "spells.yml")})</span></p>',
@@ -395,17 +407,19 @@ def spells():
              f'<p>{render(fields["text"], where="spells.yml")} <span class="page">(pág. {page_ref(fields, "spells.yml fields")})</span></p>',
              f'<p class="toc">{toc}</p>']
     files, used = {}, set()
-    for p in practices:
-        rows = []
-        for s in sorted(p['spells'], key=lambda s: sort_key(s['name'])):
-            ident = slug(s['name'])
-            if ident in used:
-                errors.append(f'spells.yml: «{s["name"]}» appears twice')
-            used.add(ident)
-            rows.append(spell_row(s, '', f'{s["name"]} ({p["name"]})', row_id=ident))
-            files[f'hechizos/{ident}.html'] = spell_page(s, p)
-        parts.append(f'''<h3 id="{slug(p["name"])}">{html.escape(p["name"])} <span class="page">(pág. {page_ref(p, p["name"])})</span></h3>
-<p>Práctica de los {html.escape(p["lineage"])}.</p>
+    for lin, ps in groups:
+        parts.append(f'<h3 id="{lin["file"]}">{html.escape(lin["title"])}</h3>\n'
+                     f'<p>Prácticas de <a href="linajes/{lin["file"]}.html">{html.escape(lin["title"][0].lower() + lin["title"][1:])}</a>.</p>')
+        for p in ps:
+            rows = []
+            for s in sorted(p['spells'], key=lambda s: sort_key(s['name'])):
+                ident = slug(s['name'])
+                if ident in used:
+                    errors.append(f'spells.yml: «{s["name"]}» appears twice')
+                used.add(ident)
+                rows.append(spell_row(s, '', f'{s["name"]} ({p["name"]})', row_id=ident))
+                files[f'hechizos/{ident}.html'] = spell_page(s, p)
+            parts.append(f'''<h4 id="{slug(p["name"])}">{html.escape(p["name"])} <span class="page">(pág. {page_ref(p, p["name"])})</span></h4>
 <div class="table-wrap"><table class="cards">
 {SPELLS_HEAD}
 <tbody>

@@ -1,0 +1,16 @@
+# Site-wide settings. The visible strings are Spanish, written by Claude (they have no source in the Core).
+title: Resumen de reglas de Curseborne
+subtitle: Referencia rápida de las reglas de Curseborne en español
+# Sections in menu order. A section with no data yet shows as «en preparación». `file` is the page's address.
+sections:
+  - { id: lineages, title: Linajes, file: linajes.html }
+  - { id: chargen, title: Creación de personaje, file: creacion.html }
+  - { id: status_effects, title: Efectos de estado, file: estados.html }
+  - { id: tricks, title: Trucos, file: trucos.html }
+  - { id: spells, title: Hechizos, file: hechizos.html }
+  - { id: dread_powers, title: Poderes Temibles, file: poderes-temibles.html }
+welcome: >-
+  Este sitio resume las reglas de *Curseborne* para tenerlas a mano durante la partida, sin ambientación ni
+  ejemplos. Cada entrada indica la página de la *Edición Compacta* en español donde está la regla completa; si
+  la regla solo está en el *Libro de Reglas*, la página va precedida de «LR».
+footer: Resumen no oficial hecho por aficionados; no sustituye al Libro de Reglas.

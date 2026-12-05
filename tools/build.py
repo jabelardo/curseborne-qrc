@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Build the static site in docs/ from data/*.yml, data/pages.json and static/.
+
+    python3 tools/build.py
+
+Needs only PyYAML. docs/ is deleted and written from scratch: don't edit it by hand. If any data is incomplete (a
+missing field, book reference, page, or status effect that a [[link]] points to), nothing is written and the problems are listed.
+The data and the visible strings are Spanish; everything else is English.
+"""
+import html
+import json
+import re
+import shutil
+import sys
+import unicodedata
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / 'data'
+OUTPUT = ROOT / 'docs'
+STATUS_GROUPS = ['Combate', 'Social', 'General']   # the Core's tags; General = no tag
+GROUP_TITLES = {'General': 'Generales'}
+
+errors = []
+
+
+def load(name):
+    path = DATA / name
+    return yaml.safe_load(path.read_text(encoding='utf-8')) if path.exists() else None
+
+
+def slug(text):
+    s = unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+
+
+def sort_key(text):
+    """Spanish alphabetical order: ignore accents and case."""
+    return unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()
+
+
+SITE = load('site.yml')
+PAGES = json.loads((DATA / 'pages.json').read_text(encoding='utf-8'))
+STATUS = load('status_effects.yml')
+STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
+
+
+def page_ref(entry, where):
+    """The page shown for an entry: the Compacta's when it has one, otherwise the Core's, marked «LR»."""
+    for book, prefix in (('compacta', ''), ('core', 'LR ')):
+        ref = entry.get(book)
+        if ref:
+            page = PAGES.get(book, {}).get(ref)
+            if page is None:
+                errors.append(f'{where}: {book} reference «{ref}» has no page; run tools/pages.py')
+                return '?'
+            return f'{prefix}{page}'
+    errors.append(f'{where}: no `compacta` or `core` reference')
+    return '?'
+
+
+# --- Text markup -----------------------------------------------------------------------------------------------------
+
+LINK = re.compile(r'\[\[([^\]|]+)(?:\|([^\]]+))?\]\]')
+
+
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'\*(.+?)\*', r'<em>\1</em>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', r'<a href="\2">\1</a>', s)
+    return s
+
+
+def render(s, base='', where='', tips=True):
+    """Turn the data markup into HTML. With tips=False, [[links]] become plain italics (no card inside a card)."""
+    parts, last = [], 0
+    for m in LINK.finditer(s or ''):
+        parts.append(inline(s[last:m.start()]))
+        name, shown = m.group(1).strip(), (m.group(2) or m.group(1)).strip()
+        if name not in STATUS_BY_NAME:
+            errors.append(f'{where}: [[{name}]] is not a status effect in data/status_effects.yml')
+            parts.append(html.escape(shown))
+        elif not tips:
+            parts.append(f'<em>{html.escape(shown)}</em>')
+        else:
+            parts.append(status_tip(STATUS_BY_NAME[name], shown, base))
+        last = m.end()
+    parts.append(inline((s or '')[last:]))
+    return ''.join(parts)
+
+
+def status_tip(e, shown, base):
+    """A status effect's name with its pop-up card (on hover or tap) and a link to its row."""
+    tags = ', '.join(t for t in e['types'] if t != 'General')
+    page = page_ref(e, e['name'])
+    meta = f'{tags} · pág. {page}' if tags else f'pág. {page}'
+    return (f'<span class="status" tabindex="0"><a href="{base}estados.html#{slug(e["name"])}">{html.escape(shown)}</a>'
+            f'<span class="tip" role="tooltip"><strong>{html.escape(e["name"])}</strong> <em>{meta}</em>'
+            f'<span>{render(e["summary"], base, e["name"], tips=False)}</span>'
+            f'<span class="resolution"><strong>Resolución:</strong> {render(e["resolution"], base, e["name"], tips=False)}</span>'
+            f'</span></span>')
+
+
+# --- Common layout ---------------------------------------------------------------------------------------------------
+
+def built_sections():
+    return {s['id'] for s in SITE['sections'] if s['id'] in BUILDERS and BUILDERS[s['id']][0]() is not None}
+
+
+def layout(title, body, current='', base=''):
+    built = built_sections()
+    links = []
+    for s in SITE['sections']:
+        if s['id'] in built:
+            mark = ' aria-current="page"' if s['id'] == current else ''
+            links.append(f'<a href="{base}{s["file"]}"{mark}>{html.escape(s["title"])}</a>')
+        else:
+            links.append(f'<span class="pending" title="En preparación">{html.escape(s["title"])}</span>')
+    full_title = f'{html.escape(title)} · {html.escape(SITE["title"])}' if title else html.escape(SITE['title'])
+    home_mark = ' aria-current="page"' if current == 'home' else ''
+    nl = '\n'
+    return f'''<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{full_title}</title>
+<link rel="stylesheet" href="{base}style.css">
+</head>
+<body>
+<header>
+<h1><a href="{base}index.html">{html.escape(SITE["title"])}</a></h1>
+<p>{html.escape(SITE["subtitle"])}</p>
+</header>
+<nav>
+<a href="{base}index.html"{home_mark}>Inicio</a>
+{nl.join(links)}
+</nav>
+<main>
+{body}
+</main>
+<footer>
+<p>{render(SITE["footer"])}</p>
+</footer>
+</body>
+</html>
+'''
+
+
+# --- Pages -----------------------------------------------------------------------------------------------------------
+
+def home():
+    built = built_sections()
+    items = []
+    for s in SITE['sections']:
+        if s['id'] in built:
+            items.append(f'<li><a href="{s["file"]}">{html.escape(s["title"])}</a></li>')
+        else:
+            items.append(f'<li><span class="pending">{html.escape(s["title"])}</span> <small>(en preparación)</small></li>')
+    nl = '\n'
+    body = f'''<h2>Bienvenida</h2>
+<p>{render(SITE["welcome"])}</p>
+<h3>Contenido</h3>
+<ul class="link-list">
+{nl.join(items)}
+</ul>'''
+    return {'index.html': layout('', body, 'home')}
+
+
+def status_effects():
+    for e in STATUS['effects']:
+        for field in ('name', 'types', 'summary', 'resolution'):
+            if not e.get(field):
+                errors.append(f'status_effects.yml: «{e.get("name", "?")}» has no «{field}»')
+        for t in e.get('types') or []:
+            if t not in STATUS_GROUPS:
+                errors.append(f'status_effects.yml: «{e["name"]}» has type «{t}» (must be one of {", ".join(STATUS_GROUPS)})')
+    page = page_ref(STATUS, 'status_effects.yml')
+    parts = ['<h2>Efectos de estado</h2>',
+             f'<p>{render(STATUS["intro"], where="status_effects.yml")} <span class="page">(pág. {page})</span></p>']
+    with_id = set()
+    nl = '\n'
+    for group in STATUS_GROUPS:
+        rows = []
+        effects = sorted((e for e in STATUS['effects'] if group in (e.get('types') or [])), key=lambda e: sort_key(e['name']))
+        for e in effects:
+            ident = slug(e['name'])
+            id_attr = '' if ident in with_id else f' id="{ident}"'   # an effect in two groups: the first row gets the id
+            with_id.add(ident)
+            note = f'<br><small>{render(e["note"], where=e["name"])}</small>' if e.get('note') else ''
+            rows.append(f'<tr{id_attr}><th scope="row">{html.escape(e["name"])}{note}</th>'
+                        f'<td data-label="Qué hace">{render(e["summary"], where=e["name"])}</td>'
+                        f'<td data-label="Resolución">{render(e["resolution"], where=e["name"])}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(e, e["name"])}</td></tr>')
+        parts.append(f'''<h3>{GROUP_TITLES.get(group, group)}</h3>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col><col class="c-page"></colgroup>
+<thead><tr><th>Efecto</th><th>Qué hace</th><th>Resolución</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    return {'estados.html': layout('Efectos de estado', nl.join(parts), 'status_effects')}
+
+
+# Each section id: (function returning its data, or None if there is none yet; function returning {file: html}).
+BUILDERS = {
+    'status_effects': (lambda: STATUS, status_effects),
+}
+
+
+def main():
+    files = dict(home())
+    for ident, (data, build) in BUILDERS.items():
+        if data() is not None:
+            files.update(build())
+    if errors:
+        for e in dict.fromkeys(errors):
+            print('ERROR', e, file=sys.stderr)
+        sys.exit(1)
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    OUTPUT.mkdir()
+    for name, content in files.items():
+        target = OUTPUT / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding='utf-8')
+    for asset in (ROOT / 'static').iterdir():
+        shutil.copy2(asset, OUTPUT / asset.name)
+    (OUTPUT / '.nojekyll').write_text('')
+    print(f'{len(files)} pages → {OUTPUT.relative_to(ROOT)}/')
+
+
+if __name__ == '__main__':
+    main()

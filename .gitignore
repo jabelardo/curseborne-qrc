@@ -1,0 +1,8 @@
+# Local copy of the English site (spandexandy.net): for reference only, never published.
+original/
+__pycache__/
+*.pyc
+.vscode/
+
+# Local check screenshots.
+.screenshots/

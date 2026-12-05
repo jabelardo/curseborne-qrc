@@ -1,0 +1,350 @@
+# Status effects (Edición Compacta, ch. 4, and Core ES, ch. 4, «Efectos de estado»).
+#
+# Summaries written by Claude from the Spanish text of the book the page points to (the Compacta when it has the
+# entry), using its terms: «herida» in lowercase, «+1 a la dificultad».
+# Fields of each effect:
+#   name        as in the book, without the tag in brackets
+#   types       Combate, Social or General (General = the book gives it no tag)
+#   compacta    Compacta label (A-CMP-xxxx); the page shown comes from here when present
+#   core        Core label (c4-ES-xxxxx); the page shown comes from here only if there is no `compacta`
+#               (either may also be «text:phrase», a phrase found on exactly one page of that book's PDF;
+#               tools/pages.py turns labels and phrases into page numbers)
+#   summary     what it does, in one or two sentences
+#   resolution  how it is resolved
+#   note        optional, shown under the name
+# Markup in the texts: [[Name]] links another status effect (and shows its card), *italics*, **bold**.
+
+compacta: A-CMP-0104
+core: c4-ES-03516
+intro: >-
+  Los efectos de estado son condiciones duraderas que afectan a un personaje hasta que se resuelven. Se obtienen
+  por Trucos, hechizos o habilidades especiales, como daño adicional, al no pagar una Complicación, por fuentes de
+  daño indirectas o como resultado de una negociación difícil. Aplicados a una ubicación, generan un efecto de
+  área.
+
+effects:
+  - name: Abatido
+    types: [Social]
+    compacta: A-CMP-0140
+    core: c4-ES-03526
+    summary: Abrumado por la tristeza, la culpa o el miedo; las acciones de influencia contra él obtienen Ventaja Social +1.
+    resolution: Se resuelve al obtener [[Revitalizado]] o [[Inspirado]], o con una habilidad especial apropiada.
+
+  - name: Agarrado
+    types: [Combate]
+    compacta: A-CMP-0172
+    core: c4-ES-03529
+    summary: >-
+      Sujeto en un agarre, no puede comprar Trucos de Defensa. En sus ataques puede soltarse (*Soltarse*, 1 acierto)
+      o invertir el agarre (*Someter*, 2); quien agarra puede inmovilizar (*Inmovilizar*, 1) o lanzar a su oponente
+      un rango de distancia (*Lanzar persona*, 2).
+    resolution: Se resuelve comprando *Soltarse*, *Someter* o *Lanzar persona*, o si alguien más rompe el agarre.
+
+  - name: Agonía
+    types: [Combate]
+    compacta: A-CMP-0119
+    core: c4-ES-03536
+    summary: >-
+      Dolor insoportable: Complicación Moderada en todas las acciones. Si no se paga, cae tendido, no puede hacer
+      acciones mixtas en su siguiente turno o pasa a estar [[Aturdido]], a discreción del Guía Narrativo.
+    resolution: Se resuelve con primeros auxilios, con dos rondas sin acciones físicas o al no pagar la Complicación.
+
+  - name: Agotado
+    types: [General]
+    compacta: A-CMP-0158
+    core: c4-ES-03539
+    summary: >-
+      Sin reservas por falta de sueño o presión extrema: Complicación Moderada en todas las acciones hasta que
+      duerma. Si no se paga, sufre alucinaciones, pérdida de memoria a corto plazo u otro efecto de estado
+      apropiado.
+    resolution: Se resuelve descansando ocho horas o con una habilidad adecuada.
+
+  - name: Ardiendo
+    types: [General]
+    compacta: A-CMP-0131
+    core: c4-ES-03542
+    summary: En llamas por una zona en llamas o una fuente mágica; sufre 1 herida al final de cada uno de sus turnos.
+    resolution: Se resuelve si gasta la acción de su turno en apagarse, o si otro la gasta por él.
+
+  - name: Asombrado
+    types: [Social]
+    compacta: A-CMP-0122
+    core: c4-ES-03545
+    summary: >-
+      Absorto en algo que desafía toda explicación, ignora todo lo demás: +1 a la dificultad y Complicación Moderada
+      en las acciones que desvíen su atención; si no la paga, queda [[Mareado]].
+    resolution: Se resuelve al terminar la escena, o cuando el desencadenante termina o sale de escena.
+
+  - name: Aterrorizado
+    types: [Social]
+    compacta: A-CMP-0218
+    core: c4-ES-03548
+    summary: >-
+      Miedo incontrolable: Complicación Moderada en toda acción que no sea huir; si no la paga, su siguiente acción
+      es huir de la fuente de su miedo.
+    resolution: Se resuelve al alejarse más de un rango largo de la fuente durante más de una ronda, o al terminar la escena.
+
+  - name: Aturdido
+    types: [Combate]
+    compacta: A-CMP-0212
+    core: c4-ES-03551
+    summary: >-
+      Paralizado por el daño o la conmoción: Complicación Moderada en todas las acciones; si no la paga, solo puede
+      hacer una acción refleja en su siguiente turno.
+    resolution: Se resuelve con primeros auxilios, pagando la Complicación o al terminar la escena.
+
+  - name: Cargado de Culpa
+    types: [Social]
+    compacta: A-CMP-0179
+    core: c4-ES-03554
+    summary: >-
+      Siente que debe expiar sus culpas: Complicación Menor en cada acción que no busque redimirlo. Si no la paga,
+      mejora su actitud hacia la persona o institución con la que se siente culpable; si ya era positiva, forma un
+      vínculo de simpatía de 1 o sube uno existente en 1 nivel.
+    resolution: Se resuelve pagando la Complicación, redimiéndose o al final de la sesión.
+
+  - name: Confundido
+    types: [Social]
+    compacta: A-CMP-0137
+    core: c4-ES-03557
+    summary: >-
+      Desconcertado y lento de reflejos: +1 a la dificultad en las acciones que exigen agudeza mental (argumentar,
+      resistir la influencia, buscar pistas, disparar con precisión). Un adversario Confundido baja un nivel la
+      Complicación de sus Poderes Temibles reactivos, hasta un mínimo de Menor.
+    resolution: Se resuelve gastando un turno en reorientarse, o al final de la escena.
+
+  - name: Drenado
+    types: [General]
+    compacta: A-CMP-0152
+    core: c4-ES-03560
+    summary: >-
+      Una fuente sobrenatural le ha drenado recuerdos, alma o energía: no recuerda lo ocurrido y sufre una
+      Complicación Moderada en las acciones mentales. Si no la paga, la Complicación pasa a Mayor o pierde para
+      siempre una parte de sí; si vuelve a sufrir este efecto o no paga la versión Mayor, puede convertirse en Dron
+      hasta el final de la historia.
+    resolution: Se resuelve pagando la Complicación o recuperando la esencia drenada por medios mágicos o médicos.
+
+  - name: Empalado
+    types: [Combate]
+    compacta: A-CMP-0185
+    summary: >-
+      Cuenta como [[Agarrado]], pero cada intento de soltarse lleva una Complicación Moderada; si no la paga, sufre 1
+      herida y [[Herida Agravada]] o [[Sangrando]], a elección del jugador (no el mismo efecto dos veces).
+    resolution: Se resuelve al quedar libre del agarre.
+
+  - name: Exposición
+    types: [General]
+    compacta: A-CMP-0161
+    core: c4-ES-03563
+    summary: "Calor o frío extremos: cada Complicación cuesta 1 acierto más (Menor 2, Moderada 3, Mayor 4)."
+    resolution: Se resuelve con primeros auxilios, o dos rondas después de abandonar la zona donde lo obtuvo.
+
+  - name: Favor Inesperado
+    types: [Social]
+    compacta: A-CMP-0221
+    core: c4-ES-03566
+    summary: >-
+      Debe un favor que no quiere hacer, elegido por su jugador; hasta cumplirlo, aquel a quien se lo debe tiene
+      Ventaja Social +1 en las acciones de influencia sobre él.
+    resolution: Se resuelve al emprender la tarea.
+
+  - name: Fuera de Combate
+    types: [Combate]
+    compacta: A-CMP-0215
+    core: c4-ES-03569
+    summary: >-
+      No puede actuar en la escena. Cada vez que recibe daño, puede elegir quedar Fuera de Combate en su lugar; deja
+      de actuar y se retira de la lucha.
+    resolution: Se resuelve al terminar la escena de combate o con una acción apropiada para recuperarse, como un hechizo de curación.
+
+  - name: Herida Agravada
+    types: [Combate]
+    compacta: A-CMP-0116
+    core: c4-ES-03572
+    summary: >-
+      Herida grave: si falla una acción o acepta un desastre, cae Moribundo sin importar los Niveles de Herida que le
+      queden. Un adversario queda en su lugar con 1 Nivel de Herida.
+    resolution: Se resuelve con primeros auxilios, ciertas habilidades curativas o sin hacer acciones físicas el resto de la escena.
+
+  - name: Herido de Muerte
+    types: [Combate]
+    compacta: A-CMP-0197
+    core: c4-ES-03575
+    summary: >-
+      Muriendo: solo una acción simple por ronda, sin hechizos, movimiento ni acciones reflejas. Muere si recibe
+      alguna herida o no lo resuelve antes del final de la tercera ronda (o de la escena).
+    resolution: >-
+      Se resuelve con curación mágica, primeros auxilios exitosos de un aliado o asestando el golpe final a un
+      enemigo. Los Muertos no pueden sufrirlo, ni los Proscritos en un Campo de Batalla o en El Afuera.
+
+  - name: Hueso Roto
+    types: [Combate]
+    compacta: A-CMP-0128
+    summary: >-
+      Solo puede moverse un rango de distancia con una acción simple, y las acciones físicas de esfuerzo (combate,
+      escalar, nadar) llevan una Complicación Moderada. Si no la paga, a elección del jugador: sufre 1 herida y queda
+      en [[Agonía]], o abandona lo que intentaba hasta el final de la ronda.
+    resolution: Se resuelve con primeros auxilios o sin hacer acciones físicas hasta la escena siguiente.
+
+  - name: Infectado
+    types: [General]
+    compacta: A-CMP-0188
+    core: c4-ES-03578
+    summary: >-
+      Infección mística o biológica: Complicación Menor en las acciones físicas y mentales; si no la paga, pierde
+      temporalmente 1 de Aguante, y con Aguante 0 queda [[Fuera de Combate]].
+    resolution: Se resuelve con asistencia médica, que le devuelve el Aguante perdido.
+
+  - name: Inmovilizado
+    types: [Combate]
+    compacta: A-CMP-0182
+    core: c4-ES-03581
+    summary: Atado, atrapado o herido, no puede hacer acciones de movimiento físico (la teletransportación sí).
+    resolution: Se resuelve gastando una acción en liberarse, o si otro lo libera.
+
+  - name: Inspirado
+    types: [General]
+    compacta: A-CMP-0191
+    core: c4-ES-03584
+    summary: Mejora +3 en la acción que le dictó quien lo inspiró.
+    resolution: Se resuelve tras realizar esa acción.
+
+  - name: Mala Suerte
+    types: [General]
+    compacta: A-CMP-0224
+    core: c4-ES-03587
+    summary: >-
+      Mala racha: Complicación Menor en cada acción; si no la paga, sufre un pequeño contratiempo (tropezar,
+      derramar una bebida, soltar el arma).
+    resolution: >-
+      Se resuelve haciendo algo para revertir la mala suerte: un poco de folclore urbano, un hechizo o una buena
+      noche de sueño.
+
+  - name: Mareado
+    types: [Combate]
+    compacta: A-CMP-0143
+    core: c4-ES-03590
+    summary: >-
+      Desorientado por una conmoción: como máximo una acción simple o dos reflejas por ronda (puede moverse y
+      desenfundar, pero no moverse y atacar).
+    resolution: >-
+      Desaparece en dos, tres o cuatro rondas, según la Complicación que lo causó fuera Menor, Moderada o Mayor, o
+      con primeros auxilios o ciertas habilidades curativas.
+
+  - name: Pastillas para Dormir
+    types: [General]
+    compacta: A-CMP-0203
+    core: c4-ES-03593
+    summary: >-
+      Lucha contra el sueño: Complicación Mayor en todas las acciones mientras siga despierto; si no la paga, sufre
+      alucinaciones, pérdida de memoria a corto plazo u otro efecto de estado apropiado.
+    resolution: Se resuelve durmiendo 8 horas.
+
+  - name: Pérdida
+    types: [Combate, Social]
+    compacta: A-CMP-0194
+    core: c4-ES-03596
+    summary: >-
+      Una pérdida social o física: se rompe un vínculo o se marca como perdido un objeto de la hoja. Un adversario
+      puede perder una cualidad o habilidad elegida por el Guía Narrativo.
+    resolution: Se resuelve recuperando lo perdido o algo equivalente, o aceptando que se perdió para siempre.
+
+  - name: Poco Fiable
+    types: [Social]
+    compacta: A-CMP-0227
+    core: c4-ES-03599
+    summary: >-
+      Todo el mundo sabe que no se puede confiar en él: +1 a la dificultad para aumentar la intensidad de un
+      vínculo, y quien trate con él a menudo y ya tenga una actitud negativa forma un vínculo de animosidad de 1
+      hacia él.
+    resolution: Solo el tiempo o la verdad restauran la confianza en él.
+
+  - name: Privado
+    types: [General]
+    compacta: A-CMP-0146
+    core: c4-ES-03602
+    summary: >-
+      Sin comida, agua u oxígeno: Complicación Menor en la siguiente acción física, que sube un nivel con cada
+      acción física posterior (hasta Mayor). Si no la paga, sufre 1 herida, come o bebe lo que encuentre o arremete
+      contra el más cercano.
+    resolution: Se resuelve comiendo o bebiendo algo, o llegando a un lugar donde pueda respirar.
+
+  - name: Ralentizado
+    types: [General]
+    compacta: A-CMP-0206
+    core: c4-ES-03605
+    summary: Se mueve despacio (agua, nieve, una droga); moverse le cuesta una acción simple y no puede correr ni arremeter.
+    resolution: Se resuelve al salir de la zona que lo causa, o cuando pasa el efecto de la droga o la habilidad.
+
+  - name: Reputación Destruida
+    types: [Social]
+    compacta: A-CMP-0149
+    core: c4-ES-03608
+    summary: >-
+      Su reputación está por los suelos: quienes presencian la deshonra lo tratan con un nivel de actitud negativa,
+      o reafirman su mala opinión si ya la tenían.
+    resolution: Se resuelve dedicando tiempo a restaurar su reputación.
+
+  - name: Revitalizado
+    types: [General]
+    compacta: A-CMP-0200
+    core: c4-ES-03611
+    summary: Fortalecido y listo para enfrentarse al mundo; Mejora +1 en todas las acciones.
+    resolution: Termina tras su tercera acción o al final de la sesión, lo que ocurra primero.
+
+  - name: Sangrando
+    types: [Combate]
+    compacta: A-CMP-0125
+    core: c4-ES-03614
+    summary: Hemorragia; todas las acciones físicas llevan una Complicación Menor que, si no se paga, le causa 1 herida.
+    resolution: Se resuelve con primeros auxilios, ciertas habilidades curativas o al caer Moribundo.
+
+  - name: Sereno
+    types: [General]
+    compacta: A-CMP-0134
+    core: c4-ES-03617
+    summary: En paz con el mundo; Mejora +1 en las acciones que se benefician de la paciencia o son deliberadas.
+    resolution: Se resuelve si actúa de forma precipitada o imprudente, o al terminar la escena.
+
+  - name: Tedio
+    types: [Social]
+    compacta: A-CMP-0155
+    core: c4-ES-03620
+    summary: >-
+      Emocionalmente agotado y sin motivación: +1 a la dificultad en las acciones que no refuercen un vínculo o una
+      Aspiración.
+    resolution: Se resuelve pasando una escena sin acciones físicas, con sus amistades.
+
+  - name: Temperamento Alterado
+    types: [Social]
+    compacta: A-CMP-0169
+    core: c4-ES-03623
+    summary: >-
+      A punto de estallar: Complicación Menor en cada acción. Si no la paga, debe descargar su ira contra lo que
+      culpe y sufre +1 a la dificultad en todas las acciones hasta desahogarse (en escenas de acción, desahogarse
+      cuesta una acción).
+    resolution: >-
+      Se resuelve descargando su ira sobre un objetivo que le complica las cosas, o reconciliándose con quien causó
+      el efecto.
+
+  - name: Toxina de Acción Lenta
+    types: [General]
+    compacta: A-CMP-0209
+    core: c4-ES-03626
+    summary: >-
+      Veneno lento (mordedura, comida en mal estado): Complicación Menor en las acciones físicas durante la primera
+      escena; si no se resuelve, pasa a Mayor en todas las acciones. Si no la paga: 1 herida, una extremidad
+      inmovilizada, parálisis o delirio, según la toxina.
+    resolution: >-
+      Se resuelve al instante con una antitoxina en la misma escena; si no, pagando la Complicación en dos acciones
+      seguidas o al final de la sesión.
+
+  - name: Toxina de Acción Rápida
+    types: [General]
+    compacta: A-CMP-0164
+    core: c4-ES-03629
+    summary: >-
+      Veneno ingerido, inyectado o de contacto: 1 herida por ronda durante tantas rondas como 1 más los aciertos
+      gastados en envenenar (o el nivel de la toxina). Algunas duermen, paralizan o causan otro efecto en lugar de
+      daño.
+    resolution: Se resuelve superando el veneno con una acción de Supervivencia, o cuando pasa su duración.

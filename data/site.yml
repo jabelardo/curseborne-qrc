@@ -6,6 +6,7 @@ sections:
   - { id: lineages, title: Linajes, file: linajes.html }
   - { id: chargen, title: Creación de personaje, file: creacion.html }
   - { id: status_effects, title: Efectos de estado, file: estados.html }
+  - { id: area_effects, title: Efectos de área, file: areas.html }
   - { id: tricks, title: Trucos, file: trucos.html }
   - { id: spells, title: Hechizos, file: hechizos.html }
   - { id: dread_powers, title: Poderes Temibles, file: poderes-temibles.html }

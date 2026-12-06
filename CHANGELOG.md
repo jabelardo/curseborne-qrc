@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+- **Efectos de área:** a new page, `areas.html`, after «Efectos de estado» in the menu, with the 22 area effects of
+  the Compacta's «Áreas y efectos de área» (Core checked as a secondary source). Like «Efectos de estado»: an intro,
+  quick links and one table per Complication (Menor · Moderada · Mayor) in alphabetical order, with «Qué hace» (a
+  short intro, the actions the Complication applies to, and who is exempt), «Si no se paga» (with the alternate
+  influence or investigation consequence) and the page. En llamas sits under Menor, where it starts. Each intro
+  summarises the sentence that opens the entry in the Core (the Compacta cut it). Data in `data/area_effects.yml`.
+- **Efectos de estado:** every summary starts with a short intro before a colon («Infección mística o biológica: …»),
+  which the Foundry compendium uses as the tooltip; `build.py` refuses a status or area summary without one. New
+  intros for Agarrado, Empalado, Favor Inesperado, Fuera de Combate, Hueso Roto, Inmovilizado and Inspirado;
+  Abatido, Ardiendo, Ralentizado, Revitalizado, Sangrando and Sereno had theirs before a semicolon.
+- **Efectos de estado, rules that were missing** (the summaries become the Foundry descriptions): Agarrado's
+  *Inmovilizar* frees the grappler and leaves the opponent [[Inmovilizado]], and *Lanzar persona* throws in any
+  direction; Toxina de Acción Rápida says how poison is given (an attack, or food or drink with a Latrocinio action
+  opposed to the target's to notice); Privado's consequence is the Guía Narrativo's choice; Hueso Roto lists its
+  consequence as the book does («sufre 1 herida, grita de dolor y obtiene Agonía, o abandona…»), instead of joining
+  the herida and Agonía into one option.
+- **Written by Claude** (to review): the area effects' intro and 22 summaries; the menu entry «Efectos de área»; the
+  label «Excepto» and the subheads «En influencia» and «En investigación»; the 13 status intros and the four
+  status changes above.
+- **Compacta and Core differ** (both follow their English book): the Core's intro has two more paragraphs (an Area
+  can have several area effects at once; some are temporary, or can be added or removed by magic), and each Core
+  entry opens with a description of the Area. Neither book says which actions Sobreestimulante's Complication
+  applies to, nor Sumergida's: the summaries say what the books say. The Core said «daño» without a number in five
+  consequences and «no compren» in Inundación's: fixed in Core v1.6.
+
 - **Fresh styles after each change:** pages ask for `style.css` and `creacion.js` with a version tag
   (`style.css?v=…`, a hash of the file) that changes when the file does, so browsers don't keep showing the previous
   stylesheet for the 10 minutes GitHub Pages lets them cache it.

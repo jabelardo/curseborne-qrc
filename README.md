@@ -1,7 +1,7 @@
 # Curseborne rules summary (Spanish)
 
 An unofficial quick reference for the *Curseborne* rules in Spanish, *Resumen de reglas de Curseborne*: status
-effects, Tricks, spells, Dread Powers, Lineages and character creation. It is published with GitHub Pages from
+effects, area effects, Tricks, spells, Dread Powers, Lineages and character creation. It is published with GitHub Pages from
 `docs/`.
 
 Each entry is a summary written from our Spanish editions of *Curseborne*, using their terms. Page numbers refer to
@@ -14,6 +14,7 @@ the *Edición Compacta* when it has the rule; otherwise to the Core rulebook (*L
 |---|---|
 | `data/site.yml` | Title, menu, welcome text and footer. |
 | `data/status_effects.yml` | Status effects. |
+| `data/area_effects.yml` | Area effects, by Complication (Compacta, ch. 4, «Áreas y efectos de área»). |
 | `data/tricks.yml` | Tricks, by group (from the Compacta's appendix «Trucos»). |
 | `data/dread_powers.yml` | Dread Powers: Acciones and Reacciones (Compacta, ch. 6). |
 | `data/spells.yml` | Spells by Practice, with their advances (Compacta, ch. 5). `hechizos.html` groups the Practices by Lineage, in `lineages.yml` order. Each spell also gets its own page, `hechizos/<slug>.html`. |

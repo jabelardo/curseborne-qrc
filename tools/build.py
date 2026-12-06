@@ -29,6 +29,7 @@ def static_version(name):
 OUTPUT = ROOT / 'docs'
 STATUS_GROUPS = ['Combate', 'Social', 'General']   # the Core's tags; General = no tag
 GROUP_TITLES = {'General': 'Generales'}
+AREA_GROUPS = ['Menor', 'Moderada', 'Mayor']   # the Complication in the book's brackets
 
 errors = []
 
@@ -52,6 +53,7 @@ SITE = load('site.yml')
 PAGES = json.loads((DATA / 'pages.json').read_text(encoding='utf-8'))
 STATUS = load('status_effects.yml')
 STATUS_BY_NAME = {e['name']: e for e in (STATUS or {}).get('effects', [])}
+AREAS = load('area_effects.yml')
 TRICKS = load('tricks.yml')
 DREAD = load('dread_powers.yml')
 SPELLS = load('spells.yml')
@@ -71,6 +73,13 @@ def page_ref(entry, where):
             return f'{prefix}{page}'
     errors.append(f'{where}: no `compacta` or `core` reference')
     return '?'
+
+
+def summary_intro(text):
+    """The short intro before the first colon of a summary («Infección mística o biológica»), or None. The Foundry
+    compendium uses it as the tooltip of the status or area effect."""
+    head, sep, _ = ' '.join((text or '').split()).partition(': ')
+    return head if sep and '[[' not in head and '*' not in head else None
 
 
 # --- Text markup -----------------------------------------------------------------------------------------------------
@@ -194,6 +203,8 @@ def status_effects():
         for field in ('name', 'types', 'summary', 'resolution'):
             if not e.get(field):
                 errors.append(f'status_effects.yml: «{e.get("name", "?")}» has no «{field}»')
+        if e.get('summary') and not summary_intro(e['summary']):
+            errors.append(f'status_effects.yml: «{e["name"]}»: the summary has no short intro before a colon')
         for t in e.get('types') or []:
             if t not in STATUS_GROUPS:
                 errors.append(f'status_effects.yml: «{e["name"]}» has type «{t}» (must be one of {", ".join(STATUS_GROUPS)})')
@@ -226,6 +237,52 @@ def status_effects():
 </tbody>
 </table></div>''')
     return {'estados.html': layout('Efectos de estado', nl.join(parts), 'status_effects')}
+
+
+def area_effects():
+    for e in AREAS['effects']:
+        for field in ('name', 'complication', 'summary', 'consequence'):
+            if not e.get(field):
+                errors.append(f'area_effects.yml: «{e.get("name", "?")}» has no «{field}»')
+        if e.get('summary') and not summary_intro(e['summary']):
+            errors.append(f'area_effects.yml: «{e["name"]}»: the summary has no short intro before a colon')
+        if e.get('complication') and e['complication'] not in AREA_GROUPS:
+            errors.append(f'area_effects.yml: «{e["name"]}» has complication «{e["complication"]}» '
+                          f'(must be one of {", ".join(AREA_GROUPS)})')
+    page = page_ref(AREAS, 'area_effects.yml')
+    toc = ' · '.join(f'<a href="#{slug(g)}">{html.escape(g)}</a>' for g in AREA_GROUPS)
+    parts = ['<h2>Efectos de área</h2>',
+             f'<p>{render(AREAS["intro"], where="area_effects.yml")} <span class="page">(pág. {page})</span></p>',
+             f'<p class="toc">{toc}</p>']
+    nl = '\n'
+    for group in AREA_GROUPS:
+        rows = []
+        effects = sorted((e for e in AREAS['effects'] if e.get('complication') == group), key=lambda e: sort_key(e['name']))
+        for e in effects:
+            where = e['name']
+            note = f'<br><small>{render(e["note"], where=where)}</small>' if e.get('note') else ''
+            summary = render(e['summary'], where=where)
+            if e.get('exemption'):
+                summary += f'<br><strong>Excepto:</strong> {render(e["exemption"], where=where)}'
+            consequence = render(e['consequence'], where=where)
+            for key, label in (('influence', 'En influencia'), ('investigation', 'En investigación')):
+                if e.get(key):
+                    consequence += f'<br><strong>{label}:</strong> {render(e[key], where=where)}'
+            rows.append(f'<tr id="{slug(e["name"])}"><th scope="row">{html.escape(e["name"])}{note}</th>'
+                        f'<td data-label="Qué hace">{summary}</td>'
+                        f'<td data-label="Si no se paga">{consequence}</td>'
+                        f'<td class="num" data-label="Pág.">{page_ref(e, where)}</td></tr>')
+        if not rows:
+            continue
+        parts.append(f'''<h3 id="{slug(group)}">{html.escape(group)}</h3>
+<div class="table-wrap"><table class="cards">
+<colgroup><col class="c-name"><col><col><col class="c-page"></colgroup>
+<thead><tr><th>Efecto</th><th>Qué hace</th><th>Si no se paga</th><th>Pág.</th></tr></thead>
+<tbody>
+{nl.join(rows)}
+</tbody>
+</table></div>''')
+    return {'areas.html': layout('Efectos de área', nl.join(parts), 'area_effects')}
 
 
 def ordered_tricks(group):
@@ -1064,6 +1121,7 @@ BUILDERS = {
     'lineages': (lambda: LINEAGES, lineages),
     'chargen': (lambda: CREATION, creation),
     'status_effects': (lambda: STATUS, status_effects),
+    'area_effects': (lambda: AREAS, area_effects),
     'tricks': (lambda: TRICKS, tricks),
     'dread_powers': (lambda: DREAD, dread_powers),
     'spells': (lambda: SPELLS, spells),

@@ -1,0 +1,272 @@
+# Area effects (Edición Compacta, ch. 4, and Core ES, ch. 4, «Áreas y efectos de área»).
+#
+# Summaries written by Claude from the Spanish text of the book the page points to (the Compacta when it has the
+# entry), using its terms and the glossary's. The Compacta cut the sentence that opens each entry in the Core
+# (what the Area looks like): the intro of each summary comes from it.
+# Fields of each effect:
+#   name           as in the book, without the Complication in brackets
+#   complication   Menor, Moderada or Mayor: the book's bracket (En llamas: where it starts)
+#   compacta       Compacta label (B-CMP-xxxx); the page shown comes from here when present
+#   core           Core label (c4-ES-xxxxx); the page shown comes from here only if there is no `compacta`
+#   summary        what it does: a short intro and a colon, then the actions the Complication applies to; the
+#                  Foundry compendium uses the intro as the area effect's tooltip
+#   exemption      optional, who it doesn't apply to
+#   consequence    what happens if the Complication isn't paid
+#   influence      optional, the alternate consequence in an influence scene
+#   investigation  optional, the alternate consequence in an investigation scene
+#   note           optional, shown under the name
+# Markup in the texts: [[Name]] links a status effect (and shows its card), *italics*, **bold**.
+
+compacta: B-CMP-0041
+core: c4-ES-03692
+intro: >-
+  Un Área es el espacio concreto donde los personajes actúan; no tiene límite de tamaño y puede abarcar varios
+  rangos de distancia. Lo que ocurre en ella puede imponer una Complicación a ciertas acciones u otorgarles una
+  bonificación: son los efectos de área. No toda Área necesita uno; estos son ejemplos.
+
+effects:
+  - name: Abarrotada
+    complication: Menor
+    compacta: B-CMP-0049
+    core: c4-ES-03699
+    summary: >-
+      Gente agolpada en un espacio limitado: Complicación en los ataques y en las acciones de movimiento con tirada;
+      en una escena de influencia, en las acciones sociales que impliquen hablar.
+    exemption: >-
+      Quien vuela o tiene una puntería infalible; en influencia, quien se comunica directamente o sin palabras
+      (lengua de signos, telepatía).
+    consequence: >-
+      En movimiento, se pierde, da vueltas o acaba empujado a otro rango de distancia. En un ataque, los Trucos
+      comprados recaen en otro objetivo o elemento del escenario del mismo rango, a elección del Guía Narrativo.
+    influence: >-
+      Alguien importante escucha la conversación, el objetivo entiende la idea pero malinterpreta lo importante, o
+      no oye nada y el Guía Narrativo elige otro objetivo en la escena.
+
+  - name: Apretada
+    complication: Moderada
+    compacta: B-CMP-0105
+    core: c4-ES-03703
+    summary: "Casi sin espacio para moverse: Complicación en los ataques con armas, cuerpo a cuerpo y a distancia."
+    exemption: Las armas con la etiqueta *Ocultable*.
+    consequence: >-
+      Sufre 1 daño, pierde o rompe su arma, daña el escenario u otro personaje de la escena, o golpea a otro
+      objetivo además del original.
+
+  - name: Arruinada
+    complication: Moderada
+    compacta: B-CMP-0090
+    core: c4-ES-03706
+    summary: >-
+      En ruinas, con la información incompleta o medio destruida: Complicación en las acciones de investigación para
+      discernir detalles o seguir pistas.
+    consequence: >-
+      No puede usar evidencias como Mejora para encontrar la siguiente pista; puede dar con pistas falsas o datos
+      que lo lleven a otra parte, y descubrir más de lo que esperaba.
+
+  - name: Asegurada
+    complication: Menor
+    compacta: B-CMP-0093
+    core: c4-ES-03709
+    summary: >-
+      Información bajo fuerte protección (una bóveda, sistemas secretos, un cifrado): Complicación en las acciones
+      de investigación y en otras como analizar o buscar en un archivo.
+    consequence: >-
+      Puede perder el acceso para acciones futuras: destruye la evidencia, alerta a alguien de su presencia o se
+      bloquea el acceso al Área. También puede ser descubierto o dejar rastro de su investigación.
+
+  - name: Asfixiante
+    complication: Moderada
+    compacta: B-CMP-0102
+    core: c4-ES-03712
+    summary: >-
+      Humo, niebla ácida u otra sustancia asfixiante: Complicación en los ataques y en cualquier acción de esfuerzo
+      físico, y en las acciones de influencia habladas.
+    exemption: >-
+      Quien no necesita respirar o aguanta la respiración un tiempo extraordinario; en influencia, quien se comunica
+      sin hablar (lengua de signos, telepatía).
+    consequence: >-
+      Sufre una herida por aguantar demasiado la respiración, +2 a la dificultad de su siguiente acción por un
+      ataque de tos, o un efecto de estado apropiado por los gases.
+
+  - name: Clima extremo
+    complication: Mayor
+    compacta: B-CMP-0069
+    core: c4-ES-03715
+    summary: >-
+      Vientos fuertes, lluvia torrencial o una ventisca cegadora: Complicación en las acciones de Combate a
+      Distancia, las de Pilotar en persecuciones y las de movimiento con tirada; también en los ataques de Combate
+      Cuerpo a Cuerpo, salvo inmunidades o habilidades concretas.
+    exemption: Quien es inmune a la visibilidad reducida o a las condiciones ambientales.
+    consequence: >-
+      Tras moverse con tirada o Pilotar, no puede hacer otra acción de movimiento, cae derribado o acaba en otro
+      rango de distancia. Puede sufrir efectos de estado por el clima, y sus ataques a distancia pueden alcanzar a
+      otro personaje u objeto del Área.
+
+  - name: Código social
+    complication: Menor
+    compacta: B-CMP-0099
+    core: c4-ES-03718
+    summary: "Se espera un comportamiento concreto: Complicación en las acciones sociales en el Área."
+    exemption: Los miembros del grupo que entienden el código social.
+    consequence: >-
+      Comete un paso en falso o se delata como extraño: la actitud hacia él empeora. Si eso lo descubre como
+      infiltrado, los presentes pueden volverse abiertamente hostiles.
+
+  - name: Demolido
+    complication: Moderada
+    compacta: B-CMP-0057
+    core: c4-ES-03721
+    summary: >-
+      Suelo destrozado y lleno de escombros: Complicación en las acciones de Combate a Distancia y de movimiento.
+      Las acciones de movimiento que no suelen requerir tirada usan Atletismo + Ingenio o Vigor contra dificultad 0.
+    consequence: >-
+      Cae al suelo, no puede moverse en su siguiente turno, golpea el terreno en lugar de su objetivo o sufre 1
+      herida. El efecto se resuelve cuando el terreno ha recibido 10 heridas.
+
+  - name: En llamas
+    complication: Menor
+    note: De Menor a Mayor
+    compacta: B-CMP-0046
+    core: c4-ES-03724
+    summary: >-
+      Llamas que suben cada vez más: Complicación en todas las acciones en el Área. Empieza Menor, sube a Moderada
+      si los personajes siguen en ella más de una ronda y a Mayor en las rondas siguientes.
+    exemption: Quien es inmune al fuego o a las condiciones ambientales.
+    consequence: Sufre un efecto de estado o 1 daño, o se destruyen sus objetos y equipo.
+
+  - name: Fortificada
+    complication: Moderada
+    compacta: B-CMP-0075
+    core: c4-ES-03727
+    summary: >-
+      Estructuras sólidas o mucha cobertura que favorecen a los defensores: Complicación en las acciones de Combate
+      a Distancia y en las de demolición con Ciencia o Tecnología.
+    consequence: >-
+      Sus ataques a distancia alcanzan el escenario además de (o en lugar de) su objetivo. En una demolición, la
+      onda expansiva puede volverse contra él y causarle las heridas apropiadas.
+
+  - name: Hundimiento
+    complication: Mayor
+    compacta: B-CMP-0096
+    core: c4-ES-03730
+    summary: >-
+      Arenas movedizas, lodo, alquitrán o un barco que se hunde: Complicación en todas las acciones físicas
+      (ataques incluidos) y en las de Pilotar para controlar un vehículo o montura en ese terreno o salvar uno que
+      se hunde.
+    consequence: >-
+      Tras moverse o atacar con éxito no puede moverse ni atacar más, pierde equipo u objetos importantes en el
+      Área o sufre un efecto de estado apropiado.
+
+  - name: Inquietante
+    complication: Moderada
+    compacta: B-CMP-0060
+    core: c4-ES-03733
+    summary: >-
+      Todo inquieta y no se sabe en quién confiar: Complicación en las acciones de influencia, investigación y
+      trabajo en equipo.
+    consequence: >-
+      No puede usar Mejora de vínculo en el Área, sus vínculos pasan de positivos a negativos el resto de la escena
+      o sufre un efecto de estado social apropiado.
+
+  - name: Inundación
+    complication: Mayor
+    compacta: B-CMP-0072
+    core: c4-ES-03736
+    summary: >-
+      Agua, arena, ácido o magma que sube sin parar: Complicación en todas las acciones físicas (ataques incluidos)
+      y en las de Ciencia o Tecnología para frenar la inundación.
+    consequence: >-
+      Sufre un efecto de estado apropiado o daño, pierde armas, equipo u objetos importantes, o afronta una
+      dificultad mayor en un Área llena de líquido.
+
+  - name: Oscuridad
+    complication: Menor
+    compacta: B-CMP-0053
+    core: c4-ES-03739
+    summary: >-
+      Demasiado oscuro para ver bien: Complicación en las acciones que impliquen moverse (como correr) o calcular
+      distancias (como ataques de Combate a Distancia); en una escena de investigación, en buscar evidencias.
+    exemption: Quien no se ve afectado por la oscuridad.
+    consequence: Sufre 1 daño, cae al suelo o golpea a un objetivo distinto del declarado.
+    investigation: Recibe una información errónea, además de las evidencias auténticas que haya obtenido.
+
+  - name: Pasiones Encendidas
+    complication: Moderada
+    compacta: B-CMP-0084
+    core: c4-ES-03743
+    summary: "Una multitud que se deja llevar por una palabra o un gesto: Complicación en todas las acciones en el Área."
+    consequence: >-
+      Puede llevar a la multitud al frenesí, con emociones que pasan de un extremo a otro; puede sufrir una herida,
+      acabar en otro rango de distancia o ser arrastrado fuera del Área.
+
+  - name: Sobrecrecimiento
+    complication: Menor
+    compacta: B-CMP-0078
+    core: c4-ES-03746
+    summary: >-
+      Maleza y vegetación que dificultan moverse y observar: Complicación en las acciones de Combate a Distancia, en
+      las de percepción con línea de visión y en las de movimiento con tirada.
+    consequence: >-
+      Se enreda y queda [[Inmovilizado]] o [[Ralentizado]], o no puede moverse ni atacar más tras una acción con
+      éxito. También puede sufrir efectos de estado de enfermedad o veneno por esporas o plantas tóxicas.
+
+  - name: Sobreestimulante
+    complication: Moderada
+    compacta: B-CMP-0081
+    core: c4-ES-03749
+    summary: "Ruido, gentío o luces que no dejan de distraer: dificulta las escenas de influencia."
+    consequence: >-
+      En influencia, se pierde información importante entre tanto estímulo. En investigación, no obtiene más
+      evidencias por la distracción. En acción, se ve abrumado: suelta el arma o apunta a un objetivo equivocado.
+
+  - name: Sumergida
+    complication: Mayor
+    compacta: B-CMP-0108
+    core: c4-ES-03752
+    summary: >-
+      Bajo el agua: los personajes no pueden respirar ni moverse más rápido que a paso ligero sin adaptaciones o
+      equipo especial.
+    consequence: >-
+      Sufre 1 daño por ahogamiento; si se queda sin aire, se ahoga, salvo que tenga algún aparato o magia para
+      sobrevivir.
+
+  - name: Temblor
+    complication: Moderada
+    compacta: B-CMP-0087
+    core: c4-ES-03755
+    summary: >-
+      Un terremoto o una fisura que lo vuelve todo inestable: Complicación en las acciones de movimiento con tirada
+      y en las de combate en el Área.
+    consequence: Sufre 1 daño, cae al suelo o no puede hacer más acciones de movimiento tras completar su acción con éxito.
+
+  - name: Temperatura extrema
+    complication: Mayor
+    compacta: B-CMP-0066
+    core: c4-ES-03758
+    summary: "Calor o frío extremos, a elegir al aplicarlo: Complicación en todas las acciones físicas en el Área."
+    exemption: >-
+      Quien ha tomado precauciones basadas en Supervivencia, lleva equipo de protección o tiene alguna inmunidad.
+    consequence: Obtiene [[Exposición]].
+
+  - name: Terror
+    complication: Menor
+    compacta: B-CMP-0063
+    core: c4-ES-03761
+    summary: >-
+      Una sensación opresiva de terror: algo viene a por los personajes o alguien los observa desde la oscuridad.
+      Complicación en los ataques y en las acciones de influencia.
+    consequence: >-
+      Atrae sin querer la atención sobre sí y su miedo: la siguiente acción contra él o contra sus efectos obtiene
+      Mejora +2.
+
+  - name: Vertiginoso
+    complication: Moderada
+    compacta: B-CMP-0111
+    core: c4-ES-03764
+    summary: >-
+      A gran altura, como al borde de un acantilado o en un puente colgante: Complicación en los ataques y en las
+      acciones de movimiento con tirada.
+    exemption: Quien tiene nervios de acero o es inmune al miedo.
+    consequence: >-
+      Retrocede un rango de distancia alejándose del borde, o sufre +1 a la dificultad de su siguiente acción,
+      impresionado por la altura.
